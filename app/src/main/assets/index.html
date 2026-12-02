@@ -209,9 +209,38 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
 .ring span{background:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:13px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} .cloudChar,.home-hero::after{animation:none!important}}
 </style>
-</head>
+<style id="mcp-motion-upgrade">
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.25,.8,.25,1)}
+*{ -webkit-tap-highlight-color:transparent }
+.view{transition:opacity .32s var(--ease),transform .32s var(--ease)}
+.view:not(.active){opacity:0;transform:translateX(8px);pointer-events:none}
+.view.active{opacity:1;transform:none}
+.view.active .card,.view.active .pillCard{animation:cardIn .55s var(--spring) both}
+.view.active .card:nth-child(2){animation-delay:.06s}.view.active .card:nth-child(3){animation-delay:.12s}.view.active .card:nth-child(4){animation-delay:.18s}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.btn,.navBtn,.chip,.mood{transition:transform .18s var(--spring),box-shadow .2s,background .2s}
+.btn:active,.navBtn:active,.chip:active,.mood:active{transform:scale(.96)}
+.navBtn .ic{transition:transform .28s var(--spring),background .25s,color .25s,box-shadow .25s}
+.navBtn.active .ic{transform:scale(1.08)}
+.nav{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.card{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.progress,.bar,.pbar{transition:width .7s var(--ease)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drift{0%{transform:translateX(-4px)}100%{transform:translateX(10px)}}
+@keyframes rays{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pulseGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.sunrise{width:88px;height:88px;display:block;margin:4px auto 6px}
+.sunrise .rays{transform-origin:44px 44px;animation:rays 28s linear infinite}
+.sunrise .cloud1{animation:drift 7s ease-in-out infinite alternate}
+.sunrise .cloud2{animation:drift 9s ease-in-out infinite alternate-reverse}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+.celebrationDot{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:60;animation:burst .9s var(--ease) forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.pbar,.readProg{transition:width .6s var(--ease)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
 <body>
-<div id="startup">
+<div id="startup"><svg class="sunrise" viewBox="0 0 88 88" aria-hidden="true"><g class="rays" stroke="#C8872E" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="44" y1="8" x2="44" y2="18"/><line x1="44" y1="70" x2="44" y2="80"/><line x1="8" y1="44" x2="18" y2="44"/><line x1="70" y1="44" x2="80" y2="44"/><line x1="18" y1="18" x2="25" y2="25"/><line x1="63" y1="63" x2="70" y2="70"/><line x1="70" y1="18" x2="63" y2="25"/><line x1="25" y1="63" x2="18" y2="70"/></g><circle cx="44" cy="44" r="16" fill="#F8C474" stroke="#C8872E" stroke-width="3"/><g fill="#fff"><ellipse class="cloud1" cx="22" cy="62" rx="14" ry="7"/><ellipse class="cloud2" cx="66" cy="64" rx="16" ry="8"/></g></svg>
   <div class="hero">
     <div class="sun"></div>
     <svg class="clouds" viewBox="0 0 360 70" aria-hidden="true"><path d="M18 46 Q22 24 52 26 Q64 11 88 17 Q110 7 130 19 Q155 11 171 23 Q200 29 196 46 Q198 57 183 57 L30 57 Q15 57 18 46Z" fill="#FFFFFF" opacity=".95"/><path d="M214 48 Q218 31 243 33 Q256 20 277 26 Q295 18 312 28 Q333 34 331 48 Q331 57 320 57 L224 57 Q211 57 214 48Z" fill="#FFFFFF" opacity=".75"/></svg>
@@ -973,5 +1002,23 @@ var _origUpdateStats=updateStats;
 updateStats=function(){try{_origUpdateStats()}catch(e){}var today=new Date().toISOString().slice(0,10);var b=document.getElementById('devDoneBtn');if(b)b.textContent=(state.devDone&&state.devDone[today])?'Devotional done ✓':'Mark devotional done';var pct=Math.min(100,((state.readCount||0)%5)*20);var ring=document.getElementById('goalRing');if(ring){ring.style.setProperty('--p',pct+'%');var t=document.getElementById('goalRingTxt');if(t)t.textContent=pct+'%'}var f=document.getElementById('focusLbl');if(f)f.textContent=state.focus||'—';var s=document.getElementById('styleLbl');if(s)s.textContent=state.readingStyle||'—';if(state.mood&&document.querySelector('.moodBtn[data-mood="'+state.mood+'"]')){document.querySelectorAll('.moodBtn[data-mood]').forEach(function(x){x.classList.toggle('sel',x.dataset.mood===state.mood)})}};
 renderJournal();showOnboard(false);if(state.mood){setMood(state.mood)}
 </script>
-</body>
+<script id="mcp-motion-js">
+document.addEventListener('DOMContentLoaded',function(){
+  // nav spring indicator sync
+  function syncNav(){document.querySelectorAll('.navBtn').forEach(function(b){b.classList.toggle('active',b.classList.contains('active'))})}
+  // celebration burst on check-in (Lottie-inspired, CSS only, no library)
+  var btn=document.getElementById('checkinBtn');
+  if(btn){btn.addEventListener('click',function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    var colors=['#C8872E','#7226FF','#F042FF','#B9A38B','#FFC09A'];
+    for(var i=0;i<14;i++){var d=document.createElement('span');d.className='celebrationDot';d.style.background=colors[i%colors.length];d.style.left=cx+'px';d.style.top=cy+'px';d.style.setProperty('--dx',((Math.random()*120)-60)+'px');d.style.setProperty('--dy',((-Math.random()*90)-10)+'px');document.body.appendChild(d);(function(el){setTimeout(function(){el.remove()},950)})(d)}
+  })}
+  // verse tap highlight (Motion highlight+expand pattern)
+  var ct=document.getElementById('chapterText');
+  if(ct){ct.addEventListener('click',function(e){var p=e.target.closest('p,div');if(!p) return;ct.querySelectorAll('.verse-selected').forEach(function(x){x.classList.remove('verse-selected')});p.classList.add('verse-selected');p.style.background='linear-gradient(90deg,rgba(185,163,139,.22),rgba(242,66,255,.08))';setTimeout(function(){p.classList.remove('verse-selected');p.style.background=''},1800)})}
+  // progress smooth: ensure bars animate on view switch
+  document.querySelectorAll('.navBtn[data-view]').forEach(function(b){b.addEventListener('click',function(){requestAnimationFrame(function(){document.querySelectorAll('.pbar,.bar,.progress').forEach(function(el){el.style.transition='width .7s cubic-bezier(.25,.8,.25,1)'})})})})
+});
+</script></body>
 </html>
