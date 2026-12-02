@@ -11,7 +11,7 @@
 --violet:#2C1F33;--violet2:#160078;--violet3:#010030;--gold:#B9A38B;--gold-light:#E8D9C1;
 --pink:#FFE5F1;--magenta:#F042FF;--purple:#7226FF;--cyan:#87F5F5;--orange:#FF6D29;--brown:#453027;
 --ink:#161316;--grey:#6B7280;--bg:#F8F5FB;--card:#FFFFFF;--line:#E8E0EC;--black:#161316;
---lime:#7226FF;--cream:#FFF6DE;--cream2:#FFE5F1;
+--lime:#7226FF;--cream:#FFF6DE;--cream2:#FFE5F1;--nav-bg:#2C1F33;--nav-active:#FFFFFF;--nav-ink:#FFFFFF;
 }
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Neue Montreal",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden;background:
@@ -19,7 +19,7 @@ radial-gradient(700px 320px at 85% -5%, rgba(255,229,241,.95), rgba(255,229,241,
 radial-gradient(640px 300px at -10% 12%, rgba(185,163,139,.22), rgba(185,163,139,0) 60%),
 var(--bg)}
 .script{font-family:Georgia,serif;font-weight:700;letter-spacing:-.01em}
-.app{max-width:560px;margin:0 auto;padding:16px 16px 124px;position:relative}
+.app{max-width:560px;margin:0 auto;padding:16px 16px 148px;position:relative}
 .top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{font-size:30px;color:var(--violet);line-height:1}
@@ -87,16 +87,17 @@ textarea:focus,input:focus{border-color:var(--gold)}
 .switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;border:1px solid var(--line)}
 .switch.on{background:var(--purple)}
 .switch.on::after{left:23px}
-/* HOMEBAR — black pill, active = white circle */
-.nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:2px;padding:8px 10px;border-radius:999px;background:#161316;box-shadow:0 18px 36px rgba(22,19,22,.35)}
-.navBtn{flex:1;border:0;background:transparent;color:#fff;padding:0;border-radius:999px;font-size:10px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;min-width:0}
-.navBtn .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+/* HOMEBAR v1.5 — aligned, themed */
+.nav{position:fixed;left:12px;right:12px;bottom:10px;z-index:10;height:72px;max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:0;padding:8px 12px;border-radius:28px;background:var(--nav-bg);box-shadow:0 18px 36px rgba(22,19,22,.35)}
+.navBtn{flex:1 1 0;border:0;background:transparent;color:var(--nav-ink);padding:0;border-radius:999px;font-size:10px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;min-height:56px;min-width:0}
+.navBtn .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s;flex:0 0 auto;line-height:1}
 .navBtn .ic svg{width:22px;height:22px}
 .navBtn:not(.active) .ic{color:#fff}
 .navBtn.active{color:#fff}
-.navBtn.active .ic{background:#fff;color:#161316}
-.navBtn.center{flex:0 0 54px;width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--violet);font-size:26px;margin-top:-22px;border:3px solid #fff;box-shadow:0 10px 20px rgba(0,0,0,.25);min-height:54px}
-.navBtn .lbl{font-size:9px;letter-spacing:.03em;color:rgba(255,255,255,.75)}
+.navBtn.active .ic{background:var(--nav-active);color:var(--nav-bg)}
+.navBtn.center{flex:1 1 0;background:transparent;border:0;box-shadow:none;color:var(--nav-ink)}
+.navBtn.center .ic{background:var(--gold);color:var(--violet);font-size:22px;font-weight:800;width:44px;height:44px}
+.navBtn .lbl{font-size:10px;line-height:1;letter-spacing:.02em;color:rgba(255,255,255,.78);min-height:12px;text-align:center}
 .view{display:none}
 .view.active{display:block}
 /* Startup */
@@ -132,6 +133,21 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
 .actionBar button{border-radius:16px;border:1px solid var(--line);background:#fff;padding:11px 6px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
 .actionBar button svg{width:19px;height:19px}
 .cloudGirl{width:72px;height:56px}
+.headerCard .pill{background:#fff;color:var(--ink)}
+.themeChip{cursor:pointer}
+.themeChip.sel{outline:2px solid var(--violet);outline-offset:1px}
+.favItem{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;cursor:pointer}
+.searchRes{font-size:13px;color:var(--ink);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:10px;margin:6px 0;cursor:pointer}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.statBox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
+.statBox b{font-size:20px;display:block}
+.statBox span{font-size:11px;color:var(--grey);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.calDay{cursor:pointer}
+.calDay.checked{outline:2px solid var(--gold);background:#FFF6DE;color:var(--ink)}
+.afav svg{fill:#FF6D29;stroke:#FF6D29}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .4s both}
+input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -183,12 +199,22 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
       <div class="ref" id="verseRef">—</div>
       <div class="row" style="margin-top:14px">
         <button class="btn btnNavy" id="copyBtn">Copy</button>
+        <button class="btn btnGhost" id="shareVerseBtn">Share</button>
         <button class="btn btnGhost" id="newBtn">Another verse</button>
+        <button class="btn btnGhost" id="favBtn" aria-label="Save to favorites"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
       </div>
-      <div class="chipRow"><span class="chip"><i style="background:#7226FF"></i>Peace</span><span class="chip"><i style="background:#F042FF"></i>Strength</span><span class="chip"><i style="background:#B9A38B"></i>Hope</span></div>
+      <div class="chipRow" id="themeRow">
+        <button class="chip themeChip sel" data-theme="All"><i style="background:#2C1F33"></i>All</button>
+        <button class="chip themeChip" data-theme="Peace"><i style="background:#7226FF"></i>Peace</button>
+        <button class="chip themeChip" data-theme="Strength"><i style="background:#F042FF"></i>Strength</button>
+        <button class="chip themeChip" data-theme="Hope"><i style="background:#B9A38B"></i>Hope</button>
+        <button class="chip themeChip" data-theme="Love"><i style="background:#FF6D29"></i>Love</button>
+        <button class="chip themeChip" data-theme="Faith"><i style="background:#87F5F5"></i>Faith</button>
+      </div>
     </div>
 
     <div class="calStrip" id="calStrip"></div>
+    <p class="sub" style="margin:0 0 8px;font-size:12px">Tap today to check in — keep your streak alive.</p>
 
     <div class="card">
       <div class="eyebrow">Today's roots</div>
@@ -215,14 +241,21 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
   <div class="view" id="view-read">
     <h1>Read</h1>
     <p class="sub">Pick a chapter — real text, no ads.</p>
+    <input id="bibleSearch" type="search" placeholder="Search Bible... e.g. peace, shepherd, light" style="margin-bottom:10px"/>
+    <div id="searchResults"></div>
     <div class="tileGrid" id="bookGrid"></div>
+    <div class="card">
+      <div class="eyebrow">Favorites</div>
+      <div class="title" style="font-size:18px;font-weight:800;margin:6px 0">Saved verses &amp; chapters</div>
+      <div id="favList"><p class="sub">No favorites yet — tap Save on a verse to keep it here.</p></div>
+    </div>
     <div class="card">
       <div class="eyebrow" id="chapterTitle">Psalm 23</div>
       <div class="chapterText" id="chapterText"></div>
       <div class="actionBar">
         <button onclick="document.getElementById('saveNotes') &amp;&amp; toast('Saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
         <button onclick="document.getElementById('copyBtn').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M8.6 10.5 15.4 6.5"/></svg> Share</button>
-        <button onclick="toast('Amen')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
+        <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
     </div>
   </div>
@@ -250,7 +283,7 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
       <div class="actionBar">
         <button onclick="toast('Saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
         <button id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M8.6 10.5 15.4 6.5"/></svg> Share</button>
-        <button onclick="toast('Amen')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
+        <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
     </div>
   </div>
@@ -285,9 +318,20 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
       <p class="sub">Pick a colour — it sticks on this phone.</p>
     </div>
     <div class="card">
-      <div class="toggleRow"><b>Daily reminder</b><div class="switch on" id="remSwitch"></div></div>
+      <div class="eyebrow">Your stats</div>
+      <div class="statGrid">
+        <div class="statBox"><b id="statRead">0</b><span>Chapters read</span></div>
+        <div class="statBox"><b id="statFav">0</b><span>Favorites</span></div>
+        <div class="statBox"><b id="statAmen">0</b><span>Amens said</span></div>
+        <div class="statBox"><b id="statCheck">0</b><span>Check-ins</span></div>
+        <div class="statBox"><b id="statVerses">0</b><span>Verses viewed</span></div>
+        <div class="statBox"><b id="statPlan">0%</b><span>Plan done</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="toggleRow"><b>Daily reminder</b><div style="display:flex;align-items:center"><input type="time" id="reminderTime" class="timeInp" value="08:00"/><div class="switch on" id="remSwitch"></div></div></div>
       <div class="toggleRow"><b>Big text</b><div class="switch" id="bigSwitch"></div></div>
-      <p class="sub">Rooted v1.4 · Made for teens to grow closer to God · Offline, no ads</p>
+      <p class="sub">Rooted v1.5 · Made for teens to grow closer to God · Offline, no ads</p>
       <p class="sub">Package: com.nezyops.rooted · Works on Redmi A3</p>
     </div>
   </div>
@@ -298,7 +342,7 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
 <div class="nav">
   <button class="navBtn active" data-view="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 10 3l7 7.5V20a1 1 0 0 1-1 1H13v-6H7v6H4a1 1 0 0 1-1-1Z"/></svg></span><span class="lbl">Home</span></button>
   <button class="navBtn" data-view="read"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><span class="lbl">Bible</span></button>
-  <button class="navBtn center" onclick="newVerse();toast('New verse!')">+</button>
+  <button class="navBtn center" onclick="newVerse();toast('New verse!')"><span class="ic">+</span><span class="lbl">New</span></button>
   <button class="navBtn" data-view="devotional"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 15 21l-5-7-7-5Z"/></svg></span><span class="lbl">Devotion</span></button>
   <button class="navBtn" data-view="plan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span><span class="lbl">Plan</span></button>
   <button class="navBtn" data-view="profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="lbl">Me</span></button>
@@ -307,12 +351,18 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
 
 <script>
 const verses=[
-["Rooted in Him","Colossians 2:6-7","Continue to live your lives in him, rooted and built up in him, strengthened in the faith as you were taught, and overflowing with thankfulness."],
-["Be strong","Joshua 1:9","Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go."],
-["You are loved","Jeremiah 29:11","For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, plans to give you hope and a future."],
-["Peace","Philippians 4:6-7","Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God will guard your hearts."],
-["Light","Psalm 119:105","Your word is a lamp for my feet, a light on my path."],
-["Grow","2 Peter 3:18","Grow in the grace and knowledge of our Lord and Savior Jesus Christ."]
+["Rooted in Him","Colossians 2:6-7","Continue to live your lives in him, rooted and built up in him, strengthened in the faith as you were taught, and overflowing with thankfulness.","Faith"],
+["Be strong","Joshua 1:9","Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.","Strength"],
+["You are loved","Jeremiah 29:11","For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, plans to give you hope and a future.","Hope"],
+["Peace","Philippians 4:6-7","Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God will guard your hearts.","Peace"],
+["Light","Psalm 119:105","Your word is a lamp for my feet, a light on my path.","Faith"],
+["Grow","2 Peter 3:18","Grow in the grace and knowledge of our Lord and Savior Jesus Christ.","Strength"],
+["Perfect love","1 John 4:18","There is no fear in love. But perfect love drives out fear, because fear has to do with punishment. The one who fears is not made perfect in love.","Love"],
+["Come to me","Matthew 11:28","Come to me, all you who are weary and burdened, and I will give you rest.","Peace"],
+["Strength renewed","Isaiah 40:31","But those who hope in the LORD will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint.","Strength"],
+["Hope in Him","Psalm 31:24","Be strong and take heart, all you who hope in the LORD.","Hope"],
+["Love your neighbour","Mark 12:31","Love your neighbour as yourself. There is no commandment greater than these.","Love"],
+["Faith that moves","Hebrews 11:1","Now faith is confidence in what we hope for and assurance about what we do not see.","Faith"]
 ];
 const books=[
 ["Psalm 23","The LORD is my shepherd, I lack nothing.\nHe makes me lie down in green pastures, he leads me beside quiet waters,\nhe refreshes my soul. He guides me along the right paths for his name's sake.\nEven though I walk through the darkest valley, I will fear no evil, for you are with me;\nyour rod and your staff, they comfort me.\nYou prepare a table before me in the presence of my enemies.\nYou anoint my head with oil; my cup overflows.\nSurely your goodness and love will follow me all the days of my life,\nand I will dwell in the house of the LORD forever."],
@@ -339,11 +389,27 @@ const planDays=[
 let verseIdx=Math.floor((Date.now()/864e5)%verses.length);
 let state=JSON.parse(localStorage.getItem('rooted_state')||'{}');
 state.plan=state.plan||[false,false,false,false,false,false,false];
+state.favorites=state.favorites||[];state.checkins=state.checkins||{};state.amens=state.amens||0;state.readCount=state.readCount||0;state.viewedCount=state.viewedCount||0;state.reminder=state.reminder||{on:true,time:'08:00'};state.theme=state.theme||'All';
 function save(){localStorage.setItem('rooted_state',JSON.stringify(state))}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 function go(v){document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0});updateProgress()}
-function newVerse(){verseIdx=(verseIdx+1)%verses.length;renderVerse()}
-function renderVerse(){let v=verses[verseIdx];document.getElementById('verseText').textContent='"'+v[2]+'"';document.getElementById('verseRef').textContent=v[1];let sv=document.getElementById('startVerse');if(sv)sv.textContent='"'+v[2]+'"';let sr=document.getElementById('startRef');if(sr)sr.textContent=v[1]}
+function themePool(){let t=state.theme||'All';if(t==='All')return verses;let p=verses.filter(v=>v[3]===t);return p.length?p:verses}
+function newVerse(){let pool=themePool();let next=verseIdx;while(pool.length>1&&verseIdx===verses.indexOf(next))next=pool[Math.floor(Math.random()*pool.length)];verseIdx=verses.indexOf(next);state.viewedCount=(state.viewedCount||0)+1;save();renderVerse();updateStats()}
+function setTheme(t){state.theme=t;save();document.querySelectorAll('.themeChip').forEach(c=>c.classList.toggle('sel',c.dataset.theme===t));let pool=themePool();verseIdx=verses.indexOf(pool[Math.floor(Math.random()*pool.length)]);state.viewedCount=(state.viewedCount||0)+1;save();renderVerse();updateStats();toast('Theme: '+t)}
+function renderVerse(){let v=verses[verseIdx];document.getElementById('verseText').textContent='"'+v[2]+'"';document.getElementById('verseRef').textContent=v[1]+(v[3]?' \u00b7 '+v[3]:'');let fb=document.getElementById('favBtn');if(fb)fb.classList.toggle('afav',isFav());let sv=document.getElementById('startVerse');if(sv)sv.textContent='"'+v[2]+'"';let sr=document.getElementById('startRef');if(sr)sr.textContent=v[1]}
+function streakCount(){
+ let keys=Object.keys(state.checkins).filter(k=>state.checkins[k]).sort();
+ if(!keys.length)return state.streak||1;
+ let s=0;let d=new Date();
+ for(let i=0;i<365;i++){
+   let key=d.toISOString().slice(0,10);
+   if(state.checkins[key])s++;
+   else if(i===0)continue;
+   else break;
+   d.setDate(d.getDate()-1);
+ }
+ return s>0?s:(state.streak||1);
+}
 function updateProgress(){
  let done=state.plan.filter(Boolean).length;
  let pct=Math.round(done/7*100);
@@ -354,9 +420,18 @@ function updateProgress(){
  document.getElementById('dayPct').textContent=pct+'%';
  document.getElementById('dayBar').style.width=pct+'%';
  document.getElementById('progressPill').textContent=pct+'%';
- let streak=done>0? (state.streak||1):1;
- document.getElementById('streakPill').textContent='Day '+streak;
+ let streak=streakCount();
+ document.getElementById('streakPillText').textContent='Day '+streak;
  document.querySelectorAll('#planList li').forEach((li,i)=>li.classList.toggle('done',state.plan[i]));
+ updateStats();
+}
+function updateStats(){
+ let sp=document.getElementById('statPlan');if(sp)sp.textContent=Math.round(state.plan.filter(Boolean).length/7*100)+'%';
+ let sr=document.getElementById('statRead');if(sr)sr.textContent=state.readCount||0;
+ let sf=document.getElementById('statFav');if(sf)sf.textContent=(state.favorites||[]).length;
+ let sa=document.getElementById('statAmen');if(sa)sa.textContent=state.amens||0;
+ let sc=document.getElementById('statCheck');if(sc)sc.textContent=Object.values(state.checkins).filter(Boolean).length;
+ let sv=document.getElementById('statVerses');if(sv)sv.textContent=state.viewedCount||0;
 }
 function openDev(i){
  let d=devotions[i];
@@ -366,29 +441,76 @@ function openDev(i){
  document.getElementById('devCard').scrollIntoView({behavior:'smooth'});
  document.querySelectorAll('.notifRow .dot').forEach(el=>el.style.display='none');
 }
+function isFav(){return state.favorites.includes(verses[verseIdx][1])}
+function toggleFav(){let ref=verses[verseIdx][1];let i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed from favorites')}else{state.favorites.push(ref);toast('Saved to favorites!')}save();renderVerse();renderFavorites();updateStats()}
+function renderFavorites(){
+ let el=document.getElementById('favList');if(!el)return;
+ if(!state.favorites.length){el.innerHTML='<p class="sub">No favorites yet — tap Save on a verse to keep it here.</p>';return}
+ el.innerHTML=state.favorites.map(ref=>{
+   let v=verses.find(x=>x[1]===ref);
+   if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--grey)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Georgia,serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#FF6D29">★</span></div>';
+   return '<div class="favItem"><div><b>'+ref+'</b></div></div>';
+ }).join('');
+}
+function loadFavVerse(ref){let i=verses.findIndex(x=>x[1]===ref);if(i>=0){verseIdx=i;renderVerse();go('home');toast('Loaded: '+ref)}}
+function sayAmen(){state.amens=(state.amens||0)+1;save();updateStats();toast('Amen! Total '+state.amens)}
+function shareText(t){if(navigator.share){navigator.share({title:'Rooted',text:t}).catch(()=>{})}else{navigator.clipboard&&navigator.clipboard.writeText(t);toast('Copied to share!')}}
+function doSearch(q){
+ let res=document.getElementById('searchResults');if(!res)return;
+ q=(q||'').trim().toLowerCase();
+ if(q.length<2){res.innerHTML='';return}
+ let hits=[];
+ books.forEach((b,i)=>{let low=(b[0]+' '+b[1]).toLowerCase();let idx=low.indexOf(q);if(idx>=0)hits.push({i, snippet:(b[1].slice(Math.max(0,idx-40),idx+120))})});
+ if(!hits.length){res.innerHTML='<div class="searchRes">No results for "'+q+'"</div>';return}
+ res.innerHTML=hits.slice(0,5).map(h=>'<div class="searchRes" onclick="readBook('+h.i+')"><b>'+books[h.i][0]+'</b> — ...'+h.snippet.replace(/</g,'&lt;')+'...</div>').join('');
+}
+function toggleCheckin(){
+ let todayStr=new Date().toISOString().slice(0,10);
+ let nowOn=!state.checkins[todayStr];
+ if(nowOn){state.checkins[todayStr]=true}else{delete state.checkins[todayStr]}
+ save();renderCalendar();updateProgress();
+ if(nowOn){let s=streakCount();if(s===3||s===7)toast('Congratulations! '+s+'-day streak!');else toast('Checked in! Day '+s)}else toast('Check-in removed');
+}
 document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
 document.getElementById('newBtn').addEventListener('click',newVerse);
 document.getElementById('copyBtn').addEventListener('click',()=>{let v=verses[verseIdx];navigator.clipboard&&navigator.clipboard.writeText('"'+v[2]+'" — '+v[1]);toast('Verse copied!')});
+document.getElementById('favBtn').addEventListener('click',toggleFav);
+document.getElementById('shareVerseBtn').addEventListener('click',()=>{let v=verses[verseIdx];shareText('"'+v[2]+'" -- '+v[1]+' (Rooted)')});
+document.querySelectorAll('.themeChip').forEach(c=>c.addEventListener('click',()=>setTheme(c.dataset.theme)));
 document.getElementById('copyDev').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('devTitle').textContent+'\n'+document.getElementById('devBody').textContent+'\n'+document.getElementById('devPrompt').textContent);toast('Copied!')});
 document.getElementById('saveNotes').addEventListener('click',()=>{state.notes=document.getElementById('notes').value;save();toast('Note saved!')});
-let sb=document.getElementById('shareBtn');if(sb)sb.addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('devTitle').textContent+'\n'+document.getElementById('devBody').textContent);toast('Shared!')});
+let sb=document.getElementById('shareBtn');if(sb)sb.addEventListener('click',()=>shareText(document.getElementById('devTitle').textContent+'\n'+document.getElementById('devBody').textContent));
 function resetPlan(){state.plan=[false,false,false,false,false,false,false];save();updateProgress();toast('Plan reset')}
 document.getElementById('bookGrid').innerHTML=books.map((b,i)=>`<button class="tile" style="background:#${['F1EBFF','FFF0F3','FFF6DE','FFF0E6','E6FFF9','F3EDFF'][i%6]}" onclick="readBook(${i})"><div class="tileImg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C1F33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div><b>${b[0]}</b><span>Tap to read</span></button>`).join('');
-function readBook(i){document.getElementById('chapterTitle').textContent=books[i][0];document.getElementById('chapterText').textContent=books[i][1];window.scrollTo({top:document.getElementById('chapterText').getBoundingClientRect().top+scrollY-80,behavior:'smooth'});state.streak=(state.streak||1)+1;save();updateProgress()}
+function readBook(i){document.getElementById('chapterTitle').textContent=books[i][0];document.getElementById('chapterText').textContent=books[i][1];window.scrollTo({top:document.getElementById('chapterText').getBoundingClientRect().top+scrollY-80,behavior:'smooth'});state.streak=(state.streak||1)+1;state.readCount=(state.readCount||0)+1;save();updateProgress()}
 document.getElementById('planList').innerHTML='<ul class="checklist">'+planDays.map((d,i)=>`<li onclick="togglePlan(${i})"><div class="chk">✓</div><div class="lab">${d[0]}<small>${d[1]}</small></div></li>`).join('')+'</ul>';
 function togglePlan(i){state.plan[i]=!state.plan[i];if(state.plan[i]&&state.plan.every(Boolean))state.streak=(state.streak||1)+1;save();updateProgress()}
 let cal=document.getElementById('calStrip');
-let days=['S','M','T','W','T','F','S'];
-let today=new Date().getDay();
-cal.innerHTML=days.map((d,i)=>`<div class="calDay ${i===today?'today':''}"><b>${d}</b>${i+1}</div>`).join('');
-document.getElementById('remSwitch').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
+function renderCalendar(){
+ let days=['S','M','T','W','T','F','S'];
+ let todayIdx=new Date().getDay();
+ cal.innerHTML=days.map((d,i)=>{
+   let date=new Date();date.setDate(date.getDate()-(todayIdx-i));if(i>todayIdx)date.setDate(date.getDate()-7);
+   let key=date.toISOString().slice(0,10);
+   let isToday=(i===todayIdx);
+   let checked=state.checkins[key];
+   return `<div class="calDay ${isToday?'today':''} ${checked?'checked':''}" ${isToday?'onclick="toggleCheckin()"':''} title="${key}"><b>${d}</b>${date.getDate()}</div>`
+ }).join('');
+}
+renderCalendar();
+document.getElementById('remSwitch').classList.toggle('on',!!(state.reminder&&state.reminder.on));
+document.getElementById('remSwitch').addEventListener('click',e=>{state.reminder.on=!state.reminder.on;e.currentTarget.classList.toggle('on',state.reminder.on);save();toast(state.reminder.on?'Reminder on at '+(state.reminder.time||'08:00'):'Reminder off')});
+let rt=document.getElementById('reminderTime');if(rt){rt.value=state.reminder.time||'08:00';rt.addEventListener('change',()=>{state.reminder.time=rt.value;save();toast('Reminder set to '+rt.value)})}
 document.getElementById('bigSwitch').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');document.body.style.fontSize=e.currentTarget.classList.contains('on')?'17px':''});
-document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');let c=s.dataset.c;if(c==='lime')document.documentElement.style.setProperty('--lime','#2C1F33');if(c==='blue')document.documentElement.style.setProperty('--lime','#7226FF');if(c==='peach')document.documentElement.style.setProperty('--lime','#FF6D29');toast('Accent saved!')}));
+document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');let c=s.dataset.c;let r=document.documentElement.style;if(c==='lime'){r.setProperty('--lime','#2C1F33');r.setProperty('--nav-bg','#2C1F33');r.setProperty('--nav-active','#FFFFFF')}if(c==='blue'){r.setProperty('--lime','#7226FF');r.setProperty('--nav-bg','#160078');r.setProperty('--nav-active','#FFE5F1')}if(c==='peach'){r.setProperty('--lime','#FF6D29');r.setProperty('--nav-bg','#453027');r.setProperty('--nav-active','#FFE5F1')}toast('Accent saved!')}));
 function startApp(){document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1')}
 document.getElementById('getStarted').addEventListener('click',startApp);
 document.getElementById('alreadyBtn').addEventListener('click',startApp);
 if(!localStorage.getItem('rooted_started'))document.getElementById('startup').classList.add('show');
 document.getElementById('notes').value=state.notes||'';
+let bs=document.getElementById('bibleSearch');if(bs)bs.addEventListener('input',()=>doSearch(bs.value));
+document.querySelectorAll('.themeChip').forEach(c=>c.classList.toggle('sel',c.dataset.theme===(state.theme||'All')));
+renderFavorites();
 let sd=document.getElementById('startDate');if(sd)sd.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 renderVerse();openDev(0);updateProgress();
 </script>
