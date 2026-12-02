@@ -7,204 +7,154 @@
 <title>Rooted — Grow Closer to God</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
---violet:#2C1F33;--violet2:#160078;--violet3:#010030;--gold:#B9A38B;--gold-light:#E8D9C1;
---pink:#FFE5F1;--magenta:#F042FF;--purple:#7226FF;--cyan:#87F5F5;--orange:#FF6D29;--brown:#453027;
---ink:#161316;--grey:#6B7280;--bg:#F8F5FB;--card:#FFFFFF;--line:#E8E0EC;--black:#161316;
---lime:#7226FF;--cream:#FFF6DE;--cream2:#FFE5F1;--nav-bg:#2C1F33;--nav-active:#FFFFFF;--nav-ink:#FFFFFF;
-}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Neue Montreal",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;overflow-x:hidden;background:
-radial-gradient(700px 320px at 85% -5%, rgba(255,229,241,.95), rgba(255,229,241,0) 62%),
-radial-gradient(640px 300px at -10% 12%, rgba(185,163,139,.22), rgba(185,163,139,0) 60%),
-var(--bg)}
-.script{font-family:Georgia,serif;font-weight:700;letter-spacing:-.01em}
-.app{max-width:560px;margin:0 auto;padding:16px 16px 164px;position:relative}
-.top{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 10px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{font-size:30px;color:var(--violet);line-height:1}
-.wave{display:none}
-button{font-family:inherit;cursor:pointer}
-h1{font-size:34px;line-height:1.02;letter-spacing:-.03em;margin:10px 0 8px;font-weight:800;color:var(--ink)}
-h1 em{font-style:normal;color:var(--purple)}
-h2{font-size:22px;margin:8px 0;font-weight:800}
-.sub{font-size:14px;line-height:1.55;color:var(--grey);margin:0 0 14px;max-width:44ch}
-.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);font-weight:800}
-.card{background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(44,31,51,.08);border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 14px 30px rgba(44,31,51,.07);animation:rise .55s both}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.verseCard{background:linear-gradient(160deg,#FFF6DE 0%,#FFE5F1 55%,#FFFFFF 100%);border:1px solid rgba(185,163,139,.35);border-radius:24px;padding:20px;margin:12px 0;box-shadow:0 16px 34px rgba(114,38,255,.10);animation:rise .6s both}
-.verse{font-family:Georgia,serif;font-size:21px;line-height:1.45;font-weight:700;margin:10px 0 6px;color:var(--violet)}
-.ref{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--grey)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.btn{appearance:none;border:2px solid var(--violet);cursor:pointer;border-radius:999px;padding:13px 20px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s, box-shadow .2s;min-height:48px}
-.btn:active{transform:scale(.96)}
-.btnNavy{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 10px 22px rgba(44,31,51,.22)}
-.btnLime{background:linear-gradient(90deg,#F042FF,#7226FF);color:#fff;border-color:transparent;box-shadow:0 12px 24px rgba(240,66,255,.28)}
-.btnGhost{background:#fff;color:var(--ink);border-color:rgba(44,31,51,.10)}
-.btnOutline{background:transparent;color:var(--violet);border-color:var(--gold)}
-.pill{border-radius:999px;background:#fff;border:1px solid rgba(44,31,51,.10);padding:9px 13px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px}
+:root{--violet:#2C1F33;--gold:#B9A38B;--bg:#F8F5FB;--line:#E9E2F5;--ink:#161316;--grey:#6B7280;--nav-bg:#2C1F33;--nav-active:#FFFFFF;--purple:#7226FF;--magenta:#F042FF;--cream:#FFF6DE}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+.script{font-family:Georgia,serif;font-weight:700}
+.app{max-width:560px;margin:0 auto;padding:20px 18px 120px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
+.brand .logo{font-size:26px;color:var(--violet)}
+.pill{border-radius:999px;background:#fff;border:1px solid var(--line);padding:8px 12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.headerCard{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#2C1F33 0%,#160078 100%);color:#fff;border-radius:24px;padding:18px;margin:10px 0;box-shadow:0 16px 30px rgba(22,0,120,.22)}
-.headerCard .sub{color:rgba(255,255,255,.72);margin:2px 0 0}
-.avatar{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
-.calStrip{display:flex;gap:6px;margin:12px 0}
-.calDay{flex:1;text-align:center;padding:9px 2px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--grey)}
-.calDay b{display:block;font-size:14px;color:var(--ink)}
-.calDay.today{background:linear-gradient(135deg,#F042FF,#7226FF);color:#fff;border-color:transparent}
+h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:8px 0;font-weight:800;color:var(--ink)}
+h2{font-size:22px;margin:8px 0;font-weight:800}
+.sub{font-size:14px;line-height:1.6;color:var(--grey);margin:0 0 12px;max-width:44ch}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8A7CA3;font-weight:800;margin-top:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 10px 24px rgba(44,31,51,.05);animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.verse{font-family:Georgia,serif;font-size:21px;line-height:1.55;font-weight:400;margin:10px 0 6px;color:var(--violet)}
+.ref{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--grey)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{appearance:none;border:2px solid var(--violet);cursor:pointer;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.btn:active{transform:scale(.97)}
+.btnNavy{background:var(--violet);color:#fff;border-color:var(--violet)}
+.btnGhost{background:#fff;color:var(--ink);border-color:var(--line)}
+.chipRow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chip.sel{border-color:var(--violet);background:#F6F0FF}
+.barWrap{height:8px;border-radius:999px;background:#EFE9F6;overflow:hidden;margin:10px 0}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,#F042FF,#7226FF);border-radius:999px;transition:width .7s ease}
+.metaRow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--grey);font-weight:700}
+.calStrip{display:flex;gap:6px;margin:12px 0 6px}
+.calDay{flex:1;text-align:center;padding:8px 2px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--grey)}
+.calDay b{display:block;font-size:13px;color:var(--ink)}
+.calDay.today{background:var(--violet);color:#fff;border-color:var(--violet)}
 .calDay.today b{color:#fff}
-.tileGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.tile{border-radius:22px;padding:14px;min-height:112px;text-align:left;border:1px solid var(--line);cursor:pointer}
-.tile b{font-size:15px}
-.tile span{display:block;font-size:12px;color:var(--grey);margin-top:4px;line-height:1.4}
-.tileImg{height:52px;border-radius:14px;background:rgba(255,255,255,.65);display:grid;place-items:center;font-size:24px;margin-bottom:8px}
-.listTitle{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;margin:6px 0;letter-spacing:-.02em}
-.badge{background:linear-gradient(90deg,#F042FF,#7226FF);color:#fff;border-radius:50%;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;font-weight:900;padding:0 6px}
-.group{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin:18px 0 8px}
-.notifRow{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.86);border-radius:18px;padding:12px;margin:8px 0;border:1px solid var(--line);cursor:pointer;width:100%;text-align:left;animation:rise .5s both}
-.notifTile{width:48px;height:48px;border-radius:14px;background:var(--violet);display:grid;place-items:center;flex:0 0 auto;color:#fff}
-.notifTile svg{width:24px;height:24px}
-.notifRow p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
-.notifRow .dot{width:11px;height:11px;border-radius:50%;background:#FF3B30;margin-left:auto;flex:0 0 auto}
-.barWrap{height:12px;border-radius:999px;background:#EFE9F6;overflow:hidden;margin:12px 0}
-.bar{height:100%;width:0%;background:linear-gradient(90deg,#F042FF,#7226FF);border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
-.metaRow{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--grey);font-weight:800}
+input,textarea{width:100%;border-radius:14px;border:1.5px solid var(--line);padding:13px;font-size:15px;outline:none;background:#fff;font-family:inherit;margin:6px 0}
+textarea{min-height:100px}
+input:focus,textarea:focus{border-color:var(--gold)}
+.transList{max-height:240px;overflow-y:auto;margin-top:10px;border:1px solid var(--line);border-radius:16px;padding:6px}
+.transItem{width:100%;text-align:left;border:0;background:#fff;border-radius:12px;padding:12px;cursor:pointer;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.transItem small{color:var(--grey);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.transItem.sel{background:#F6F0FF;border:1px solid var(--violet)}
+.bookList{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:420px;overflow-y:auto}
+#bookGrid .tile{width:100%;border:1px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+#bookGrid .tile b{font-size:15px}
+#bookGrid .tile span{font-size:12px;color:var(--grey)}
+#bookGrid .tile.sel{border-color:var(--violet);background:#F6F0FF}
+#bookGrid .tileImg{display:none}
+.chGrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chBtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer}
+.chBtn.cur{background:var(--violet);color:#fff;border-color:var(--violet)}
+.readerBar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.readerBar .btn{min-height:40px;padding:8px 14px;font-size:13px}
+.fontCtrl{display:flex;align-items:center;gap:6px}
+.fontCtrl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800}
+.fontCtrl span{font-size:13px;font-weight:700;min-width:20px;text-align:center}
+.readStatus{font-size:12px;color:var(--grey);margin:4px 0 10px}
+.chapterText{font-family:Georgia,serif;font-size:18px;line-height:1.85;color:var(--ink)}
+.chapterText p{margin:0 0 14px}
+.chapterText .vn{font-size:12px;font-weight:800;color:#B9A38B;margin-right:8px;vertical-align:top}
+.chapterText h4{margin:18px 0 8px;font-family:Georgia,serif}
+.spinner{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--violet);border-radius:50%;animation:spin 0.8s linear infinite;margin:10px auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.actionBar{display:flex;gap:8px;margin-top:18px}
+.actionBar button{flex:1;border-radius:999px;border:1px solid var(--line);background:#fff;padding:12px 8px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.actionBar button svg{width:18px;height:18px}
+.toggleRow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.switch{width:52px;height:30px;border-radius:999px;background:#D8D0E2;position:relative;cursor:pointer;display:inline-block;vertical-align:middle;flex:0 0 auto}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;border:1px solid var(--line)}
+.switch.on{background:var(--violet)}
+.switch.on::after{left:23px}
+.statGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.statBox{background:#F8F5FB;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.statBox b{font-size:22px;display:block}
+.statBox span{font-size:11px;color:var(--grey);font-weight:700}
+.swatches{display:flex;gap:10px;margin-top:10px}
+.swatch{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer;font-weight:900;display:grid;place-items:center;background:var(--violet);color:#fff}
+.swatch.sel{border-color:var(--gold)}
+.view{display:none}
+.view.active{display:block}
+.nav{position:fixed;left:12px;right:12px;bottom:10px;z-index:10;height:72px;max-width:560px;margin:0 auto;display:flex;align-items:stretch;gap:0;padding:6px 8px;border-radius:26px;background:var(--nav-bg);box-shadow:0 16px 32px rgba(22,19,22,.28)}
+.navBtn{flex:1;border:0;background:transparent;color:#fff;padding:0;font-size:10px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px}
+.navBtn .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:0 0 44px}
+.navBtn .ic svg{width:24px;height:24px;display:block}
+.navBtn.active .ic{background:var(--nav-active);color:var(--nav-bg)}
+.navBtn.center .ic{background:var(--gold);color:var(--violet);font-size:24px;font-weight:800}
+.navBtn .lbl{font-size:10px;line-height:1;color:rgba(255,255,255,.75)}
+.navBtn.active .lbl{color:#fff}
+#startup{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
+#startup.show{display:flex}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF6DE 0%,#FFE9A8 34%,#FFD9B0 62%,#FFE5F1 100%);padding:34px 18px 96px;text-align:center}
+.sun{width:150px;height:150px;margin:6px auto 4px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #FFE3A3 0%, #FFB347 46%, #FF6D29 100%);box-shadow:0 0 0 16px rgba(255,217,160,.32),0 16px 32px rgba(255,109,41,.22)}
+.clouds{position:absolute;left:0;right:0;top:112px;pointer-events:none}
+.heroDate{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#7A5A3A;margin-top:12px}
+.heroTitle{font-family:Georgia,serif;font-size:32px;margin:8px 0 6px;color:var(--violet)}
+#startVerse{font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#3A2B12;max-width:30ch;margin:8px auto 4px}
+#startRef{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#8A6A3B}
+.dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(44,31,51,.18)}
+.dots i:first-child{width:22px;border-radius:999px;background:var(--violet)}
+.startCard{margin:-64px 16px 18px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:20px;box-shadow:0 18px 36px rgba(44,31,51,.12)}
+.startCard .field{margin:8px 0}
+.forgot{background:none;border:0;color:var(--violet);font-weight:800;font-size:13px;padding:6px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--grey);font-size:12px;margin:12px 0}
+.divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--violet);color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;white-space:nowrap}
+.toast.show{opacity:1}
+footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
+.favItem{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;cursor:pointer;font-size:13px}
+.searchRes{font-size:13px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;cursor:pointer}
 .checklist{list-style:none;margin:10px 0 0;padding:0}
 .checklist li{display:flex;gap:11px;align-items:flex-start;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line);margin:8px 0;cursor:pointer}
 .chk{width:28px;height:28px;border-radius:50%;border:2px solid var(--violet);display:grid;place-items:center;flex:0 0 auto;background:#fff;color:transparent;font-weight:900}
-.done .chk{background:linear-gradient(135deg,#F042FF,#7226FF);border-color:transparent;color:#fff}
+.done .chk{background:var(--violet);border-color:var(--violet);color:#fff}
 .lab{font-size:14px;font-weight:700;line-height:1.4}
 .lab small{display:block;color:var(--grey);font-weight:600;font-size:12px;margin-top:2px}
 .done .lab{opacity:.6;text-decoration:line-through}
-textarea,input{width:100%;border-radius:14px;border:1.5px solid var(--line);padding:13px;font-size:15px;outline:none;background:#fff;font-family:inherit}
-textarea{min-height:100px}
-textarea:focus,input:focus{border-color:var(--gold)}
-.chapterText{font-family:Georgia,serif;font-size:18px;line-height:1.85;color:var(--ink);white-space:pre-wrap}
-.swatches{display:flex;gap:10px;margin-top:12px}
-.swatch{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer;font-weight:900;display:grid;place-items:center}
-.swatch.sel{border-color:var(--violet)}
-.toggleRow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.switch{width:52px;height:30px;border-radius:999px;background:#D8D0E2;position:relative;cursor:pointer;flex:0 0 auto}
-.switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;border:1px solid var(--line)}
-.switch.on{background:var(--purple)}
-.switch.on::after{left:23px}
-/* HOMEBAR v1.4 — 5 tabs, + dead centre, one straight baseline */
-.nav{position:fixed;left:12px;right:12px;bottom:10px;z-index:10;height:76px;max-width:560px;margin:0 auto;display:flex;flex-direction:row;align-items:stretch;justify-content:space-between;gap:0;padding:6px 8px;border-radius:28px;background:var(--nav-bg);box-shadow:0 18px 36px rgba(22,19,22,.35)}
-.navBtn{flex:1 1 0;width:0;border:0;background:transparent;color:var(--nav-ink);padding:0;border-radius:16px;font-size:10px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;min-height:64px;min-width:0;margin:0}
-.navBtn .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:background .2s;flex:0 0 44px;line-height:1;margin:0}
-.navBtn .ic svg{width:24px;height:24px;display:block}
-.navBtn:not(.active) .ic{color:#fff}
-.navBtn.active{color:#fff}
-.navBtn.active .ic{background:var(--nav-active);color:var(--nav-bg)}
-.navBtn.center{flex:1 1 0;background:transparent;border:0;box-shadow:none;color:var(--nav-ink);margin:0}
-.navBtn.center .ic{background:var(--gold);color:var(--violet);font-size:24px;font-weight:800;width:44px;height:44px;flex:0 0 44px}
-.navBtn .lbl{font-size:10px;line-height:1;letter-spacing:.02em;color:rgba(255,255,255,.78);min-height:12px;text-align:center;display:block;margin:0}
-.navBtn.active .lbl{color:#fff}
-.navBtn.center .lbl{color:#fff}
-.view{display:none}
-.view.active{display:block}
-/* Startup */
-#startup{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column;overflow-y:auto}
-#startup.show{display:flex}
-.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFF6DE 0%,#FFE9A8 34%,#FFD9B0 62%,#FFE5F1 100%);padding:34px 18px 106px;text-align:center}
-.sun{width:164px;height:164px;margin:2px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #FFE3A3 0%, #FFB347 46%, #FF6D29 100%);box-shadow:0 0 0 18px rgba(255,217,160,.35), 0 18px 38px rgba(255,109,41,.28)}
-.clouds{position:absolute;left:0;right:0;top:118px;pointer-events:none}
-.heroDate{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--brown);margin-top:10px}
-.heroTitle{font-family:Georgia,serif;font-size:34px;letter-spacing:.02em;margin:10px 0 6px;color:var(--violet)}
-#startVerse{font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#3A2B12;max-width:30ch;margin:8px auto 4px}
-#startRef{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#8A6A3B}
-.dots{display:flex;gap:8px;justify-content:center;margin:16px 0 4px}
-.dots i{width:8px;height:8px;border-radius:50%;background:rgba(44,31,51,.18)}
-.dots i:first-child{width:22px;border-radius:999px;background:var(--violet)}
-.startCard{position:relative;z-index:2;margin:-72px 16px 18px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(44,31,51,.08);border-radius:28px;padding:20px;box-shadow:0 22px 44px rgba(44,31,51,.14)}
-.startCard .field{margin:10px 0}
-.startCard .field input{border-radius:14px}
-.forgot{background:none;border:0;color:var(--purple);font-weight:800;font-size:13px;padding:8px;align-self:flex-end}
-.divider{display:flex;align-items:center;gap:12px;color:var(--grey);font-size:12px;margin:14px 0}
-.divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
-.googleBtn{width:100%}
-.mascotWrap{display:none}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--violet);color:#fff;padding:11px 16px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;white-space:nowrap}
-.toast.show{opacity:1}
-footer{text-align:center;font-size:11px;color:var(--grey);padding:16px 0}
-.mascotSmall{width:72px;height:auto}
-.empty{text-align:center;padding:22px 10px}
-.chipRow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(44,31,51,.12);background:#fff;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:800}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--gold)}
-.actionBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.actionBar button{border-radius:16px;border:1px solid var(--line);background:#fff;padding:11px 6px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:7px}
-.actionBar button svg{width:19px;height:19px}
-.cloudGirl{width:72px;height:56px}
-.headerCard .pill{background:#fff;color:var(--ink)}
-.themeChip{cursor:pointer}
-.themeChip.sel{outline:2px solid var(--violet);outline-offset:1px}
-.favItem{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;cursor:pointer}
-.searchRes{font-size:13px;color:var(--ink);background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:10px;margin:6px 0;cursor:pointer}
-.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.statBox{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px}
-.statBox b{font-size:20px;display:block}
-.statBox span{font-size:11px;color:var(--grey);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-.calDay{cursor:pointer}
-.calDay.checked{outline:2px solid var(--gold);background:#FFF6DE;color:var(--ink)}
-.afav svg{fill:#FF6D29;stroke:#FF6D29}
-@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
-.pop{animation:pop .4s both}
-input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
-
-/* ===== UPGRADE v1.4: connected premium system, all screens ===== */
-.view h1{font-size:32px;margin:6px 0 6px}
-.card,.verseCard,.headerCard{border-radius:24px}
-.chapterText{font-size:18px}
-.chapterText p{margin:0 0 10px}
-.chapterText .vn{display:inline-block;min-width:22px;font-family:-apple-system,system-ui,sans-serif;font-size:11px;font-weight:800;color:var(--purple);vertical-align:super;margin-right:4px}
-.chGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 6px;max-height:240px;overflow-y:auto;padding:2px}
-.chBtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 0;font-size:15px;font-weight:800;min-height:48px;color:var(--ink);cursor:pointer}
-.chBtn.cur{background:linear-gradient(135deg,#F042FF,#7226FF);color:#fff;border-color:transparent}
-.chGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0 6px;max-height:240px;overflow-y:auto;padding:2px}
-.readerBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0;flex-wrap:wrap}
-.readerBar .btn{padding:10px 14px;min-height:44px;font-size:13px}
-.fontCtrl{display:flex;align-items:center;gap:6px}
-.fontCtrl button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;font-weight:900;font-size:16px;cursor:pointer;color:var(--violet)}
-.fontCtrl span{font-size:12px;font-weight:800;color:var(--grey);min-width:34px;text-align:center}
-.bookMeta{font-size:12px;color:var(--grey);font-weight:700;margin-top:2px}
-.spinner{width:28px;height:28px;border-radius:50%;border:3px solid #EDE7FF;border-top-color:var(--violet,#2C1F33);margin:18px auto;animation:spin 0.9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.transList{max-height:190px;overflow-y:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.transItem{display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line,#E7E0F5);background:#fff;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink,#2C1F33)}
-.transItem.sel{outline:2px solid var(--violet,#2C1F33);background:#F1EBFF}
-.transItem small{color:var(--grey,#8A8496);font-weight:600}
-.readStatus{font-size:12px;font-weight:700;color:var(--grey,#8A8496);margin:2px 0 8px}
-.chapterText h4{font-family:-apple-system,system-ui,sans-serif;font-size:13px;letter-spacing:.04em;margin:14px 0 6px;color:var(--violet,#2C1F33)}
-.tile{min-height:118px}
-.tile.sel{outline:2px solid var(--violet);outline-offset:2px}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.timeInp{width:auto;margin:0;padding:6px 8px}
+.body{font-size:15px;line-height:1.65}
+.notifRow{display:none}
+.listTitle{display:none}
+.group{display:none}
+.badge{display:none}
+.tileGrid{display:none}
 </style>
 </head>
 <body>
-
-<!-- STARTUP -->
 <div id="startup">
   <div class="hero">
     <div class="sun"></div>
-    <svg class="clouds" viewBox="0 0 360 60" aria-hidden="true"><path d="M18 42 Q22 22 50 24 Q62 10 86 16 Q106 6 126 18 Q150 10 166 22 Q194 28 190 42 Q192 52 178 52 L30 52 Q16 52 18 42Z" fill="#FFFFFF" opacity=".92"/><path d="M212 42 Q216 24 242 26 Q254 12 278 18 Q298 8 316 20 Q340 14 344 30 Q348 52 330 52 L224 52 Q210 52 212 42Z" fill="#FFFFFF" opacity=".85"/></svg>
+    <svg class="clouds" viewBox="0 0 360 60" aria-hidden="true"><path d="M18 42 Q22 22 50 24 Q62 10 86 16 Q106 6 126 18 Q150 10 166 22 Q194 28 190 42 Q192 52 178 52 L30 52 Q16 52 18 42Z" fill="#FFFFFF" opacity=".92"/><path d="M220 44 Q224 28 248 30 Q260 18 280 24 Q298 16 314 26 Q334 32 332 44 Q332 52 322 52 L232 52 Q218 52 220 44Z" fill="#FFFFFF" opacity=".7"/></svg>
     <div class="heroDate" id="startDate">Morning</div>
     <div class="heroTitle">MORNING VERSE</div>
-    <div id="startVerse">"Your word is a lamp for my feet, a light on my path."</div>
-    <div id="startRef">Psalm 119:105</div>
+    <div id="startVerse"></div>
+    <div id="startRef"></div>
     <div class="dots"><i></i><i></i><i></i></div>
   </div>
   <div class="startCard">
     <div style="text-align:center">
-      <div class="script logo" style="font-size:36px">Rooted</div>
-      <h1 style="font-size:26px;margin-top:8px">Welcome Back</h1>
-      <p class="sub" style="margin:0 auto 4px;text-align:center">Create account or sign in — peaceful, private, grow closer to God.</p>
+      <div class="script logo" style="font-size:34px;color:var(--violet)">Rooted</div>
+      <h1 style="font-size:24px;margin-top:8px">Welcome Back</h1>
+      <p class="sub" style="margin:0 auto 8px;text-align:center">Peaceful, private — grow closer to God.</p>
     </div>
     <div class="field"><input type="email" placeholder="Email" autocomplete="email"/></div>
     <div class="field"><input type="password" placeholder="Password" autocomplete="current-password"/></div>
-    <button class="forgot" onclick="toast('Reset link sent to your email')">Forgot Password?</button>
-    <button class="btn btnLime" id="getStarted" style="width:100%;margin-top:6px">Start</button>
+    <div style="text-align:right"><button class="forgot" onclick="toast('Reset link sent to your email')">Forgot Password?</button></div>
+    <button class="btn btnNavy" id="getStarted" style="width:100%">Start</button>
     <div class="divider">or continue with</div>
-    <button class="btn btnGhost googleBtn" id="alreadyBtn"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="#161316" stroke-width="1.6"/><path d="M12 7v5l3 3" fill="none" stroke="#161316" stroke-width="1.6" stroke-linecap="round"/></svg> Sign in with Google</button>
+    <button class="btn btnGhost" id="alreadyBtn" style="width:100%">Continue with Google</button>
     <p style="text-align:center;font-size:12px;color:var(--grey);margin:12px 0 0">No long forms. No ads.</p>
   </div>
 </div>
@@ -212,27 +162,21 @@ input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
 <div class="app">
   <div class="top">
     <div class="brand"><div class="script logo">Rooted</div></div>
-    <div class="pill" id="streakPill"><span class="dot"></span><span id="streakPillText">Day 1</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="pill" id="progressPill">0%</div>
+      <div class="pill" id="streakPill"><span class="dot"></span><span id="streakPillText">Day 1</span></div>
+    </div>
   </div>
 
   <!-- HOME -->
   <div class="view active" id="view-home">
-    <div class="headerCard">
-      <div class="avatar"><svg viewBox="0 0 64 48" width="52" height="40" aria-hidden="true"><path d="M6 36 Q8 18 26 20 Q34 8 48 13 Q60 18 58 36 Q58 44 48 44 L14 44 Q6 44 6 36Z" fill="#FFE5F1"/><circle cx="24" cy="30" r="3.5" fill="#2C1F33"/><circle cx="40" cy="30" r="3.5" fill="#2C1F33"/><path d="M28 38 Q32 41 36 38" stroke="#2C1F33" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
-      <div style="flex:1"><b>Welcome back</b><br/><span style="opacity:.85;font-size:13px">Hi, Bruh — grow closer today</span></div>
-      <div class="pill" id="progressPill">0%</div>
-    </div>
+    <h1>Hi, Bruh</h1>
+    <p class="sub">Grow closer today — one verse, one chapter.</p>
 
-    <div class="verseCard">
+    <div class="card verseCard" style="background:linear-gradient(160deg,#FFF6DE 0%,#FFE5F1 60%,#FFFFFF 100%);border:1px solid #E8D9C1">
       <div class="eyebrow">Verse of the day</div>
       <div class="verse" id="verseText">—</div>
       <div class="ref" id="verseRef">—</div>
-      <div class="row" style="margin-top:14px">
-        <button class="btn btnNavy" id="copyBtn">Copy</button>
-        <button class="btn btnGhost" id="shareVerseBtn">Share</button>
-        <button class="btn btnGhost" id="newBtn">Another verse</button>
-        <button class="btn btnGhost" id="favBtn" aria-label="Save to favorites"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
-      </div>
       <div class="chipRow" id="themeRow">
         <button class="chip themeChip sel" data-theme="All"><i style="background:#2C1F33"></i>All</button>
         <button class="chip themeChip" data-theme="Peace"><i style="background:#7226FF"></i>Peace</button>
@@ -241,55 +185,64 @@ input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
         <button class="chip themeChip" data-theme="Love"><i style="background:#FF6D29"></i>Love</button>
         <button class="chip themeChip" data-theme="Faith"><i style="background:#87F5F5"></i>Faith</button>
       </div>
+      <div class="row">
+        <button class="btn btnNavy" id="newBtn">Another verse</button>
+        <button class="btn btnGhost" id="copyBtn">Copy</button>
+        <button class="btn btnGhost" id="shareVerseBtn">Share</button>
+        <button class="btn btnGhost" id="favBtn">Save</button>
+      </div>
     </div>
 
-    <div class="calStrip" id="calStrip"></div>
-    <p class="sub" style="margin:0 0 8px;font-size:12px">Tap today to check in — keep your streak alive.</p>
-
     <div class="card">
-      <div class="eyebrow">Today's roots</div>
-      <div class="title" style="font-size:18px;font-weight:800;margin:6px 0">Your daily progress</div>
-      <div class="barWrap"><div class="bar" id="dayBar"></div></div>
+      <div class="eyebrow">Streak</div>
+      <div class="calStrip" id="calStrip"></div>
+      <p class="sub" style="margin:0 0 6px;font-size:12px">Tap today to check in.</p>
       <div class="metaRow"><span><b id="doneCount">0</b> of 7 done</span><span id="dayPct">0%</span></div>
-      <div class="chipRow"><span class="chip"><svg viewBox="0 0 64 48" width="26" height="20"><path d="M6 36 Q8 18 26 20 Q34 8 48 13 Q60 18 58 36 Q58 44 48 44 L14 44 Q6 44 6 36Z" fill="#B9A38B"/><circle cx="24" cy="30" r="3.5" fill="#2C1F33"/><circle cx="40" cy="30" r="3.5" fill="#2C1F33"/></svg> 10+ friends are already Diamond</span><span class="chip"><i style="background:#FF6D29"></i>Streak check-in</span></div>
-      <p class="sub" style="margin:6px 0 0">Congratulations — keep your streak alive with one short reading.</p>
+      <div class="barWrap"><div class="bar" id="dayBar"></div></div>
     </div>
 
     <div class="card">
-      <div class="title" style="font-size:18px;font-weight:800">Keep growing</div>
-      <p class="sub">It's never too late to start a new habit. Read, pray, reflect — small roots, strong faith.</p>
-      <div class="row"><button class="btn btnLime" onclick="go('devotional')">Today's devotional</button><button class="btn btnGhost" onclick="go('plan')">My plan</button></div>
-    </div>
-
-    <div class="tileGrid">
-      <button class="tile" style="background:#F1EBFF" onclick="go('read')"><div class="tileImg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C1F33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></div><b>Read the Bible</b><span>Psalms, Proverbs &amp; more — start where you are</span></button>
-      <button class="tile" style="background:#FFF0F3" onclick="go('devotional')"><div class="tileImg"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C1F33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 15 21l-5-7-7-5 7-6Z"/></svg></div><b>Devotional</b><span>Daily word + prayer prompt</span></button>
+      <div class="eyebrow">Today</div>
+      <div class="row">
+        <button class="btn btnNavy" style="flex:1" onclick="go('read')">Read Bible</button>
+        <button class="btn btnGhost" style="flex:1" onclick="go('devotional')">Devotional</button>
+      </div>
+      <div class="row">
+        <button class="btn btnGhost" style="flex:1" onclick="go('plan')">My plan</button>
+      </div>
     </div>
   </div>
 
-  <!-- READ -->
+  <!-- BIBLE -->
   <div class="view" id="view-read">
-    <h1>Read</h1>
-    <p class="sub">Pick a chapter — real text, no ads.</p>
-    <input id="bibleSearch" type="search" placeholder="Search Bible... e.g. peace, shepherd, light" style="margin-bottom:10px"/>
-    <div id="searchResults"></div>
-    <div class="card" id="transCard" style="margin-bottom:10px">
+    <h1>Bible</h1>
+    <p class="sub">Pick a book and chapter.</p>
+
+    <div class="card">
+      <div class="eyebrow">Search</div>
+      <input id="bibleSearch" type="search" placeholder="Search Bible... e.g. peace, light"/>
+      <div id="searchResults"></div>
+    </div>
+
+    <div class="card" id="transCard">
       <div class="eyebrow">Translation</div>
       <div class="title" id="transCurrent" style="font-size:18px;font-weight:800;margin:6px 0 2px">World English Bible (WEB)</div>
-      <p class="sub" style="margin:0 0 6px">Free Use Bible API — 1,500+ translations, no key, no ads.</p>
-      <input id="transSearch" type="search" placeholder="Search translations... e.g. KJV, BSB, ASV" style="margin:6px 0 2px"/>
+      <p class="sub" style="margin:0 0 6px;font-size:13px">Free Use Bible API — no key, no ads.</p>
+      <input id="transSearch" type="search" placeholder="Search translations... e.g. KJV, BSB"/>
       <div id="transList" class="transList"></div>
     </div>
-    <div class="eyebrow" id="booksTitle" style="margin-top:6px">Books</div>
-    <p class="sub bookMeta" id="bookMeta" style="margin:4px 0 0">66 books - 1189 chapters</p>
-    <div class="tileGrid" id="bookGrid"></div>
-    <div class="eyebrow" id="chPickTitle">Chapters</div>
-    <div class="chGrid" id="chGrid"></div>
+
     <div class="card">
-      <div class="eyebrow">Favorites</div>
-      <div class="title" style="font-size:18px;font-weight:800;margin:6px 0">Saved verses &amp; chapters</div>
-      <div id="favList"><p class="sub">No favorites yet — tap Save on a verse to keep it here.</p></div>
+      <div class="eyebrow" id="booksTitle">Books</div>
+      <div class="sub bookMeta" id="bookMeta" style="margin:4px 0 0">66 books - 1189 chapters</div>
+      <div class="bookList" id="bookGrid"></div>
     </div>
+
+    <div class="card">
+      <div class="eyebrow" id="chPickTitle">Chapters</div>
+      <div class="chGrid" id="chGrid"></div>
+    </div>
+
     <div class="card" id="readerCard">
       <div class="readerBar">
         <button class="btn btnGhost" onclick="prevChapter()">Prev</button>
@@ -302,35 +255,34 @@ input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
       <div class="chapterText" id="chapterText"></div>
       <div class="actionBar">
         <button onclick="saveChapter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
-        <button onclick="shareChapter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M8.6 10.5 15.4 6.5"/></svg> Share</button>
+        <button onclick="shareChapter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
         <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Favorites</div>
+      <div id="favList"></div>
     </div>
   </div>
 
   <!-- DEVOTIONAL -->
   <div class="view" id="view-devotional">
-    <div class="listTitle">Devotional <span class="badge">2</span></div>
-    <div class="group">Today</div>
-    <button class="notifRow" onclick="openDev(0)"><div class="notifTile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg></div><p><b>What if today God speaks to you?</b><br/>Your devotional for today is ready.</p><span class="dot"></span></button>
-    <button class="notifRow" onclick="openDev(1)"><div class="notifTile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M8 6h8M9 21h6"/></svg></div><p><b>Choose who you want to grow with</b><br/>Real verses, certified truth, new habits...</p><span class="dot"></span></button>
-    <button class="notifRow" onclick="openDev(2)"><div class="notifTile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><p><b>Target: Certified truth!</b><br/>No need to compromise to grow deep</p><span class="dot"></span></button>
-    <div class="group">This week</div>
-    <button class="notifRow" onclick="openDev(0)"><div class="notifTile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8C12 4 9 2 5 2c0 4 2 6 7 6Z"/><path d="M12 14c0-4 3-6 7-6 0 4-2 6-7 6Z"/></svg></div><p><b>Grow according to your mood and interests</b></p><span class="dot"></span></button>
-    <button class="notifRow" onclick="openDev(1)"><div class="notifTile"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/></svg></div><p><b>Your next verse. Take a look at God's word today!</b></p></button>
-
-    <div class="card" id="devCard" style="margin-top:16px">
+    <h1>Devotional</h1>
+    <p class="sub">Today's reading and prayer.</p>
+    <div class="card" id="devCard">
       <div class="eyebrow">Today's devotional</div>
       <div class="title" id="devTitle" style="font-size:18px;font-weight:800;margin:6px 0">Rooted in Him</div>
-      <p class="body" id="devBody" style="font-size:15px;line-height:1.65"></p>
-      <div style="background:#F7F2E8;border:1px solid var(--gold);border-radius:16px;padding:13px;margin:10px 0" id="devPrompt"></div>
-      <div class="barWrap"><div class="bar" style="width:38%"></div></div>
-      <div class="metaRow"><span>Devotion goal</span><span>38%</span></div>
+      <p class="body" id="devBody" style="font-size:15px;line-height:1.65">Loading...</p>
+      <div style="background:#F7F2E8;border:1px solid var(--gold);border-radius:16px;padding:13px;margin:12px 0" id="devPrompt"></div>
       <textarea id="notes" placeholder="Write your reflection here..."></textarea>
-      <div class="row" style="margin-top:10px"><button class="btn btnLime" id="saveNotes">Save note</button><button class="btn btnGhost" id="copyDev">Copy devotional</button></div>
+      <div class="row">
+        <button class="btn btnNavy" id="saveNotes">Save note</button>
+        <button class="btn btnGhost" id="copyDev">Copy</button>
+      </div>
       <div class="actionBar">
         <button onclick="toast('Saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
-        <button id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M8.6 10.5 15.4 6.5"/></svg> Share</button>
+        <button id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
         <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
     </div>
@@ -338,51 +290,41 @@ input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
 
   <!-- PLAN -->
   <div class="view" id="view-plan">
-    <h1>What's growing?</h1>
-    <p class="sub">Let's cook up your first habit!</p>
+    <h1>My plan</h1>
+    <p class="sub">7-day reading — tick as you go.</p>
     <div class="card">
-      <div class="metaRow"><b>Reading plan</b><span id="planPct">0%</span></div>
+      <div class="metaRow"><span>Progress</span><span id="planPct">0%</span></div>
       <div class="barWrap"><div class="bar" id="planBar"></div></div>
-      <div class="metaRow"><span id="planCount">0 of 7 done</span><button class="btn btnGhost" style="padding:6px 10px;font-size:12px;min-height:36px" onclick="resetPlan()">Reset</button></div>
+      <div class="metaRow"><span id="planCount">0 of 7 done</span><button class="btn btnGhost" style="padding:6px 12px;font-size:12px;min-height:36px" onclick="resetPlan()">Reset</button></div>
     </div>
     <div id="planList"></div>
-    <div class="card empty">
-      <svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true"><path d="M6 36 Q8 18 26 20 Q34 8 48 13 Q60 18 58 36 Q58 44 48 44 L14 44 Q6 44 6 36Z" fill="#B9A38B"/><circle cx="24" cy="30" r="3.5" fill="#2C1F33"/><circle cx="40" cy="30" r="3.5" fill="#2C1F33"/><path d="M28 38 Q32 41 36 38" stroke="#2C1F33" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-      <div class="title" style="font-weight:800">It's never too late to start a new thing!</div>
-      <p class="sub">Tick today's reading — you've got this.</p>
-    </div>
   </div>
 
   <!-- PROFILE -->
   <div class="view" id="view-profile">
-    <h1>Profile</h1>
+    <h1>Me</h1>
     <div class="card">
-      <div class="eyebrow">Your accent</div>
-      <div class="swatches">
-        <div class="swatch sel" data-c="lime" style="background:#2C1F33;color:#fff">L</div>
-        <div class="swatch" data-c="blue" style="background:#7226FF;color:#fff">B</div>
-        <div class="swatch" data-c="peach" style="background:#FF6D29;color:#fff">P</div>
-      </div>
-      <p class="sub">Pick a colour — it sticks on this phone.</p>
-    </div>
-    <div class="card">
-      <div class="eyebrow">Your plan</div>
-      <button class="btn btnNavy" style="width:100%;margin-top:8px" onclick="go('plan')">My plan - 7-day reading</button>
-      <div class="eyebrow" style="margin-top:16px">Your stats</div>
+      <div class="eyebrow">Your stats</div>
       <div class="statGrid">
-        <div class="statBox"><b id="statRead">0</b><span>Chapters read</span></div>
+        <div class="statBox"><b id="statRead">0</b><span>Chapters</span></div>
         <div class="statBox"><b id="statFav">0</b><span>Favorites</span></div>
-        <div class="statBox"><b id="statAmen">0</b><span>Amens said</span></div>
-        <div class="statBox"><b id="statCheck">0</b><span>Check-ins</span></div>
-        <div class="statBox"><b id="statVerses">0</b><span>Verses viewed</span></div>
-        <div class="statBox"><b id="statPlan">0%</b><span>Plan done</span></div>
+        <div class="statBox"><b id="statAmen">0</b><span>Amens</span></div>
+        <div class="statBox" style="display:none"><b id="statCheck">0</b></div>
+        <div class="statBox" style="display:none"><b id="statVerses">0</b></div>
+        <div class="statBox" style="display:none"><b id="statPlan">0%</b></div>
       </div>
+      <button class="btn btnNavy" style="width:100%;margin-top:6px" onclick="go('plan')">My plan — 7 day reading</button>
     </div>
     <div class="card">
-      <div class="toggleRow"><b>Daily reminder</b><div style="display:flex;align-items:center"><input type="time" id="reminderTime" class="timeInp" value="08:00"/><div class="switch on" id="remSwitch"></div></div></div>
+      <div class="toggleRow"><b>Daily reminder</b><div style="display:flex;align-items:center;gap:10px"><input type="time" id="reminderTime" class="timeInp" value="08:00"/><div class="switch on" id="remSwitch"></div></div></div>
       <div class="toggleRow"><b>Big text</b><div class="switch" id="bigSwitch"></div></div>
-      <p class="sub">Rooted v1.4 - Made for teens to grow closer to God - Offline, no ads</p>
-      <p class="sub">Package: com.nezyops.rooted · Works on Redmi A3</p>
+      <div class="eyebrow" style="margin-top:14px">Accent</div>
+      <div class="swatches">
+        <div class="swatch sel" data-c="lime">V</div>
+        <div class="swatch" data-c="blue" style="background:#7226FF">B</div>
+        <div class="swatch" data-c="peach" style="background:#FF6D29">P</div>
+      </div>
+      <p class="sub" style="margin-top:14px">Rooted v1.4 — Made for teens to grow closer to God — Offline, no ads</p>
     </div>
   </div>
 
@@ -390,11 +332,11 @@ input.timeInp{width:auto;margin-left:8px;padding:6px 10px;font-size:14px}
 </div>
 
 <div class="nav">
-  <button class="navBtn active" data-view="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 10 3l7 7.5V20a1 1 0 0 1-1 1H13v-6H7v6H4a1 1 0 0 1-1-1Z"/></svg></span><span class="lbl">Home</span></button>
-  <button class="navBtn" data-view="read"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><span class="lbl">Bible</span></button>
+  <button class="navBtn active" data-view="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 10 3l7 7.5V20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V10"/><path d="M9 21v-6h6v6"/></svg></span><span class="lbl">Home</span></button>
+  <button class="navBtn" data-view="read"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></svg></span><span class="lbl">Bible</span></button>
   <button class="navBtn center" onclick="newVerse();toast('New verse!')"><span class="ic">+</span><span class="lbl">New</span></button>
-  <button class="navBtn" data-view="devotional"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3 15 21l-5-7-7-5Z"/></svg></span><span class="lbl">Devotion</span></button>
-  <button class="navBtn" data-view="profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="lbl">Me</span></button>
+  <button class="navBtn" data-view="devotional"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 19-4-9-7-2Z"/></svg></span><span class="lbl">Devotion</span></button>
+  <button class="navBtn" data-view="profile"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg></span><span class="lbl">Me</span></button>
 </div>
 <div class="toast" id="toast"></div>
 
