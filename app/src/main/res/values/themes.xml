@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Rooted" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/rooted_cream</item>
+    </style>
+</resources>
