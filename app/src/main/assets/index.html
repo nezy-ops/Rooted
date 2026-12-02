@@ -381,7 +381,145 @@ input:focus, textarea:focus, select:focus{ border-color:var(--forest) !important
 .mvTab svg{width:24px;height:24px}
 .mvTab:active svg{transform:scale(1.2)}
 @media (prefers-reduced-motion:reduce){.mvCloudL,.mvCloudR,.mvSun,#mvStart{animation:none!important}}
-</style></head>
+</style>
+<style id="final-bright-theme">
+/* ROOTED FINAL v1.4 - bright playful matching refs A1125874/A1125985-A1125988 */
+:root{--orange:#FF8A00;--cream-bg:#FFFBF5;--black:#111111;--pink:#FFD6E8;--yellow:#FFF3B0;--blue:#DFF1FF;--green:#D8F3DC}
+html,body{background:var(--cream-bg)!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif!important}
+.app{max-width:560px}
+h1{font-weight:900!important;letter-spacing:-.02em!important}
+.card{background:#fff!important;border:1px solid #F1E9D8!important;border-radius:26px!important;box-shadow:0 10px 28px rgba(0,0,0,.06)!important}
+.btn,.btnNavy{background:#111!important;border:2px solid #111!important;color:#fff!important;border-radius:999px!important;box-shadow:0 8px 18px rgba(0,0,0,.14)!important}
+.btnGhost{background:#fff!important;color:#111!important;border:1.5px solid #111!important;box-shadow:none!important}
+.btn:active,button:active{transform:scale(.96)!important}
+.view{transition:opacity .3s ease,transform .3s ease!important}
+.view:not(.active){transform:translateX(24px)!important;opacity:0}
+.view.active{transform:translateX(0)!important;opacity:1}
+.view.active .card{animation:staggerIn .55s cubic-bezier(.22,1,.36,1) both!important}
+@keyframes staggerIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+/* NAV - white bar black icons, active black circle */
+.nav{background:#fff!important;border:1px solid #EEE6D6!important;box-shadow:0 14px 34px rgba(0,0,0,.14)!important;border-radius:28px!important;height:78px!important}
+.navBtn{color:#111!important;height:64px!important}
+.navBtn .ic{width:46px!important;height:46px!important;border-radius:50%!important;color:#111!important;flex:0 0 46px!important}
+.navBtn.active .ic{background:#111!important;color:#fff!important;box-shadow:0 6px 14px rgba(0,0,0,.22)!important;transform:scale(1.06)}
+.navBtn.center .ic{background:#111!important;color:#fff!important;border-color:#111!important}
+.navBtn .lbl{color:#111!important}
+.navBtn.active .lbl{color:#111!important;font-weight:900!important}
+.navBtn::after{display:none!important}
+/* HOME HERO - bright */
+.home-hero{background:#FFF3C4!important;border:1px solid #F5E0A0!important;border-radius:28px!important;color:#111!important;box-shadow:0 10px 28px rgba(0,0,0,.06)!important;overflow:hidden}
+.home-hero::after{background:#FFD6E8!important;opacity:.9;right:-30px;top:-30px;width:120px;height:120px}
+.home-hero h1{color:#111!important}
+.home-hero .sub{color:#5a6570!important}
+.home-hero .eyebrow{color:#8A6A00!important}
+.home-hero .hpill{background:#fff!important;border:1px solid #F0E0A0!important;color:#111!important;border-radius:999px}
+.avatarCircle{width:54px;height:54px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:0 0 54px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.16)}
+/* QA ROW colorful */
+.qaBtn{background:#fff!important;border:1px solid #F1E9D8!important;border-radius:18px!important}
+.qaBtn .qaIc{background:#111!important;color:#fff!important}
+.qaBtn:nth-child(1) .qaIc{background:#FFD6E8!important;color:#111!important}
+.qaBtn:nth-child(2) .qaIc{background:#DFF1FF!important;color:#111!important}
+.qaBtn:nth-child(3) .qaIc{background:#D8F3DC!important;color:#111!important}
+.qaBtn:nth-child(4) .qaIc{background:#FFF3B0!important;color:#111!important}
+/* VERSE ORANGE QUOTE - A1125988 */
+.orangeQuote{background:var(--orange)!important;border-color:var(--orange)!important;color:#fff!important;border-radius:28px!important;position:relative;overflow:hidden}
+.orangeQuote::before{content:"\201C";position:absolute;top:6px;left:16px;font-family:Georgia,serif;font-size:72px;line-height:1;color:rgba(255,255,255,.28);pointer-events:none}
+.orangeQuote .eyebrow,.orangeQuote .verse,.orangeQuote .ref{color:#fff!important;position:relative;z-index:1}
+.orangeQuote .verse{font-family:Georgia,serif!important;font-size:22px!important}
+.orangeQuote .chip{background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.45)!important;color:#fff!important}
+.orangeQuote .chip.sel{background:#fff!important;color:#FF8A00!important;border-color:#fff!important}
+.orangeQuote .btnNavy{background:#fff!important;color:#FF8A00!important;border-color:#fff!important}
+.orangeQuote .btnGhost{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.65)!important}
+/* STREAK */
+.gradStreak{background:#fff!important}
+.calDay.today{background:var(--orange)!important;color:#fff!important;border-color:var(--orange)!important}
+.calDay.checked{background:#FFE066!important;border-color:#FFB300!important;color:#111!important}
+.bar{background:var(--orange)!important}
+#goalRing{background:conic-gradient(var(--orange) var(--p,0%),#FFE8C8 0)!important}
+/* COLLECTIONS TILES */
+.tileGrid{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin:12px 0 4px!important}
+.tile{border-radius:20px!important;padding:16px!important;text-align:left!important;cursor:pointer!important;border:1px solid transparent!important;transition:transform .15s!important;background:#fff!important;min-height:88px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+.tile:active{transform:scale(.96)!important}
+.tile b{font-size:16px!important;color:#111!important}
+.tile span{font-size:12px!important;color:#5a6570!important;font-weight:700!important}
+.tile.pink{background:#FFD6E8!important}
+.tile.yellow{background:#FFF3B0!important}
+.tile.blue{background:#DFF1FF!important}
+.tile.green{background:#D8F3DC!important}
+.tile.orange{background:#FFE0B3!important}
+.tile.dark{background:#111!important;color:#fff!important}
+.tile.dark b,.tile.dark span{color:#fff!important}
+/* SHARE VIBE */
+.shareVibe{text-align:center!important;background:#fff!important}
+.shareVibe h2{font-size:28px!important;font-weight:900!important;margin:8px 0!important}
+.shareVibe p{color:#5a6570!important}
+.vibeAvatars{display:flex;justify-content:center;gap:8px;margin:12px 0}
+.vibeAvatars i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:13px;font-style:normal;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+/* CONGRATS */
+.congratsCard{background:#FFF9EC!important;border:1px solid #FFE0A0!important;text-align:center!important}
+.congratsCard h2{font-size:26px!important;font-weight:900!important}
+.cloudPair{display:flex;justify-content:center;gap:14px;align-items:center;margin:6px 0}
+/* BIBLE */
+#bibleSearch{border-radius:999px!important;height:52px!important;background:#fff!important;border:1.5px solid #F1E9D8!important}
+#bibleSearch:focus{border-color:#111!important;box-shadow:0 0 0 4px rgba(255,138,0,.22)!important}
+#bookGrid .tile{background:#fff!important;border-radius:18px!important;margin:0 0 8px!important}
+#bookGrid .tile:nth-child(3n+1){background:#FFF3C4!important}
+#bookGrid .tile:nth-child(3n+2){background:#FFE0EE!important}
+#bookGrid .tile:nth-child(3n){background:#DFF1FF!important}
+#bookGrid .tile.sel{border:2px solid #FF8A00!important;background:#FFF9EC!important;box-shadow:0 8px 18px rgba(255,138,0,.2)!important}
+.chBtn.cur{background:#111!important;color:#fff!important;border-color:#111!important}
+.chBtn{border-radius:14px!important;background:#fff!important}
+#readerCard{border:2px solid #FFE0A0!important;background:#fff!important}
+#chapterTitle{background:#FF8A00!important;color:#fff!important;display:inline-block;padding:6px 14px;border-radius:999px;font-size:13px!important;letter-spacing:.04em}
+.chapterText{font-size:19px!important;line-height:1.75!important;color:#1A1D1A!important}
+.chapterText p.selVerse{background:#FFF3C4!important;border-radius:12px;padding:4px 6px}
+.actionBar button{background:#fff!important;border:1.5px solid #EEE6D6!important;border-radius:999px!important}
+.actionBar button:active{background:#111!important;color:#fff!important}
+/* DEVOTION NOTIFICATIONS */
+.notifTitle{font-size:32px!important;font-weight:900!important;letter-spacing:-.02em;margin:8px 0!important}
+.redBadge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FF3B3B;color:#fff;font-size:14px;font-weight:900;margin-left:8px;vertical-align:middle}
+.secLabel{font-size:14px;font-weight:800;color:#8A8D93;margin:18px 0 6px!important}
+.noticeRow{display:flex;gap:14px;align-items:center;padding:14px 8px;border-bottom:1px solid #F1E9D8;border-radius:16px;position:relative;transition:background .2s;animation:staggerIn .45s both}
+.noticeRow:active{background:#FFF9EC}
+.blackTile{width:72px;height:72px;border-radius:20px;background:#111;display:grid;place-items:center;flex:0 0 72px;color:#fff;font-size:26px}
+.blackTile.pinkHeart{color:#FF6B9D}
+.blackTile.greenGrid{color:#7ED957}
+.blackTile.blueStar{color:#A0C4FF}
+.blackTile.greenPin{color:#7ED957}
+.noticeRow p{flex:1;margin:0;font-size:15px;line-height:1.45;color:#111;font-weight:600}
+.redDot{width:12px;height:12px;border-radius:50%;background:#FF3B3B;flex:0 0 12px}
+.devHero{background:#FFF3C4!important;border:1px solid #F5E0A0!important}
+/* PLAN */
+.checklist li{background:#fff!important;border:1px solid #F1E9D8!important;border-left:6px solid #FFB300!important;border-radius:18px!important}
+.checklist li:nth-child(2){border-left-color:#FF6B9D!important}
+.checklist li:nth-child(3){border-left-color:#4CC9F0!important}
+.checklist li:nth-child(4){border-left-color:#7ED957!important}
+.checklist li:nth-child(5){border-left-color:#B388FF!important}
+.checklist li:nth-child(6){border-left-color:#FF8A00!important}
+.checklist li:nth-child(7){border-left-color:#111!important}
+.done .chk{background:#111!important;color:#fff!important}
+/* ME */
+#view-profile .home-hero{background:linear-gradient(135deg,#FFF3C4 0%,#FFD6E8 55%,#DFF1FF 100%)!important}
+.statBox{background:#fff!important;border:1px solid #F1E9D8!important;border-radius:18px!important}
+.statBox b{color:#111!important;font-size:24px!important}
+.statBox span{color:#5a6570!important}
+.premiumCard{background:#FFF9EC!important;border:1px solid #FFE0A0!important;border-radius:24px!important}
+.premiumCard .rowToggle{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px dashed #F0E0B8}
+.switch.on{background:#FF8A00!important}
+.switch.on::after{left:23px!important}
+.favItem{background:#fff!important;border:1px solid #F1E9D8!important;border-left:6px solid #FF8A00!important;border-radius:18px!important}
+/* verse tap expand */
+.verse.tapped{background:rgba(255,255,255,.18)!important;transform:scale(1.01)}
+/* toast slide */
+.toast{animation:toastIn .35s cubic-bezier(.34,1.56,.64,1)!important;background:#111!important}
+/* loading dots */
+.spinner{border-top-color:#FF8A00!important}
+/* inputs focus orange */
+input:focus,textarea:focus{border-color:#FF8A00!important;box-shadow:0 0 0 4px rgba(255,138,0,.18)!important}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
 <body>
 <div id="startup"><div id="stepAuth" class="showAuth"><svg class="sunrise" viewBox="0 0 88 88" aria-hidden="true"><g class="rays" stroke="#E07A5F" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="44" y1="8" x2="44" y2="18"/><line x1="44" y1="70" x2="44" y2="80"/><line x1="8" y1="44" x2="18" y2="44"/><line x1="70" y1="44" x2="80" y2="44"/><line x1="18" y1="18" x2="25" y2="25"/><line x1="63" y1="63" x2="70" y2="70"/><line x1="70" y1="18" x2="63" y2="25"/><line x1="25" y1="63" x2="18" y2="70"/></g><circle cx="44" cy="44" r="16" fill="#F8C474" stroke="#E07A5F" stroke-width="3"/><g fill="#fff"><ellipse class="cloud1" cx="22" cy="62" rx="14" ry="7"/><ellipse class="cloud2" cx="66" cy="64" rx="16" ry="8"/></g></svg>
   <div class="startCard">
@@ -466,8 +604,7 @@ feel right now.</p>
 
   <div class="view active" id="view-home">
     <div class="home-hero">
-      <div class="eyebrow" style="color:#E9D9B8">Today</div>
-      <h1 id="homeGreeting">Hi, Bruh</h1>
+      <div style="display:flex;align-items:center;gap:12px"><div class="avatarCircle" id="avatarCircle">B</div><div style="flex:1"><div class="eyebrow" style="color:#8A6A00">Today</div><h1 id="homeGreeting" style="margin:0">Hi, Bruh</h1></div><span style="font-size:28px">🔥</span></div>
       <p class="sub">Grow closer today — one verse, one chapter.</p>
       <div class="heroPills">
         <span class="hpill" id="heroReadCount">0 chapters read</span>
@@ -483,10 +620,10 @@ feel right now.</p>
       <button class="qaBtn" id="qaTrans"><span class="qaIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M9 3v20M15 3v20"/></svg></span>Translation</button>
     </div>
 
-    <div class="card">
-      <div class="eyebrow">Verse of the day</div>
+    <div class="card orangeQuote">
+      <div class="eyebrow">Verse of the day ✦</div>
       <div class="verse" id="verseText">—</div>
-      <div class="ref" id="verseRef">—</div>
+      <div class="ref" id="verseRef">—</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;position:relative;z-index:1"><span style="font-size:12px;opacity:.9">Day <b id="verseDayPct">1</b> of 7</span><span style="border:1px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:12px;font-weight:800" id="versePctCircle">14%</span></div><div style="height:4px;border-radius:999px;background:rgba(255,255,255,.35);margin-top:6px"><div id="verseProgBar" style="height:100%;width:14%;background:#fff;border-radius:999px;transition:width .8s"></div></div>
       <div class="chipRow" id="themeRow">
         <button class="chip themeChip sel" data-theme="All"><i style="background:#1F3D2B"></i>All</button>
         <button class="chip themeChip" data-theme="Peace"><i style="background:#E07A5F"></i>Peace</button>
@@ -503,6 +640,28 @@ feel right now.</p>
       </div>
     </div>
 
+    <div class="card" style="background:#FFFBF5!important">
+      <div class="eyebrow">Verse collections</div>
+      <div class="tileGrid">
+        <button class="tile pink" onclick="setTheme('Peace')"><b>☀️ Peace</b><span>Calm for today</span></button>
+        <button class="tile yellow" onclick="setTheme('Hope')"><b>🌈 Hope</b><span>Plans &amp; future</span></button>
+        <button class="tile blue" onclick="setTheme('Faith')"><b>🕊️ Faith</b><span>Trust &amp; light</span></button>
+        <button class="tile green" onclick="setTheme('Strength')"><b>💪 Strength</b><span>Be strong</span></button>
+      </div>
+    </div>
+    <div class="card" id="congratsCard" style="display:none">
+      <div style="text-align:center"><div class="cloudPair"><span style="width:62px;height:62px;background:#111;color:#FFD93D;border-radius:50%;display:grid;place-items:center;font-size:28px">☁️</span><span style="width:62px;height:62px;background:#FFD93D;border-radius:50%;display:grid;place-items:center;font-size:28px">😊</span></div>
+      <h2 style="margin:6px 0">Congratulations!</h2>
+      <p class="sub" style="margin:0 auto 12px">You reached a streak milestone! Keep going to the next level!</p>
+      <button class="btn btnNavy" style="width:100%;background:#FF8A00!important;border-color:#FF8A00!important" onclick="shareText('I hit a Rooted streak! Join me — Rooted v1.4')">Share with friends</button></div>
+    </div>
+    <div class="card shareVibe">
+      <div class="cloudPair"><span style="font-size:40px">☁️</span><span style="font-size:40px">🌤️</span></div>
+      <h2>Share the vibe</h2>
+      <p class="sub" style="margin:0 auto">It's much more fun with friends. Invite them to try Rooted today ✨</p>
+      <div class="vibeAvatars"><i style="background:#FFD6E8">B</i><i style="background:#DFF1FF">A</i><i style="background:#D8F3DC">J</i><i style="background:#FFF3B0">M</i><i style="background:#FFE0B3">+</i></div>
+      <button class="btn btnNavy" style="width:100%;height:52px" onclick="shareText('Try Rooted — grow closer to God! Rooted v1.4')">+ Invite friends</button>
+    </div>
     <div class="card">
       <div class="eyebrow">How are you feeling?</div>
       <p class="sub" style="margin:4px 0 0;font-size:13px">Tap one — we'll suggest a verse for today. Private, not medical.</p>
@@ -612,8 +771,18 @@ feel right now.</p>
   </div>
 
   <div class="view" id="view-devotional">
-    <h1>Devotional</h1>
-    <p class="sub">Today's reading and prayer.</p>
+    <div style="display:flex;align-items:center;justify-content:space-between"><h1 class="notifTitle">Notifications<span class="redBadge">2</span></h1><span style="font-size:28px">🔔</span></div>
+    <div class="secLabel">Today</div>
+    <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Your morning verse is ready — tap Start to see today&rsquo;s word</p><span class="redDot"></span></div>
+    <div class="noticeRow"><div class="blackTile greenGrid">▦</div><p>Pick a book — 66 books, 1189 chapters waiting for you</p><span class="redDot"></span></div>
+    <div class="noticeRow"><div class="blackTile blueStar">🎯</div><p>Daily goal: 1 chapter today — you&rsquo;re almost there!</p><span class="redDot"></span></div>
+    <div class="secLabel">This week</div>
+    <div class="noticeRow"><div class="blackTile greenGrid">▦</div><p>Read according to your mood and your interests</p><span class="redDot"></span></div>
+    <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Find your next favourite verse — take a look at the latest saved ones!</p><span class="redDot"></span></div>
+    <div class="noticeRow"><div class="blackTile greenPin">📍</div><p>Explore Psalms and easily find the chapter you cross paths with</p><span class="redDot"></span></div>
+    <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Your streak is growing — keep it up, you&rsquo;re doing great!</p><span class="redDot"></span></div>
+    <h1 style="margin-top:26px">Devotional</h1>
+    <p class="sub">Today&rsquo;s reading and prayer.</p>
     <div class="card devHero" id="devCard">
       <div class="eyebrow">Today's devotional</div>
       <div class="title" id="devTitle" style="font-size:20px;font-weight:800;margin:6px 0">Rooted in Him</div>
@@ -653,10 +822,11 @@ feel right now.</p>
   </div>
 
   <div class="view" id="view-profile">
-    <div class="home-hero">
-      <div class="eyebrow" style="color:#E9D9B8">Profile</div>
-      <h1>Me</h1>
-      <p class="sub">Your roots, your growth.</p>
+    <div class="home-hero" style="text-align:center">
+      <div class="avatarCircle" id="profileAvatar" style="margin:0 auto 10px;width:74px;height:74px;font-size:26px">B</div>
+      <div id="profileName" style="font-weight:900;font-size:22px">Bruh</div>
+      <div id="profileEmail" style="font-size:13px;color:#5a6570">Guest</div>
+      <p class="sub" style="margin:6px 0 0">Your roots, your growth.</p>
     </div>
     <div class="card">
       <div class="eyebrow">Your stats</div>
@@ -669,6 +839,20 @@ feel right now.</p>
         <div class="statBox"><b id="statPlan">0%</b><span>Plan done</span></div>
       </div>
       <button class="btn btnNavy" style="width:100%;margin-top:6px" onclick="go('plan')">My plan — 7 day reading</button>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Your saved verses</div>
+      <div id="favListMe"></div>
+    </div>
+    <div class="card premiumCard">
+      <div class="eyebrow">Rooted Free Forever</div>
+      <h2 style="margin:6px 0">No ads, no paywall</h2>
+      <p class="sub" style="margin:0 0 6px">Everything below is already yours — on this device, offline.</p>
+      <div class="rowToggle"><span>☀️ Daily verse</span><b>✓</b></div>
+      <div class="rowToggle"><span>💭 Mood verse pick</span><b>✓</b></div>
+      <div class="rowToggle"><span>📖 Offline Bible (66 books)</span><b>✓</b></div>
+      <div class="rowToggle"><span>⭐ Saved verses &amp; streak</span><b>✓</b></div>
+      <button class="btn btnNavy" style="width:100%;margin-top:12px" onclick="shareText('Rooted v1.4 — free Bible app, no ads!')">Share Rooted</button>
     </div>
     <div class="card">
       <div class="toggleRow"><b>Daily reminder</b><div style="display:flex;align-items:center;gap:10px"><input type="time" id="reminderTime" class="timeInp" value="08:00"/><div class="switch on" id="remSwitch"></div></div></div>
@@ -980,7 +1164,9 @@ function openDev(i){
 function isFav(){return state.favorites.includes(verses[verseIdx][1])}
 function toggleFav(){let ref=verses[verseIdx][1];let i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed from favorites')}else{state.favorites.push(ref);toast('Saved to favorites!')}save();renderVerse();renderFavorites();updateStats()}
 function renderFavorites(){
- let el=document.getElementById('favList');if(!el)return;
+ let el=document.getElementById('favList');
+ try{let m=document.getElementById('favListMe');if(m){if(!state.favorites.length){m.innerHTML='<p class="sub">No saved verses yet.</p>'}else{m.innerHTML=state.favorites.map(function(ref){var v=verses.find(function(x){return x[1]===ref});if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--grey)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Georgia,serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#FF8A00">★</span></div>';return '<div class="favItem"><b>'+ref+'</b></div>'}).join('')}}}catch(e){}
+ if(!el)return;
  if(!state.favorites.length){el.innerHTML='<p class="sub">No favorites yet — tap Save on a verse to keep it here.</p>';return}
  el.innerHTML=state.favorites.map(ref=>{
    let v=verses.find(x=>x[1]===ref);
@@ -1063,7 +1249,7 @@ function selectMood(m){selectedMood=m;document.querySelectorAll('.faceBtn').forE
 document.querySelectorAll('.faceBtn').forEach(function(b){b.addEventListener('click',function(){selectMood(b.dataset.mood)})});
 function logMood(){if(!selectedMood){toast('Pick a face first');return}state.mood=selectedMood;state.moods.push({mood:selectedMood,date:new Date().toISOString(),at:Date.now()});save();try{setMood(selectedMood)}catch(e){}document.getElementById('stepMood').style.display='none';var sa=document.getElementById('stepAuth');sa.classList.add('showAuth');sa.classList.remove('showMood');toast(selectedMood+' logged')}
 function backToMood(){document.getElementById('stepAuth').classList.remove('showAuth');document.getElementById('stepAuth').classList.remove('showMood');document.getElementById('stepMood').style.display='flex'}
-function refreshGreeting(){var g=document.getElementById('homeGreeting');if(!g)return;var n=state.userName||state.userEmail||'Bruh';var first=(n+'').trim().split(' ')[0]||'Bruh';g.textContent='Hi, '+first}
+function refreshGreeting(){var g=document.getElementById('homeGreeting');if(!g)return;var n=state.userName||state.userEmail||'Bruh';var first=(n+'').trim().split(' ')[0]||'Bruh';g.textContent='Hi, '+first;var ac=document.getElementById('avatarCircle');if(ac)ac.textContent=first.charAt(0).toUpperCase();var pa=document.getElementById('profileAvatar');if(pa)pa.textContent=first.charAt(0).toUpperCase();var pn=document.getElementById('profileName');if(pn)pn.textContent=first;var pe=document.getElementById('profileEmail');if(pe)pe.textContent=state.userEmail||'Guest · Local demo'}
 function startApp(name,email){if(name){state.userName=name;state.userEmail=email||state.userEmail;save()}if(!window.__verseShown){window.__verseShown=true;var sa=document.getElementById('stepAuth');if(sa)sa.style.display='none';var sm=document.getElementById('stepMood');if(sm)sm.style.display='none';var sv=document.getElementById('stepVerse');if(sv){sv.style.display='flex';sv.classList.add('show');try{renderVerse()}catch(e){}var md=document.getElementById('mvDate');if(md)md.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})}return}document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1');refreshGreeting()}
 function switchAuthTab(m){var up=(m==='up');document.getElementById('authPill').classList.toggle('up',up);document.getElementById('tabIn').classList.toggle('sel',!up);document.getElementById('tabUp').classList.toggle('sel',up);document.getElementById('formIn').classList.toggle('show',!up);document.getElementById('formUp').classList.toggle('show',up)}
 function togglePw(id,btn){var i=document.getElementById(id);if(!i)return;i.type=(i.type==='password')?'text':'password';if(btn)btn.style.transform='translateY(-50%) scale(1.15)';setTimeout(function(){if(btn)btn.style.transform=''},150)}
@@ -1114,6 +1300,7 @@ renderVerse();openDev(0);updateProgress();
       var liveStreak = (typeof streakCount==='function')?streakCount():(state.streak||1);
       var hc=document.getElementById('heroStreak'); if(hc) hc.textContent='Day '+liveStreak+' streak';
       var shk=document.getElementById('streakHeadline'); if(shk){shk.textContent = (liveStreak>=7 ? 'Congratulations — 7-day hero!' : (liveStreak>=3 ? liveStreak+'-day streak — amazing!' : 'Day '+liveStreak+' — keep going'));}
+      try{var cc2=document.getElementById('congratsCard');if(cc2){cc2.style.display=(liveStreak>=3)?'block':'none'}}catch(e){} try{var vp=Math.min(100,Math.round((state.plan.filter(Boolean).length)/7*100));var vpb=document.getElementById('verseProgBar');if(vpb)vpb.style.width=vp+'%';var vpc=document.getElementById('versePctCircle');if(vpc)vpc.textContent=vp+'%';var vdp=document.getElementById('verseDayPct');if(vdp)vdp.textContent=Math.max(1,state.plan.filter(Boolean).length+1)}catch(e){}
       var goalPct = Math.min(100, Math.round((state.readCount||0)/7*100));
       var gt=document.getElementById('goalText'); if(gt) gt.textContent=(state.readCount||0)+' chapters';
       var gb=document.getElementById('goalBar'); if(gb) gb.style.width=goalPct+'%';
