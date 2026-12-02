@@ -43,16 +43,16 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2
-          name: Rooted v1.2
+          tag_name: v1.3
+          name: Rooted v1.3
           body: |
-            ## Rooted v1.2 — Android APK
+            ## Rooted v1.3 — Android APK
 
             **Download:** tap the .apk in Assets below, then open it on your phone and allow "Install unknown apps" if asked.
 
             - Bible app for teens — grow closer to God
             - Package: com.nezyops.rooted
-            - Version: 1.2 (versionCode 3)
+            - Version: 1.3 (versionCode 4)
             - Built with GitHub Actions (debug signing)
 
             Note: debug-signed build. Android will ask you to allow installs from your browser/files app for this one file — that's normal.

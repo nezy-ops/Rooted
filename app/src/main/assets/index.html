@@ -3,383 +3,333 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="theme-color" content="#0B1210"/>
+<meta name="theme-color" content="#FFF9EE"/>
 <title>Rooted — Grow Closer to God</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0B1210;--ink:#F2EFE6;--ink-dim:#CFC9B8;--accent:#D9B66A;--accent-ink:#1A1405;--accent-soft:rgba(217,182,106,.12);--accent-line:rgba(217,182,106,.32);--line:rgba(242,239,230,.09);--glass:rgba(242,239,230,.055);--glass-strong:rgba(242,239,230,.09)}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--cream:#FFF9EE;--cream2:#FFF3D9;--ink:#0A1633;--ink2:#3D4A6B;--lime:#9BE520;--lime-dark:#6FA80A;--blue:#6B8ABC;--peach:#FFC09A;--pink:#FFC4C8;--card:#FFFFFF;--line:#EFE6D2;--black:#111111}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(420px 320px at 18% -5%, var(--accent-soft), transparent 66%),radial-gradient(520px 380px at 92% 18%, rgba(90,120,80,.20), transparent 68%),radial-gradient(700px 520px at 50% 108%, rgba(40,62,45,.35), transparent 70%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-.app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:18px 16px 108px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 14px}
+.script{font-family:"Brush Script MT","Segoe Script",cursive;font-weight:700;letter-spacing:.01em}
+.app{max-width:560px;margin:0 auto;padding:14px 16px 112px;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 8px}
 .brand{display:flex;align-items:center;gap:10px}
-.mark{width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;background:linear-gradient(160deg,var(--accent),#B8944E);color:var(--accent-ink);font-weight:900;font-size:15px;box-shadow:0 6px 18px var(--accent-soft)}
-.brand b{letter-spacing:.22em;font-size:13px;font-weight:900}.brand span{display:block;font-size:11px;letter-spacing:.06em;color:var(--ink-dim);font-weight:600;margin-top:1px}
-.streakPill{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:12px;font-weight:800;color:var(--ink)}
-.streakDot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-h1{font-size:30px;line-height:1.06;letter-spacing:-.02em;margin:8px 0 8px;font-weight:900}
-h1 em{font-style:normal;color:var(--accent)}
-h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 8px;font-weight:900}
-.date{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);font-weight:700}
-.sub{font-size:14px;line-height:1.55;color:var(--ink-dim);max-width:42ch;margin:0 0 16px}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06);animation:rise .55s cubic-bezier(.22,.9,.28,1) both}
+.logo{font-size:28px;color:var(--ink);line-height:1}
+.wave{height:16px;margin:4px 0 12px}
+.wave svg{width:100%;height:100%;display:block}
+button{font-family:inherit}
+h1{font-size:32px;line-height:1.02;letter-spacing:-.02em;margin:10px 0 8px;font-weight:900}
+h1 em{font-style:normal;color:var(--lime-dark)}
+h2{font-size:22px;margin:8px 0}
+.sub{font-size:14px;line-height:1.55;color:var(--ink2);margin:0 0 14px;max-width:40ch}
+.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-dark);font-weight:900}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 8px 20px rgba(10,22,51,.06);animation:rise .5s both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:800}
-.heroPad{padding:20px 18px}
-.verse{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:21px;line-height:1.45;font-weight:600;margin:10px 0 8px;color:#FFFDF6}
-.ref{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--ink-dim)}
+.verseCard{background:#CFF2A0;border:2px solid var(--ink);border-radius:24px;padding:18px;margin:12px 0;box-shadow:0 10px 0 var(--ink)}
+.verse{font-family:Georgia,serif;font-size:20px;line-height:1.45;font-weight:700;margin:10px 0;color:var(--ink)}
+.ref{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--ink2)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:11px 16px;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s, background .2s, border-color .2s}
+.btn{appearance:none;border:2px solid var(--ink);cursor:pointer;border-radius:999px;padding:12px 18px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;justify-content:center;transition:transform .12s}
 .btn:active{transform:scale(.96)}
-.btnPrimary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 20px var(--accent-soft)}
-.btnGhost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btnGhost:hover{background:var(--glass-strong)}
-.barWrap{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 8px}
-.bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#B8944E,var(--accent));transition:width .7s cubic-bezier(.22,.9,.28,1)}
-.metaRow{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-dim);font-weight:700}
-.metaRow b{color:var(--ink)}
-.title{font-size:18px;font-weight:850;letter-spacing:-.01em;margin:6px 0 6px}
-.body{font-size:14px;line-height:1.65;color:#E8E3D4}.body p{margin:0 0 8px}
-.quoteMark{font-family:Georgia,serif;font-size:44px;line-height:.6;color:var(--accent);opacity:.9}
-.devotional{font-size:15px;line-height:1.65;color:#EDE8DA}
-.prompt{margin-top:10px;padding:11px 12px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:13px;line-height:1.5;color:#FFF8E8}
+.btnNavy{background:var(--ink);color:#fff}
+.btnLime{background:var(--lime);color:var(--ink)}
+.btnGhost{background:#fff;color:var(--ink)}
+.btnOutline{background:transparent;color:var(--lime-dark);border-color:var(--lime)}
+.pill{border-radius:999px;background:#fff;border:1.5px solid var(--line);padding:8px 12px;font-size:12px;font-weight:800}
+.headerCard{display:flex;gap:12px;align-items:center;background:var(--blue);color:#fff;border-radius:24px;padding:16px;margin:10px 0}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--peach);border:3px dashed #fff;display:grid;place-items:center;font-size:24px;color:var(--ink);flex:0 0 auto}
+.calStrip{display:flex;gap:6px;margin:10px 0}
+.calDay{flex:1;text-align:center;padding:8px 2px;border-radius:12px;background:#fff;border:1.5px solid var(--line);font-size:11px;font-weight:800;color:var(--ink2)}
+.calDay b{display:block;font-size:14px;color:var(--ink)}
+.calDay.today{background:var(--lime);color:var(--ink);border-color:var(--ink)}
+.tileGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tile{border-radius:20px;padding:14px;min-height:108px;text-align:left;border:1.5px solid var(--line);cursor:pointer}
+.tile b{font-size:15px}
+.tile span{display:block;font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.tileImg{height:52px;border-radius:14px;background:var(--cream2);display:grid;place-items:center;font-size:26px;margin-bottom:8px}
+.listTitle{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:900;margin:6px 0}
+.badge{background:#FF3B30;color:#fff;border-radius:50%;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px;font-weight:900;padding:0 6px}
+.group{font-size:15px;font-weight:800;color:#8A94A6;margin:18px 0 8px}
+.notifRow{display:flex;gap:12px;align-items:center;background:#F7F2E6;border-radius:18px;padding:12px;margin:8px 0;border:1.5px solid var(--line);cursor:pointer;width:100%;text-align:left}
+.notifTile{width:52px;height:52px;border-radius:14px;background:#111;display:grid;place-items:center;flex:0 0 auto;font-size:22px}
+.notifRow p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;background:#FF3B30;margin-left:auto;flex:0 0 auto}
+.barWrap{height:10px;border-radius:999px;background:#EFE9D7;overflow:hidden;margin:10px 0}
+.bar{height:100%;width:0%;background:var(--lime);border-radius:999px;transition:width .7s}
+.metaRow{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);font-weight:800}
 .checklist{list-style:none;margin:10px 0 0;padding:0}
-.checklist li{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
-.checklist li:first-child{border-top:0}
-.chk{flex:0 0 auto;width:22px;height:22px;border-radius:8px;border:1.5px solid rgba(242,239,230,.22);display:grid;place-items:center;margin-top:1px;color:transparent;transition:all .18s;background:rgba(255,255,255,.03)}
-.done .chk{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.lab{font-size:14px;line-height:1.5;cursor:pointer}
-.lab small{display:block;color:var(--ink-dim);font-size:12px;margin-top:2px}
-.done .lab{color:var(--ink-dim);text-decoration:line-through;text-decoration-color:var(--accent-line)}
-.versesGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.vCard{text-align:left;padding:11px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .12s, background .2s}
-.vCard:active{transform:scale(.97)}
-.vCard b{display:block;font-size:12px;letter-spacing:.04em;margin-bottom:4px;color:var(--accent)}
-.vCard span{font-size:12px;line-height:1.45;color:#E8E3D4;display:block}
-.listRow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:13px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--ink);cursor:pointer;margin:8px 0}
-.listRow:active{transform:scale(.985)}
-.listRow b{font-size:14px}.listRow span{display:block;font-size:12px;color:var(--ink-dim);margin-top:2px}
-.listRow .arrow{font-size:18px;color:var(--accent);font-weight:900}
-textarea{width:100%;min-height:110px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:12px;font-size:14px;line-height:1.6;outline:none;resize:vertical;font-family:inherit}
-textarea:focus{border-color:var(--accent-line)}
-.chapterText{font-family:Georgia,"Iowan Old Style",serif;font-size:16px;line-height:1.75;color:#F0EADC;white-space:pre-wrap}
-.chapterText:first-letter{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
-.swatches{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.swatch{width:44px;height:44px;border-radius:14px;border:2px solid transparent;cursor:pointer;display:grid;place-items:center;color:rgba(0,0,0,.65);font-weight:900;transition:transform .12s}
-.swatch.sel{border-color:#fff;transform:scale(1.05)}
-.toggleRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
-.toggleRow:first-of-type{border-top:0}
-.switch{width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);position:relative;cursor:pointer;flex:0 0 auto;transition:background .2s}
-.switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
-.switch.on{background:var(--accent)}.switch.on::after{left:23px;background:var(--accent-ink)}
-.nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:10;max-width:540px;margin:0 auto;display:flex;gap:4px;padding:5px;border-radius:18px;background:rgba(14,21,18,.78);border:1px solid var(--line);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);box-shadow:0 14px 40px rgba(0,0,0,.45)}
-.navBtn{flex:1;border:0;background:transparent;color:var(--ink-dim);padding:8px 2px;border-radius:13px;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .18s;min-width:0}
-.navBtn small{font-size:9px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.navBtn .ic{font-size:17px;line-height:1}
-.navBtn .dot{width:5px;height:5px;border-radius:50%;background:transparent}
-.navBtn.active{color:var(--ink);background:var(--glass-strong)}
-.navBtn.active .dot{background:var(--accent)}
-.view{display:none}.view.active{display:block}
-.toast{position:fixed;left:50%;bottom:102px;transform:translateX(-50%) translateY(8px);z-index:20;padding:10px 14px;border-radius:999px;background:#F2EFE6;color:#111A16;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:all .25s;white-space:nowrap}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-footer{text-align:center;font-size:11px;color:#9AA38F;padding:18px 0 6px;line-height:1.5}
-.subNav{display:flex;gap:8px;margin:10px 0 4px}
-.subNav button{flex:1;padding:9px;border-radius:11px;border:1px solid var(--line);background:var(--glass);color:var(--ink-dim);font-weight:800;font-size:12px;cursor:pointer}
-.subNav button.active{background:var(--accent-soft);color:var(--ink);border-color:var(--accent-line)}
-@media (max-width:380px){h1{font-size:27px}.navBtn small{font-size:10px}}
+.checklist li{display:flex;gap:11px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);margin:8px 0;cursor:pointer}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:0 0 auto;background:#fff;color:transparent;font-weight:900}
+.done .chk{background:var(--lime);color:var(--ink)}
+.lab{font-size:14px;font-weight:700;line-height:1.4}
+.lab small{display:block;color:var(--ink2);font-weight:600;font-size:12px;margin-top:2px}
+.done .lab{opacity:.6;text-decoration:line-through}
+textarea{width:100%;min-height:100px;border-radius:16px;border:1.5px solid var(--line);padding:12px;font-size:14px;outline:none;background:#fff;font-family:inherit}
+.chapterText{font-family:Georgia,serif;font-size:17px;line-height:1.8;color:var(--ink);white-space:pre-wrap}
+.swatches{display:flex;gap:10px;margin-top:10px}
+.swatch{width:48px;height:48px;border-radius:50%;border:3px solid transparent;cursor:pointer;font-weight:900}
+.swatch.sel{border-color:var(--ink)}
+.toggleRow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1.5px solid var(--line)}
+.switch{width:52px;height:30px;border-radius:999px;background:#D9D0B8;position:relative;cursor:pointer;flex:0 0 auto}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;border:1.5px solid var(--line)}
+.switch.on{background:var(--lime)}
+.switch.on::after{left:23px}
+.nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:536px;margin:0 auto;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--black);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.navBtn{flex:1;border:0;background:transparent;color:#9AA1B3;padding:8px 2px;border-radius:999px;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.navBtn .ic{font-size:18px}
+.navBtn.active{color:#fff;background:#262626}
+.navBtn.center{width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--ink);font-size:24px;justify-content:center;margin-top:-16px;border:3px solid #fff}
+.view{display:none}
+.view.active{display:block}
+/* Startup */
+#startup{position:fixed;inset:0;z-index:30;background:var(--cream);display:none;flex-direction:column;overflow:hidden}
+#startup.show{display:flex}
+.blobTop{position:absolute;top:-40px;left:-30px;width:140px;height:140px;border-radius:50%;background:var(--lime)}
+.blobTop2{position:absolute;top:44px;right:32px;width:76px;height:76px;border-radius:50%;background:var(--ink)}
+.blobTop3{position:absolute;top:18px;right:-30px;width:110px;height:110px;border-radius:50%;background:var(--blue)}
+.startContent{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 24px}
+.startContent h1{font-size:36px}
+.mascotWrap{position:absolute;bottom:-18px;left:0;right:0;display:flex;justify-content:center;z-index:1;pointer-events:none}
+.mascotWrap svg{width:340px;max-width:92vw;height:auto}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;white-space:nowrap}
+.toast.show{opacity:1}
+footer{text-align:center;font-size:11px;color:var(--ink2);padding:16px 0}
+.mascotSmall{width:72px;height:auto}
+.empty{text-align:center;padding:22px 10px}
 </style>
 </head>
 <body>
+
+<!-- STARTUP -->
+<div id="startup">
+  <div class="blobTop"></div><div class="blobTop3"></div><div class="blobTop2"></div>
+  <div class="startContent">
+    <div class="script logo" style="font-size:34px">Rooted</div>
+    <h1>Let's grow<br/>closer to God!</h1>
+    <p class="sub">Say goodbye to dry devotions.<br/>Welcome to Rooted.</p>
+    <div style="display:grid;gap:10px;max-width:360px">
+      <button class="btn btnNavy" id="getStarted">Get Started →</button>
+      <button class="btn btnOutline" id="alreadyBtn">I already believe</button>
+    </div>
+  </div>
+  <div class="mascotWrap">
+    <svg viewBox="0 0 360 220" role="img" aria-label="Rooted mascot"><path d="M20 220 Q10 120 110 100 Q150 52 210 70 Q300 60 340 130 Q358 180 350 220 Z" fill="#9BE520"/><ellipse cx="135" cy="145" rx="46" ry="40" fill="#fff"/><ellipse cx="235" cy="145" rx="46" ry="40" fill="#fff"/><circle cx="138" cy="152" r="18" fill="#0A1633"/><circle cx="238" cy="152" r="18" fill="#0A1633"/><circle cx="132" cy="144" r="5" fill="#fff"/><circle cx="232" cy="144" r="5" fill="#fff"/><path d="M105 105 Q120 92 142 100" stroke="#0A1633" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M212 105 Q228 92 250 100" stroke="#0A1633" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M170 58 Q185 30 205 52 Q220 28 235 55 Q218 72 185 70 Z" fill="#6FA80A"/><path d="M178 70 Q198 84 218 70" stroke="#0A1633" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="160" cy="185" r="4" fill="#0A1633"/><circle cx="205" cy="185" r="4" fill="#0A1633"/><ellipse cx="182" cy="196" rx="14" ry="6" fill="#0A1633"/></svg>
+  </div>
+</div>
+
 <div class="app">
   <div class="top">
-    <div class="brand"><div class="mark">R</div><div><b>ROOTED</b><span>for teens · grow closer</span></div></div>
-    <div class="streakPill"><span class="streakDot"></span><span id="streakText">Day 1</span></div>
+    <div class="brand"><div class="script logo">Rooted</div></div>
+    <div class="pill" id="streakPill">🔥 Day 1</div>
   </div>
+  <div class="wave"><svg viewBox="0 0 500 16" preserveAspectRatio="none"><path d="M0 8 Q60 0 120 8 T240 8 T360 8 T480 8" stroke="#6B8ABC" stroke-width="2" fill="none"/></svg></div>
 
   <!-- HOME -->
   <div class="view active" id="view-home">
-    <div class="date" id="dateText">Today</div>
-    <h1>Stay close.<br/>Grow <em>deep roots.</em></h1>
-    <p class="sub">One verse, five minutes, one small habit. Small roots, strong faith.</p>
-    <div class="card heroPad">
-      <div class="quoteMark">“</div>
+    <div class="headerCard">
+      <div class="avatar">🌱</div>
+      <div><b>Hi, Bruh!</b><br/><span style="opacity:.9;font-size:13px">Welcome back to Rooted</span></div>
+      <div style="margin-left:auto" class="pill" id="progressPill">0%</div>
+    </div>
+
+    <div class="verseCard">
       <div class="eyebrow">Verse of the day</div>
       <div class="verse" id="verseText">—</div>
       <div class="ref" id="verseRef">—</div>
       <div class="row" style="margin-top:14px">
-        <button class="btn btnPrimary" id="copyBtn">Copy verse</button>
-        <button class="btn btnGhost" id="newBtn">Another one</button>
+        <button class="btn btnNavy" id="copyBtn">Copy</button>
+        <button class="btn btnGhost" id="newBtn">Another verse</button>
       </div>
     </div>
-    <div class="card">
-      <div class="eyebrow">Today’s roots</div>
+
+    <div class="calStrip" id="calStrip"></div>
+
+    <div class="card" style="background:#FFE1B8">
+      <div class="eyebrow">Today's roots</div>
       <div class="title">Your daily progress</div>
       <div class="barWrap"><div class="bar" id="dayBar"></div></div>
       <div class="metaRow"><span><b id="doneCount">0</b> of 4 done</span><span id="dayPct">0%</span></div>
-      <p class="sub" style="margin:10px 0 0;font-size:13px">Finish your habits in the Plan tab to keep your streak alive.</p>
-      <button class="btn btnGhost" style="margin-top:10px" onclick="switchView('devotional')">Open today’s devotional →</button>
     </div>
-    <footer>Rooted v1.2 · Works offline · No ads · No paywalls</footer>
+
+    <div class="card">
+      <svg class="mascotSmall" viewBox="0 0 100 80"><path d="M8 80 Q6 44 38 38 Q52 20 72 26 Q96 24 98 48 Q100 64 96 80 Z" fill="#9BE520"/><ellipse cx="38" cy="54" rx="12" ry="10" fill="#fff"/><ellipse cx="64" cy="54" rx="12" ry="10" fill="#fff"/><circle cx="38" cy="56" r="5" fill="#0A1633"/><circle cx="64" cy="56" r="5" fill="#0A1633"/></svg>
+      <div class="title">Keep growing</div>
+      <p class="sub">It's never too late to start a new habit. Read, pray, reflect — small roots, strong faith.</p>
+      <div class="row"><button class="btn btnLime" onclick="go('devotional')">Today's devotional</button><button class="btn btnGhost" onclick="go('plan')">My plan</button></div>
+    </div>
+
+    <div class="tileGrid">
+      <button class="tile" style="background:#EAF0F8" onclick="go('read')"><div class="tileImg">📖</div><b>Read the Bible</b><span>Psalms, Proverbs & more — start where you are</span></button>
+      <button class="tile" style="background:#FFF0F3" onclick="go('devotional')"><div class="tileImg">✨</div><b>Devotional</b><span>Daily word + prayer prompt</span></button>
+    </div>
   </div>
 
   <!-- READ -->
   <div class="view" id="view-read">
-    <div class="date">Bible reader</div>
-    <h2>Read the Word</h2>
-    <p class="sub">Start with Psalms — short, honest, powerful. Pick a chapter below. Full text offline.</p>
-    <div id="readList"></div>
-    <div id="readDetail" style="display:none">
-      <button class="btn btnGhost" id="backToList" style="margin:6px 0 4px">← All chapters</button>
-      <div class="card">
-        <div class="eyebrow" id="chEyebrow">Psalms</div>
-        <div class="title" id="chTitle">—</div>
-        <div class="chapterText" id="chText"></div>
-      </div>
-      <p class="sub" style="font-size:12px;text-align:center">Tip: read it out loud once. Then read it silently and underline one line that hits you.</p>
+    <h1>Read</h1>
+    <p class="sub">Pick a chapter — real text, no ads.</p>
+    <div class="tileGrid" id="bookGrid"></div>
+    <div class="card">
+      <div class="eyebrow" id="chapterTitle">Psalm 23</div>
+      <div class="chapterText" id="chapterText"></div>
     </div>
-    <footer>More books coming in v1.3 — tell me which you want first.</footer>
   </div>
 
   <!-- DEVOTIONAL -->
   <div class="view" id="view-devotional">
-    <div class="date">Devotional</div>
-    <h2>Five minutes<br/>with God.</h2>
-    <div class="card">
-      <div class="eyebrow">Today’s devotional</div>
-      <div class="title" id="devoTitle">Read · Breathe · Pray</div>
-      <div class="devotional" id="devotional">—</div>
-      <div class="prompt" id="prayerPrompt">—</div>
-    </div>
-    <div class="card">
-      <div class="eyebrow">Reflection</div>
-      <div class="title">What is God saying?</div>
-      <p class="body" style="font-size:13px;color:var(--ink-dim)">Write one honest sentence. Not for anyone else — just you and God. Saves on this phone.</p>
-      <textarea id="noteField" placeholder="e.g. God reminded me He is with me at school tomorrow..."></textarea>
-      <div class="row" style="margin-top:10px;align-items:center">
-        <button class="btn btnPrimary" id="saveNote">Save reflection</button>
-        <span class="metaRow" style="margin:0"><span id="noteStatus">Not saved yet</span></span>
-      </div>
+    <div class="listTitle">Devotional <span class="badge">2</span></div>
+    <div class="group">Today</div>
+    <button class="notifRow" onclick="openDev(0)"><div class="notifTile">❤️</div><p><b>What if today God speaks to you?</b><br/>Your devotional for today is ready.</p><span class="dot"></span></button>
+    <button class="notifRow" onclick="openDev(1)"><div class="notifTile">✝️</div><p><b>Choose who you want to grow with</b><br/>Real verses, certified truth, new habits...</p><span class="dot"></span></button>
+    <button class="notifRow" onclick="openDev(2)"><div class="notifTile">🎯</div><p><b>Target: Certified truth!</b><br/>No need to compromise to grow deep</p><span class="dot"></span></button>
+    <div class="group">This week</div>
+    <button class="notifRow" onclick="openDev(0)"><div class="notifTile">🌱</div><p><b>Grow according to your mood and interests</b></p><span class="dot"></span></button>
+    <button class="notifRow" onclick="openDev(1)"><div class="notifTile">🙏</div><p><b>Your next verse. Take a look at God's word today!</b></p></button>
+
+    <div class="card" id="devCard" style="margin-top:16px">
+      <div class="eyebrow">Today's devotional</div>
+      <div class="title" id="devTitle">Rooted in Him</div>
+      <p class="body" id="devBody" style="font-size:14px;line-height:1.6"></p>
+      <div style="background:#F0F7DC;border:1.5px solid var(--lime);border-radius:14px;padding:12px;margin:10px 0" id="devPrompt"></div>
+      <textarea id="notes" placeholder="Write your reflection here..."></textarea>
+      <div class="row" style="margin-top:10px"><button class="btn btnLime" id="saveNotes">Save note</button><button class="btn btnGhost" id="copyDev">Copy devotional</button></div>
     </div>
   </div>
 
   <!-- PLAN -->
   <div class="view" id="view-plan">
-    <div class="date">Your plan</div>
-    <h2>Small habits,<br/>deep faith.</h2>
+    <h1>What's growing?</h1>
+    <p class="sub">Let's cook up your first habit!</p>
     <div class="card">
-      <div class="eyebrow">Today’s habits</div>
+      <div class="metaRow"><b>Reading plan</b><span id="planPct">0%</span></div>
       <div class="barWrap"><div class="bar" id="planBar"></div></div>
-      <div class="metaRow"><span><b id="planDone">0</b> of 4 done</span><span id="planPct">0%</span></div>
-      <ul class="checklist" id="planList"></ul>
+      <div class="metaRow"><span id="planCount">0 of 7 done</span><button class="btn btnGhost" style="padding:6px 10px;font-size:12px" onclick="resetPlan()">Reset</button></div>
     </div>
-    <div class="card">
-      <div class="eyebrow">7-day reading plan</div>
-      <div class="title">Don’t just read. Live it.</div>
-      <ul class="checklist" id="weekList"></ul>
+    <div id="planList"></div>
+    <div class="card empty">
+      <svg class="mascotSmall" viewBox="0 0 100 80"><path d="M8 80 Q6 44 38 38 Q52 20 72 26 Q96 24 98 48 Q100 64 96 80 Z" fill="#FFC09A"/><ellipse cx="38" cy="54" rx="12" ry="10" fill="#fff"/><ellipse cx="64" cy="54" rx="12" ry="10" fill="#fff"/><circle cx="38" cy="56" r="5" fill="#0A1633"/><circle cx="64" cy="56" r="5" fill="#0A1633"/></svg>
+      <div class="title">It's never too late to start a new thing!</div>
+      <p class="sub">Tick today's reading — you've got this.</p>
     </div>
   </div>
 
   <!-- PROFILE -->
   <div class="view" id="view-profile">
-    <div class="date">Profile</div>
-    <h2>Make it yours.</h2>
+    <h1>Profile</h1>
     <div class="card">
-      <div class="eyebrow">Your roots</div>
-      <div class="title">Bruh · Rooted v1.2</div>
-      <div class="metaRow"><span>Current streak</span><b id="profStreak">Day 1</b></div>
-      <div class="metaRow" style="margin-top:6px"><span>Habits done today</span><b id="profDone">0 / 4</b></div>
-      <div class="metaRow" style="margin-top:6px"><span>Verses read</span><b id="profVerses">—</b></div>
+      <div class="eyebrow">Your accent</div>
+      <div class="swatches">
+        <div class="swatch sel" data-c="lime" style="background:#9BE520">L</div>
+        <div class="swatch" data-c="blue" style="background:#6B8ABC;color:#fff">B</div>
+        <div class="swatch" data-c="peach" style="background:#FFC09A">P</div>
+      </div>
+      <p class="sub">Pick a colour — it sticks on this phone.</p>
     </div>
     <div class="card">
-      <div class="eyebrow">Theme accent</div>
-      <div class="title">Pick your accent</div>
-      <p class="body" style="font-size:13px;color:var(--ink-dim)">Dark forest stays. You choose the glow. Saves on this phone.</p>
-      <div class="swatches" id="swatches"></div>
-    </div>
-    <div class="card">
-      <div class="eyebrow">Reminders</div>
-      <div class="toggleRow"><div><b>Daily reminder</b><div style="font-size:12px;color:var(--ink-dim)">7:00 AM — verse + prayer (local)</div></div><div class="switch" id="notifToggle"></div></div>
-      <div class="toggleRow"><div><b>Reflection prompt</b><div style="font-size:12px;color:var(--ink-dim)">Evening nudge to write your sentence</div></div><div class="switch" id="reflectToggle"></div></div>
-      <p class="sub" style="font-size:12px;margin:8px 0 0">These save your preference on this device. Real push notifications need a native update — coming soon, not faked here.</p>
-    </div>
-    <div class="card">
-      <div class="eyebrow">About</div>
-      <div class="body"><p>Rooted is a Bible app for teenagers who want to grow closer to God. One verse at a time. Built for Android, works offline, no ads.</p>
-      <p style="font-size:12px;color:var(--ink-dim)">Package com.nezyops.rooted · v1.2 · Made by Bruh</p></div>
-      <button class="btn btnGhost" id="aboutCopyBtn">Copy app info</button>
+      <div class="toggleRow"><b>Daily reminder</b><div class="switch on" id="remSwitch"></div></div>
+      <div class="toggleRow"><b>Big text</b><div class="switch" id="bigSwitch"></div></div>
+      <p class="sub">Rooted v1.3 · Made for teens to grow closer to God · Offline, no ads</p>
+      <p class="sub">Package: com.nezyops.rooted · Works on Redmi A3</p>
     </div>
   </div>
+
+  <footer>Rooted · small roots, strong faith<br/>Offline · Lightweight · No ads</footer>
 </div>
 
-<nav class="nav">
-  <button class="navBtn active" data-view="home"><span class="ic">⌂</span><small>Home</small><span class="dot"></span></button>
-  <button class="navBtn" data-view="read"><span class="ic">▦</span><small>Read</small><span class="dot"></span></button>
-  <button class="navBtn" data-view="devotional"><span class="ic">✦</span><small>Devotional</small><span class="dot"></span></button>
-  <button class="navBtn" data-view="plan"><span class="ic">☑</span><small>Plan</small><span class="dot"></span></button>
-  <button class="navBtn" data-view="profile"><span class="ic">◯</span><small>Profile</small><span class="dot"></span></button>
-</nav>
-<div class="toast" id="toast">Saved</div>
+<div class="nav">
+  <button class="navBtn active" data-view="home"><span class="ic">⌂</span>Home</button>
+  <button class="navBtn" data-view="read"><span class="ic">📖</span>Read</button>
+  <button class="navBtn center" onclick="newVerse();toast('New verse!')">+</button>
+  <button class="navBtn" data-view="devotional"><span class="ic">✨</span>Devotion</button>
+  <button class="navBtn" data-view="plan"><span class="ic">✓</span>Plan</button>
+  <button class="navBtn" data-view="profile"><span class="ic">👤</span>Profile</button>
+</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const verses=[
- {t:"Your word is a lamp to my feet and a light to my path.",r:"Psalm 119:105"},
- {t:"I am the vine; you are the branches. If you remain in me, you will bear much fruit.",r:"John 15:5"},
- {t:"Let all that you do be done in love.",r:"1 Corinthians 16:14"},
- {t:"Be strong and courageous. Do not be afraid; the Lord your God will be with you.",r:"Joshua 1:9"},
- {t:"Commit to the Lord whatever you do, and he will establish your plans.",r:"Proverbs 16:3"},
- {t:"Do not conform to the pattern of this world, but be transformed by the renewing of your mind.",r:"Romans 12:2"},
- {t:"Seek first his kingdom and his righteousness.",r:"Matthew 6:33"},
- {t:"Let the word of Christ dwell in you richly as you teach and admonish one another with all wisdom.",r:"Colossians 3:16"},
- {t:"He has told you, O man, what is good; and what does the Lord require of you but to do justice, and to love kindness, and to walk humbly with your God?",r:"Micah 6:8"},
- {t:"Trust in the Lord with all your heart, and do not lean on your own understanding.",r:"Proverbs 3:5"},
- {t:"I can do all things through him who strengthens me.",r:"Philippians 4:13"},
- {t:"For I know the plans I have for you, declares the Lord, plans to prosper you and not to harm you, plans to give you hope and a future.",r:"Jeremiah 29:11"}
+["Rooted in Him","Colossians 2:6-7","Continue to live your lives in him, rooted and built up in him, strengthened in the faith as you were taught, and overflowing with thankfulness."],
+["Be strong","Joshua 1:9","Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go."],
+["You are loved","Jeremiah 29:11","For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, plans to give you hope and a future."],
+["Peace","Philippians 4:6-7","Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God will guard your hearts."],
+["Light","Psalm 119:105","Your word is a lamp for my feet, a light on my path."],
+["Grow","2 Peter 3:18","Grow in the grace and knowledge of our Lord and Savior Jesus Christ."]
 ];
-const devotionals=[
- "God does not need perfect people — He grows people who stay close. Stay near Him for five minutes today. Read the verse, breathe, and let Him speak to you about your day — school, friends, the stuff that actually weighs on you.",
- "Roots go deep before branches grow high. Choose one good habit today and repeat it tomorrow. God honours faithfulness in small things — showing up when no one claps for you.",
- "You were made to stay connected. When you feel far from God, come back to one verse and stay there. Let His words keep you rooted while the world pulls at you.",
- "Staying rooted is not about feeling spiritual. It is about returning again and again. One verse today, one prayer tonight — that is how deep roots are formed."
+const books=[
+["Psalm 23","The LORD is my shepherd, I lack nothing.\nHe makes me lie down in green pastures, he leads me beside quiet waters,\nhe refreshes my soul. He guides me along the right paths for his name's sake.\nEven though I walk through the darkest valley, I will fear no evil, for you are with me;\nyour rod and your staff, they comfort me.\nYou prepare a table before me in the presence of my enemies.\nYou anoint my head with oil; my cup overflows.\nSurely your goodness and love will follow me all the days of my life,\nand I will dwell in the house of the LORD forever."],
+["Psalm 1","Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take or sit in the company of mockers, but whose delight is in the law of the LORD, and who meditates on his law day and night.\nThat person is like a tree planted by streams of water, which yields its fruit in season and whose leaf does not wither—whatever they do prospers."],
+["Proverbs 3","Trust in the LORD with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.\nDo not be wise in your own eyes; fear the LORD and shun evil. This will bring health to your body and nourishment to your bones."],
+["Genesis 1","In the beginning God created the heavens and the earth.\nNow the earth was formless and empty, darkness was over the surface of the deep, and the Spirit of God was hovering over the waters.\nAnd God said, 'Let there be light,' and there was light. God saw that the light was good, and he separated the light from the darkness."],
+["John 1","In the beginning was the Word, and the Word was with God, and the Word was God.\nHe was with God in the beginning.\nThrough him all things were made; without him nothing was made that has been made.\nIn him was life, and that life was the light of all mankind."],
+["Romans 8","Therefore, there is now no condemnation for those who are in Christ Jesus,\nbecause through Christ Jesus the law of the Spirit who gives life has set you free from the law of sin and death.\nFor what the law was powerless to do because it was weakened by the flesh, God did by sending his own Son in the likeness of sinful flesh."]
 ];
-const prayers=[
- "Pray for 2 minutes: thank God for one specific thing from today. Name it out loud — it changes how you see the rest of the day.",
- "Pray for one person who is carrying something heavy today. Mention them by name and ask God to meet them where they are.",
- "Ask God to show you one place you are trying to do life on your own today, and hand it back to Him. One honest sentence is enough.",
- "Pray the Lord’s Prayer slowly, phrase by phrase. Do not rush it — let each line land."
+const devotions=[
+{title:"Rooted in Him",body:"Being rooted means your faith is not shaken by wind or weather. Like a tree by a stream, you drink daily from God's word. Today, take one verse and sit with it for five minutes. Let it sink deep.",prompt:"Prayer: Lord, root me deep in you today. Help me grow even when no one sees."},
+{title:"Grow with God",body:"Growth is not about being perfect, it's about staying close. Small steps daily — reading, praying, thanking — build strong roots over time. You don't need to do a lot, just don't quit.",prompt:"Prayer: Jesus, help me love your word again. Show me one thing to do today."},
+{title:"Certified truth",body:"No need to compromise to grow. God's word is solid ground. When the world is loud, go back to what is true. His promises don't expire.",prompt:"Prayer: Holy Spirit, give me courage to live what I read today."}
 ];
-const habits=[
- {label:"Read the verse out loud",hint:"Say it like you mean it. Hearing it helps it stick."},
- {label:"Pray for 2 minutes",hint:"Thank God for one thing. Specific beats generic."},
- {label:"Be kind in a way that costs you time",hint:"This is fruit. It proves the root is alive."},
- {label:"Put your phone away for 15 minutes tonight",hint:"Space for God. Your mind needs the quiet."}
+const planDays=[
+["Day 1 — Read Psalm 23","Read slowly, underline one line"],
+["Day 2 — Read Psalm 1","Notice the tree image"],
+["Day 3 — Read Proverbs 3:1-12","Write one takeaway"],
+["Day 4 — Read Genesis 1","Thank God for creating you"],
+["Day 5 — Read John 1:1-14","Who is Jesus to you today?"],
+["Day 6 — Read Romans 8:1-17","No condemnation — rest in that"],
+["Day 7 — Pray & reflect","Write what God taught you"]
 ];
-const weekPlan=[
- {label:"John 15:1–11",hint:"Stay close to the Vine. Where do you need to stay nearer this week?"},
- {label:"Psalm 119:105–112",hint:"What is one next step you need light for right now?"},
- {label:"Romans 12:1–8",hint:"What renewing thought do you need to practice today?"},
- {label:"Proverbs 3:1–10",hint:"Where are you leaning on your own understanding?"},
- {label:"Micah 6:6–8",hint:"What does walking humbly look like in your school or home today?"},
- {label:"Philippians 4:4–9",hint:"Name three things you can thank God for right now."},
- {label:"Jeremiah 29:11–14",hint:"Pray it back to God in your own words. You are rooted — keep going."}
-];
-const chapters=[
- {id:"ps23",book:"Psalms",num:"23",title:"The Lord Is My Shepherd",text:"The Lord is my shepherd; I shall not want.\n\nHe makes me lie down in green pastures, he leads me beside quiet waters, he restores my soul. He guides me in paths of righteousness for his name’s sake.\n\nEven though I walk through the darkest valley, I will fear no evil, for you are with me; your rod and your staff, they comfort me.\n\nYou prepare a table before me in the presence of my enemies. You anoint my head with oil; my cup overflows.\n\nSurely goodness and love will follow me all the days of my life, and I will dwell in the house of the Lord for ever."},
- {id:"ps1",book:"Psalms",num:"1",title:"The Blessed Man",text:"Blessed is the one who does not walk in step with the wicked or stand in the way that sinners take or sit in the company of mockers, but whose delight is in the law of the Lord, and who meditates on his law day and night.\n\nThat person is like a tree planted by streams of water, which yields its fruit in season and whose leaf does not wither — whatever they do prospers.\n\nNot so the wicked! They are like chaff that the wind blows away. Therefore the wicked will not stand in the judgment, nor sinners in the assembly of the righteous.\n\nFor the Lord watches over the way of the righteous, but the way of the wicked leads to destruction."},
- {id:"ps117",book:"Psalms",num:"117",title:"Praise the Lord",text:"Praise the Lord, all you nations; extol him, all you peoples.\n\nFor great is his love toward us, and the faithfulness of the Lord endures for ever.\n\nPraise the Lord."},
- {id:"ps19",book:"Psalms",num:"19",title:"The Heavens Declare God’s Glory",text:"The heavens declare the glory of God; the skies proclaim the work of his hands.\n\nDay after day they pour forth speech; night after night they reveal knowledge.\n\nThey have no speech, they use no words; no sound is heard from them. Yet their voice goes out into all the earth, their words to the ends of the world.\n\nThe law of the Lord is perfect, refreshing the soul. The statutes of the Lord are trustworthy, making the simple wise.\n\nThe precepts of the Lord are right, giving joy to the heart. The commands of the Lord are radiant, giving light to the eyes.\n\nThe fear of the Lord is pure, enduring for ever. The decrees of the Lord are firm, and all of them are righteous.\n\nThey are more precious than gold, than much pure gold; they are sweeter than honey, than honey from the hive.\n\nBy them your servant is warned; in keeping them there is great reward.\n\nBut who can discern their own errors? Forgive my hidden faults. Keep your servant also from wilful sins; may they not rule over me.\n\nMay these words of my mouth and this meditation of my heart be pleasing in your sight, Lord, my Rock and my Redeemer."},
- {id:"ps119",book:"Psalms",num:"119:105–112",title:"Your Word Is a Lamp",text:"Your word is a lamp for my feet, a light on my path.\n\nI have taken an oath and confirmed it, that I will follow your righteous laws.\n\nI have suffered much; preserve my life, Lord, according to your word.\n\nAccept, Lord, the willing praise of my mouth, and teach me your laws.\n\nThough I constantly take my life in my hands, I will not forget your law.\n\nThe wicked have set a snare for me, but I have not strayed from your precepts.\n\nYour statutes are my heritage for ever; they are the joy of my heart.\n\nMy heart is set to keep your decrees to the very end."},
- {id:"john1",book:"John",num:"1:1–14",title:"The Word Becomes Flesh",text:"In the beginning was the Word, and the Word was with God, and the Word was God. He was with God in the beginning.\n\nThrough him all things were made; without him nothing was made that has been made. In him was life, and that life was the light of all mankind. The light shines in the darkness, and the darkness has not overcome it.\n\nThere was a man sent from God whose name was John. He came as a witness to testify concerning that light, so that through him all might believe. He himself was not the light; he came only as a witness to the light.\n\nThe true light that gives light to everyone was coming into the world. He was in the world, and though the world was made through him, the world did not recognise him. He came to that which was his own, but his own did not receive him.\n\nYet to all who did receive him, to those who believed in his name, he gave the right to become children of God — children born not of natural descent, nor of human decision or a husband’s will, but born of God.\n\nThe Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth."}
-];
-
-const $=id=>document.getElementById(id);
-const todayKey=()=>new Date().toISOString().slice(0,10);
-function dayIndex(){return Math.floor(Date.now()/86400000)}
-function pickByDay(arr){return arr[dayIndex()%arr.length]}
-let currentVerseIdx=parseInt(localStorage.getItem('rooted_verseIdx')||dayIndex()%verses.length,10);
-if(isNaN(currentVerseIdx)||currentVerseIdx<0||currentVerseIdx>=verses.length) currentVerseIdx=dayIndex()%verses.length;
-
-function renderVerse(){const v=verses[currentVerseIdx];$("verseText").textContent='“'+v.t+'”';$("verseRef").textContent=v.r;localStorage.setItem('rooted_verseIdx',String(currentVerseIdx));}
-function renderStatic(){$("dateText").textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$("devotional").textContent=pickByDay(devotionals);$("prayerPrompt").textContent=pickByDay(prayers);}
-
-// Streak
-(function streak(){const keyToday=todayKey();const storedDate=localStorage.getItem('rooted_lastVisit');let streak=parseInt(localStorage.getItem('rooted_streak')||'0',10);if(storedDate!==keyToday){if(storedDate){const diff=Math.round((new Date(keyToday)-new Date(storedDate))/86400000);streak=(diff===1)?streak+1:1;}else streak=1;localStorage.setItem('rooted_lastVisit',keyToday);localStorage.setItem('rooted_streak',String(streak));}$("streakText").textContent=streak===1?'Day 1':'Day '+streak+' streak';$("profStreak").textContent=streak===1?'Day 1':'Day '+streak;})();
-
-function planKey(){return 'rooted_plan_'+todayKey()}
-function getPlan(){try{const a=JSON.parse(localStorage.getItem(planKey())||'[]');return Array.isArray(a)?a:[false,false,false,false]}catch(e){return [false,false,false,false]}}
-function savePlan(arr){localStorage.setItem(planKey(),JSON.stringify(arr))}
-function weekKey(){return 'rooted_week'}
-function getWeek(){try{const a=JSON.parse(localStorage.getItem(weekKey())||'[]');return Array.isArray(a)?a:weekPlan.map(()=>false)}catch(e){return weekPlan.map(()=>false)}}
-function saveWeek(arr){localStorage.setItem(weekKey(),JSON.stringify(arr))}
-
-function renderPlan(){
-  const state=getPlan();const ul=$("planList");ul.innerHTML='';
-  habits.forEach((h,i)=>{const li=document.createElement('li');li.className=state[i]?'done':'';li.innerHTML='<div class="chk">'+(state[i]?'✓':'')+'</div><label class="lab">'+h.label+'<small>'+h.hint+'</small></label>';li.onclick=()=>{state[i]=!state[i];savePlan(state);renderPlan();};ul.appendChild(li);});
-  updateProgress();
+let verseIdx=Math.floor((Date.now()/864e5)%verses.length);
+let state=JSON.parse(localStorage.getItem('rooted_state')||'{}');
+state.plan=state.plan||[false,false,false,false,false,false,false];
+function save(){localStorage.setItem('rooted_state',JSON.stringify(state))}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+function go(v){document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0});updateProgress()}
+function newVerse(){verseIdx=(verseIdx+1)%verses.length;renderVerse()}
+function renderVerse(){let v=verses[verseIdx];document.getElementById('verseText').textContent='"'+v[2]+'"';document.getElementById('verseRef').textContent=v[1]}
+function updateProgress(){
+ let done=state.plan.filter(Boolean).length;
+ let pct=Math.round(done/7*100);
+ document.getElementById('planPct').textContent=pct+'%';
+ document.getElementById('planBar').style.width=pct+'%';
+ document.getElementById('planCount').textContent=done+' of 7 done';
+ document.getElementById('doneCount').textContent=done;
+ document.getElementById('dayPct').textContent=pct+'%';
+ document.getElementById('dayBar').style.width=pct+'%';
+ document.getElementById('progressPill').textContent=pct+'%';
+ let streak=done>0? (state.streak||1):1;
+ document.getElementById('streakPill').textContent='🔥 Day '+streak;
+ document.querySelectorAll('#planList li').forEach((li,i)=>li.classList.toggle('done',state.plan[i]));
 }
-function renderWeek(){
-  const state=getWeek();const ul=$("weekList");ul.innerHTML='';
-  weekPlan.forEach((h,i)=>{const li=document.createElement('li');li.className=state[i]?'done':'';li.innerHTML='<div class="chk">'+(state[i]?'✓':'')+'</div><label class="lab">Day '+(i+1)+' — '+h.label+'<small>'+h.hint+'</small></label>';li.onclick=()=>{state[i]=!state[i];saveWeek(state);renderWeek();updateProgress();};ul.appendChild(li);});
+function openDev(i){
+ let d=devotions[i];
+ document.getElementById('devTitle').textContent=d.title;
+ document.getElementById('devBody').textContent=d.body;
+ document.getElementById('devPrompt').textContent=d.prompt;
+ document.getElementById('devCard').scrollIntoView({behavior:'smooth'});
+ document.querySelectorAll('.notifRow .dot').forEach(el=>el.style.display='none');
 }
-function updateProgress(){const s=getPlan();const done=s.filter(Boolean).length;const pct=Math.round(done/4*100);$("doneCount").textContent=done;$("dayPct").textContent=pct+'%';$("dayBar").style.width=pct+'%';$("planDone").textContent=done;$("planPct").textContent=pct+'%';$("planBar").style.width=pct+'%';$("profDone").textContent=done+' / 4';}
-
-// Read
-function renderReadList(){
-  const wrap=$("readList");wrap.innerHTML='<div class="eyebrow">Psalms + John · offline</div>';
-  chapters.forEach(c=>{
-    const b=document.createElement('button');b.className='listRow';
-    b.innerHTML='<div><b>'+c.book+' '+c.num+'</b><span>'+c.title+'</span></div><div class="arrow">›</div>';
-    b.onclick=()=>openChapter(c.id);wrap.appendChild(b);
-  });
-  const note=document.createElement('p');note.className='sub';note.style.fontSize='12px';note.textContent='Proverbs, Romans and Matthew coming next — vote in Profile > About if you want one first.';wrap.appendChild(note);
-}
-function openChapter(id){
-  const c=chapters.find(x=>x.id===id);if(!c)return;
-  $("chEyebrow").textContent=c.book+' '+c.num;$("chTitle").textContent=c.title;$("chText").textContent=c.text;
-  $("readList").style.display='none';$("readDetail").style.display='block';
-  try{const read=JSON.parse(localStorage.getItem('rooted_read')||'[]');if(!read.includes(id)){read.push(id);localStorage.setItem('rooted_read',JSON.stringify(read));$("profVerses").textContent=read.length+' chapters';}}catch(e){}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-$("backToList").onclick=()=>{$("readList").style.display='block';$("readDetail").style.display='none';};
-
-// Notes
-(function notes(){
-  const key='rooted_note_'+todayKey();
-  const saved=localStorage.getItem(key);
-  if(saved){$("noteField").value=saved;$("noteStatus").textContent='Saved today ✓';}
-  try{$("profVerses").textContent=(JSON.parse(localStorage.getItem('rooted_read')||'[]').length||0)+' chapters'}catch(e){}
-})();
-$("saveNote").onclick=()=>{const v=$("noteField").value.trim();if(!v){showToast('Write one line first');return}localStorage.setItem('rooted_note_'+todayKey(),v);$("noteStatus").textContent='Saved today ✓';showToast('Reflection saved');};
-
-// Copy / new verse
-let toastTimer=null;
-function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1600)}
-$("copyBtn").onclick=async()=>{const v=verses[currentVerseIdx];const text='"'+v.t+'" — '+v.r;try{await navigator.clipboard.writeText(text);showToast('Copied ✓')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');showToast('Copied ✓')}catch(_){showToast('Copy failed')}ta.remove();}};
-$("newBtn").onclick=()=>{let next;do{next=Math.floor(Math.random()*verses.length)}while(next===currentVerseIdx);currentVerseIdx=next;renderVerse();showToast('New verse');};
-
-// Accent picker
-const accents=[
- {name:'Honey',hex:'#D9B66A',soft:'rgba(217,182,106,.12)',line:'rgba(217,182,106,.32)'},
- {name:'Sage',hex:'#A3CA8B',soft:'rgba(163,202,139,.12)',line:'rgba(163,202,139,.32)'},
- {name:'Clay',hex:'#EC8093',soft:'rgba(236,128,147,.12)',line:'rgba(236,128,147,.32)'},
- {name:'Mist',hex:'#88BAFF',soft:'rgba(136,186,255,.12)',line:'rgba(136,186,255,.32)'},
- {name:'Terra',hex:'#EAA284',soft:'rgba(234,162,132,.12)',line:'rgba(234,162,132,.32)'}
-];
-function applyAccent(hex){
-  let a=accents.find(x=>x.hex===hex)||accents[0];
-  document.documentElement.style.setProperty('--accent',a.hex);
-  document.documentElement.style.setProperty('--accent-soft',a.soft);
-  document.documentElement.style.setProperty('--accent-line',a.line);
-  localStorage.setItem('rooted_accent',a.hex);
-  document.querySelectorAll('.swatch').forEach(s=>s.classList.toggle('sel',s.dataset.hex===a.hex));
-}
-function renderSwatches(){
-  const wrap=$("swatches");wrap.innerHTML='';
-  accents.forEach(a=>{const b=document.createElement('button');b.className='swatch';b.dataset.hex=a.hex;b.style.background=a.hex;b.textContent='✓';b.title=a.name;b.onclick=()=>{applyAccent(a.hex);showToast(a.name+' accent');};wrap.appendChild(b);});
-  applyAccent(localStorage.getItem('rooted_accent')||'#D9B66A');
-}
-
-// Toggles
-function bindToggle(id,key,label){
-  const el=$(id);const on=localStorage.getItem(key)==='1';
-  el.classList.toggle('on',on);
-  el.onclick=()=>{const now=!el.classList.contains('on');el.classList.toggle('on',now);localStorage.setItem(key,now?'1':'0');showToast(label+(now?' on':' off'));};
-}
-$("aboutCopyBtn").onclick=async()=>{const info='Rooted v1.2 · com.nezyops.rooted · 5 screens: Home, Read, Devotional, Plan, Profile';try{await navigator.clipboard.writeText(info);showToast('Info copied')}catch(e){showToast('Copy failed')}};
-
-// Tabs
-function switchView(name){
-  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
-  document.querySelectorAll('.navBtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
-  if(name==='read'){/* keep state */}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.navBtn').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
-
-renderVerse();renderStatic();renderPlan();renderWeek();renderReadList();renderSwatches();
-bindToggle('notifToggle','rooted_notif','Daily reminder');
-bindToggle('reflectToggle','rooted_reflect','Reflection prompt');
+document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+document.getElementById('newBtn').addEventListener('click',newVerse);
+document.getElementById('copyBtn').addEventListener('click',()=>{let v=verses[verseIdx];navigator.clipboard&&navigator.clipboard.writeText('"'+v[2]+'" — '+v[1]);toast('Verse copied!')});
+document.getElementById('copyDev').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('devTitle').textContent+'\n'+document.getElementById('devBody').textContent+'\n'+document.getElementById('devPrompt').textContent);toast('Copied!')});
+document.getElementById('saveNotes').addEventListener('click',()=>{state.notes=document.getElementById('notes').value;save();toast('Note saved!')});
+function resetPlan(){state.plan=[false,false,false,false,false,false,false];save();updateProgress();toast('Plan reset')}
+document.getElementById('bookGrid').innerHTML=books.map((b,i)=>`<button class="tile" style="background:#${['EAF0F8','FFF0F3','F0F7DC','FFE1B8','E6F7FF','F3EDFF'][i%6]}" onclick="readBook(${i})"><div class="tileImg">${['🕊️','🌳','💡','🌍','✨','✝️'][i%6]}</div><b>${b[0]}</b><span>Tap to read</span></button>`).join('');
+function readBook(i){document.getElementById('chapterTitle').textContent=books[i][0];document.getElementById('chapterText').textContent=books[i][1];window.scrollTo({top:document.getElementById('chapterText').getBoundingClientRect().top+scrollY-80,behavior:'smooth'});state.streak=(state.streak||1)+1;save();updateProgress()}
+document.getElementById('planList').innerHTML='<ul class="checklist">'+planDays.map((d,i)=>`<li onclick="togglePlan(${i})"><div class="chk">✓</div><div class="lab">${d[0]}<small>${d[1]}</small></div></li>`).join('')+'</ul>';
+function togglePlan(i){state.plan[i]=!state.plan[i];if(state.plan[i]&&state.plan.every(Boolean))state.streak=(state.streak||1)+1;save();updateProgress()}
+let cal=document.getElementById('calStrip');
+let days=['S','M','T','W','T','F','S'];
+let today=new Date().getDay();
+cal.innerHTML=days.map((d,i)=>`<div class="calDay ${i===today?'today':''}"><b>${d}</b>${i+1}</div>`).join('');
+document.getElementById('remSwitch').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
+document.getElementById('bigSwitch').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');document.body.style.fontSize=e.currentTarget.classList.contains('on')?'17px':''});
+document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');let c=s.dataset.c;if(c==='lime')document.documentElement.style.setProperty('--lime','#9BE520');if(c==='blue')document.documentElement.style.setProperty('--lime','#6B8ABC');if(c==='peach')document.documentElement.style.setProperty('--lime','#FF8A65');toast('Accent saved!')}));
+function startApp(){document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1')}
+document.getElementById('getStarted').addEventListener('click',startApp);
+document.getElementById('alreadyBtn').addEventListener('click',startApp);
+if(!localStorage.getItem('rooted_started'))document.getElementById('startup').classList.add('show');
+document.getElementById('notes').value=state.notes||'';
+renderVerse();openDev(0);updateProgress();
 </script>
 </body>
 </html>
