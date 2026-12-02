@@ -171,6 +171,43 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
 .continueCard{background:linear-gradient(150deg,#F6F0FF 0%,#FFE5F1 100%)!important}
 .afav{background:linear-gradient(135deg,#FFF1D6,#FFE5F1)!important;border-color:var(--gold)!important}
 .confettiDot{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:50}
+
+/* v1.4 complete upgrade: liquid glass, transitions, reduced motion, mood/journal/onboarding, verse tap, branded loading */
+.view{animation:viewIn .32s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{animation:cardIn .35s ease both}
+.card.glass{background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.58));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 30px rgba(44,31,51,.10)}
+.nav{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn{transition:transform .12s ease, box-shadow .2s ease}
+.btn:active{transform:scale(.96)}
+.btn,button{transition:transform .12s ease}
+.chapterText p{cursor:pointer;border-radius:10px;padding:2px 4px;transition:background .2s ease}
+.chapterText p.selVerse{background:#FFF1D6;box-shadow:inset 0 0 0 1px var(--gold)}
+.verseActions{display:none;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.verseActions.show{display:flex}
+.verseActions button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer}
+.brandedLoad{display:flex;align-items:center;gap:10px;justify-content:center;padding:18px;color:var(--grey);font-size:13px}
+.brandedLoad i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block;animation:loadPulse 1s infinite}
+.brandedLoad i:nth-child(2){animation-delay:.15s;background:var(--plum)}
+.brandedLoad i:nth-child(3){animation-delay:.3s;background:var(--magenta)}
+@keyframes loadPulse{0%,100%{transform:scale(.7);opacity:.5}50%{transform:scale(1.2);opacity:1}}
+.moodRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.moodBtn{flex:1 1 30%;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer;transition:transform .12s,background .2s}
+.moodBtn.sel{background:linear-gradient(135deg,var(--violet),var(--plum));color:#fff;border-color:transparent;transform:scale(1.03)}
+.moodSugg{display:none;margin-top:12px;background:#FFF9EF;border:1px solid #E8D9C1;border-radius:18px;padding:14px;animation:cardIn .3s both}
+.moodSugg.show{display:block}
+.journalItem{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.journalItem textarea{margin-top:8px}
+#onboard{position:fixed;inset:0;background:rgba(44,31,51,.45);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+#onboard.show{display:flex}
+.onboardCard{background:#fff;border-radius:28px;max-width:460px;width:100%;padding:22px;animation:cardIn .3s both}
+.onboardCard h2{margin:6px 0 8px}
+.skipLink{background:none;border:none;color:var(--violet);font-weight:800;cursor:pointer;min-height:44px}
+.ringWrap{display:flex;align-items:center;gap:14px}
+.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:conic-gradient(var(--plum) var(--p,0%),#EFE9F6 0);flex:0 0 auto}
+.ring span{background:#fff;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:13px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important} .cloudChar,.home-hero::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -195,11 +232,12 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
     <div style="text-align:right"><button class="forgot" onclick="toast('Reset link sent to your email')">Forgot Password?</button></div>
     <button class="btn btnNavy" id="getStarted" style="width:100%">Start</button>
     <div class="divider">or continue with</div>
-    <button class="btn btnGhost" id="alreadyBtn" style="width:100%">Continue with Google</button>
-    <p style="text-align:center;font-size:12px;color:var(--grey);margin:12px 0 0">No long forms. No ads.</p>
+    <button class="btn btnGhost" id="alreadyBtn" style="width:100%">Continue as Guest (local demo)</button>
+    <p style="text-align:center;font-size:12px;color:var(--grey);margin:12px 0 0">Local demo only — accounts / sync not connected. No long forms. No ads.</p>
   </div>
 </div>
 
+<div id="onboard"><div class="onboardCard"><div class="eyebrow">Welcome to Rooted</div><h2>How do you want to grow?</h2><p class="sub">Pick what fits — you can change this later in Profile.</p><div class="eyebrow" style="margin-top:10px">Focus</div><div class="moodRow"><button class="moodBtn" onclick="setFocus('Peace')">Peace</button><button class="moodBtn" onclick="setFocus('Faith')">Faith</button><button class="moodBtn" onclick="setFocus('Strength')">Strength</button><button class="moodBtn" onclick="setFocus('Hope')">Hope</button></div><div class="eyebrow" style="margin-top:10px">Reading style</div><div class="moodRow"><button class="moodBtn" onclick="setStyle('Short daily')">Short daily</button><button class="moodBtn" onclick="setStyle('Deep study')">Deep study</button><button class="moodBtn" onclick="setStyle('Verse a day')">Verse a day</button></div><button class="btn btnNavy" style="width:100%;margin-top:16px" onclick="finishOnboard()">Start reading</button><button class="skipLink" style="width:100%" onclick="finishOnboard()">Skip for now</button></div></div>
 <div class="app">
   <div class="top">
     <div class="brand"><div class="script logo">Rooted</div></div>
@@ -248,6 +286,20 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
       </div>
     </div>
 
+    <div class="card">
+      <div class="eyebrow">How are you feeling?</div>
+      <p class="sub" style="margin:4px 0 0;font-size:13px">Tap one — we'll suggest a verse for today. Private, not medical.</p>
+      <div class="moodRow" id="moodRow">
+        <button class="moodBtn" data-mood="Anxious" onclick="setMood('Anxious')">Anxious</button>
+        <button class="moodBtn" data-mood="Grateful" onclick="setMood('Grateful')">Grateful</button>
+        <button class="moodBtn" data-mood="Sad" onclick="setMood('Sad')">Sad</button>
+        <button class="moodBtn" data-mood="Hopeful" onclick="setMood('Hopeful')">Hopeful</button>
+        <button class="moodBtn" data-mood="Lost" onclick="setMood('Lost')">Lost</button>
+        <button class="moodBtn" data-mood="Strong" onclick="setMood('Strong')">Strong</button>
+      </div>
+      <div class="moodSugg" id="moodSugg"></div>
+    </div>
+
     <div class="card gradStreak">
       <div class="cloudRow">
         <svg class="cloudChar" id="cloudChar" viewBox="0 0 72 56" aria-hidden="true"><path d="M12 40 Q10 24 30 22 Q38 8 56 14 Q66 20 64 32 Q68 42 58 44 L22 46 Q12 46 12 40Z" fill="#FFFFFF" stroke="#E9E2F5" stroke-width="2"/><circle cx="34" cy="32" r="3" fill="#2C1F33"/><circle cx="46" cy="32" r="3" fill="#2C1F33"/><path d="M36 39 Q40 42 44 39" stroke="#2C1F33" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
@@ -264,10 +316,10 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
     </div>
 
     <div class="card">
-      <div class="eyebrow">Daily goal</div>
+      <div class="eyebrow">Daily goal</div><div class="ringWrap"><div class="ring" id="goalRing"><span id="goalRingTxt">0%</span></div><div style="flex:1">
       <div class="metaRow"><span>Read today</span><span id="goalText">0 chapters</span></div>
       <div class="barWrap"><div class="bar" id="goalBar"></div></div>
-      <p class="sub" style="margin:0;font-size:12px">Goal: 1 chapter a day. Your streak grows when you read.</p>
+      <p class="sub" style="margin:0;font-size:12px">Goal: 1 chapter a day. Your streak grows when you read.</p></div></div>
     </div>
 
     <div class="card continueCard" id="continueCard">
@@ -328,7 +380,7 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
       <div class="readStatus" id="readStatus">Loading...</div>
       <div class="readProgWrap"><div id="readProgBar"></div></div>
       <button class="btn btnGhost" id="retryBtn" style="display:none;margin-bottom:8px" onclick="renderChapter()">Retry</button>
-      <div class="chapterText" id="chapterText"></div>
+      <div class="verseActions" id="verseActions"><button onclick="verseAction('save')">Save verse</button><button onclick="verseAction('copy')">Copy</button><button onclick="verseAction('share')">Share</button></div><div class="chapterText" id="chapterText"></div>
       <div class="actionBar">
         <button onclick="saveChapter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
         <button onclick="shareChapter()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
@@ -360,6 +412,15 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
         <button id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
         <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
+      <button class="btn btnGhost" id="devDoneBtn" style="width:100%;margin-top:8px" onclick="toggleDevDone()">Mark devotional done</button>
+    </div>
+    <div class="card glass">
+      <div class="eyebrow">Prayer &amp; reflection journal</div>
+      <p class="sub" style="font-size:12px">Only on this device. No sharing, no sync.</p>
+      <input id="journalTitle" placeholder="Title e.g. Prayer for exams"/>
+      <textarea id="journalText" placeholder="Write a prayer or reflection..."></textarea>
+      <button class="btn btnNavy" style="width:100%" onclick="addJournal()">Save entry</button>
+      <div id="journalList"></div>
     </div>
   </div>
 
@@ -401,7 +462,7 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
         <div class="swatch" data-c="blue" style="background:#7226FF">B</div>
         <div class="swatch" data-c="peach" style="background:#FF6D29">P</div>
       </div>
-      <p class="sub" style="margin-top:14px">Rooted v1.4 — Made for teens to grow closer to God — Offline, no ads</p>
+      <div class="eyebrow" style="margin-top:14px">Personalization</div><p class="sub" style="font-size:13px">Focus: <span id="focusLbl">—</span> · Style: <span id="styleLbl">—</span></p><button class="btn btnGhost" onclick="showOnboard(true)">Change preferences</button><p class="sub" style="font-size:12px;margin-top:10px">Reminder time is saved on this device. Real system notifications need native Android packaging and are not claimed here.</p><p class="sub" style="font-size:12px">Privacy: all notes, moods and journal entries stay on this phone. No account, no sync, no tracking.</p><p class="sub" style="margin-top:14px">Rooted v1.4 — Made for teens to grow closer to God — Offline, no ads</p>
     </div>
   </div>
 
@@ -512,7 +573,7 @@ function showVerses(verses,srcLabel){
   for(var k=0;k<verses.length;k++){
     var v=verses[k];
     if(v.type==='h'){out+='<h4>'+esc(v.t)+'</h4>'}
-    else{out+='<p><span class="vn">'+v.n+'</span>'+esc(v.t)+'</p>'}
+    else{out+='<p onclick="tapVerse(this,'+k+')"><span class="vn">'+v.n+'</span>'+esc(v.t)+'</p>'}
   }
   var ct=document.getElementById('chapterText');
   ct.innerHTML=out||'<p>No text available.</p>';
@@ -528,7 +589,7 @@ function renderChapter(){
   var bi=curBook,ci=curCh;
   document.getElementById('chapterTitle').textContent=chRef(bi,ci)+" - "+curTrans.short;
   var ct=document.getElementById('chapterText');
-  ct.innerHTML='<div class="spinner"></div><p style="text-align:center;color:var(--grey);font-size:13px">Loading '+esc(chRef(bi,ci))+' ('+esc(curTrans.short)+')...</p>';
+  ct.innerHTML='<div class="brandedLoad"><i></i><i></i><i></i><span>Loading '+esc(chRef(bi,ci))+' ('+esc(curTrans.short)+')...</span></div>';
   setStatus('Loading...');
   var fl0=document.getElementById('fontLbl');if(fl0)fl0.textContent=bibleFont;
   var key=cacheKey(curTrans.id,bookId(bi),ci+1);
@@ -645,7 +706,7 @@ const planDays=[
 ["Day 7 — Pray & reflect","Write what God taught you"]
 ];
 let verseIdx=Math.floor((Date.now()/864e5)%verses.length);
-let state=JSON.parse(localStorage.getItem('rooted_state')||'{}');
+let state={}; try{state=JSON.parse(localStorage.getItem('rooted_state')||'{}')||{}}catch(e){state={}} state.onboarded=state.onboarded||false; state.focus=state.focus||''; state.readingStyle=state.readingStyle||''; state.mood=state.mood||''; state.journal=Array.isArray(state.journal)?state.journal:[]; state.devDone=state.devDone||{}; state.plans=state.plans||{sevenDay:{id:'sevenDay',name:'7-Day Rooted Plan',days:planDays.map(function(d){return {title:d[0],note:d[1]}})}};
 state.plan=state.plan||[false,false,false,false,false,false,false];
 state.favorites=state.favorites||[];state.checkins=state.checkins||{};state.amens=state.amens||0;state.readCount=state.readCount||0;state.viewedCount=state.viewedCount||0;state.reminder=state.reminder||{on:true,time:'08:00'};state.theme=state.theme||'All';bibleFont=state.bibleFont||18;if(state.translation&&state.translation.id){curTrans={id:state.translation.id,short:state.translation.short||state.translation.id,name:state.translation.name||state.translation.id}}if(state.lastRead&&state.lastRead.bookId){var _bi=BOOKS_66.findIndex(function(b){return b[0]===state.lastRead.bookId});if(_bi>=0){curBook=_bi;curCh=Math.max(0,(state.lastRead.chapter||1)-1)}}else if(state.lastBook!=null){var _oldNames=["Genesis","Psalms","Proverbs","Ecclesiastes","Matthew","John","Romans","Ephesians"];var _old=_oldNames[state.lastBook];var _bi2=_old?BOOKS_66.findIndex(function(b){return b[1]===_old}):-1;if(_bi2>=0){curBook=_bi2;curCh=state.lastCh||0}}
 function save(){localStorage.setItem('rooted_state',JSON.stringify(state))}
@@ -890,6 +951,27 @@ renderVerse();openDev(0);updateProgress();
   },120); } };
   refreshExtras();
 })();
+
+/* COMPLETE UPGRADE FEATURES */
+var selectedVerse=null;
+function tapVerse(el,idx){document.querySelectorAll('.chapterText p').forEach(function(p){p.classList.remove('selVerse')});el.classList.add('selVerse');selectedVerse=currentVerses[idx];var va=document.getElementById('verseActions');if(va)va.classList.add('show')}
+function verseAction(kind){if(!selectedVerse){toast('Tap a verse first');return}var ref=chRef(curBook,curCh)+' '+selectedVerse.n;var txt=ref+' ('+curTrans.short+'): '+selectedVerse.t;if(kind==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);toast('Verse copied')}else if(kind==='share'){shareText(txt+' - Rooted v1.4')}else if(kind==='save'){var i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed '+ref)}else{state.favorites.push(ref);toast('Saved '+ref)}save();renderFavorites();updateStats()}}
+var MOOD_MAP={Anxious:{ref:'Philippians 4:6-7',verse:'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.',pray:'Prayer: Give me your peace today, Lord.'},Grateful:{ref:'1 Thessalonians 5:18',verse:'Give thanks in all circumstances; for this is God\'s will for you in Christ Jesus.',pray:'Prayer: Thank you for today, Lord.'},Sad:{ref:'Psalm 34:18',verse:'The LORD is close to the brokenhearted and saves those who are crushed in spirit.',pray:'Prayer: Be close to me today, Lord.'},Hopeful:{ref:'Jeremiah 29:11',verse:'For I know the plans I have for you, declares the LORD, plans to give you hope and a future.',pray:'Prayer: Keep my hope in you, Lord.'},Lost:{ref:'Psalm 119:105',verse:'Your word is a lamp for my feet, a light on my path.',pray:'Prayer: Show me the next step, Lord.'},Strong:{ref:'Isaiah 40:31',verse:'But those who hope in the LORD will renew their strength.',pray:'Prayer: Renew my strength today, Lord.'}};
+function setMood(m){state.mood=m;state.moodDate=new Date().toISOString().slice(0,10);save();document.querySelectorAll('.moodBtn[data-mood]').forEach(function(b){b.classList.toggle('sel',b.dataset.mood===m)});var s=MOOD_MAP[m];if(!s)return;var el=document.getElementById('moodSugg');el.innerHTML='<b>'+m+' — '+s.ref+'</b><div style="font-family:Georgia,serif;margin:6px 0">&quot;'+s.verse+'&quot;</div><div style="font-size:13px">'+s.pray+'</div><div class="row" style="margin-top:10px"><button class="btn btnNavy" data-v="devotional" onclick="go(this.dataset.v)">Open devotional</button><button class="btn btnGhost" data-mood="'+m+'" onclick="moodShare(this.dataset.mood)">Share</button></div>';el.classList.add('show')}
+function moodShare(m){var s=MOOD_MAP[m];if(s)shareText(s.ref+' - '+s.verse+' - Rooted')}
+function showOnboard(force){var o=document.getElementById('onboard');if(!o)return;if(force||!state.onboarded)o.classList.add('show')}
+function setFocus(f){state.focus=f;save();var l=document.getElementById('focusLbl');if(l)l.textContent=f;toast('Focus: '+f)}
+function setStyle(s){state.readingStyle=s;save();var l=document.getElementById('styleLbl');if(l)l.textContent=s;toast('Style: '+s)}
+function finishOnboard(){state.onboarded=true;save();var o=document.getElementById('onboard');if(o)o.classList.remove('show')}
+function toggleDevDone(){var today=new Date().toISOString().slice(0,10);state.devDone[today]=!state.devDone[today];save();var b=document.getElementById('devDoneBtn');if(b)b.textContent=state.devDone[today]?'Devotional done ✓':'Mark devotional done';toast(state.devDone[today]?'Devotional complete!':'Marked not done');updateStats()}
+function addJournal(){var t=document.getElementById('journalTitle').value.trim();var x=document.getElementById('journalText').value.trim();if(!x&&!t){toast('Write something first');return}state.journal.unshift({title:t||'Reflection',text:x,date:new Date().toISOString().slice(0,10)});save();document.getElementById('journalTitle').value='';document.getElementById('journalText').value='';renderJournal();toast('Saved to journal')}
+function delJournal(i){if(!confirm('Delete this entry?'))return;state.journal.splice(i,1);save();renderJournal()}
+function editJournal(i){var e=state.journal[i];if(!e)return;var nt=prompt('Edit title',e.title);if(nt===null)return;var nx=prompt('Edit entry',e.text);if(nx===null)return;e.title=nt;e.text=nx;save();renderJournal()}
+function renderJournal(){var el=document.getElementById('journalList');if(!el)return;if(!state.journal.length){el.innerHTML='<p class="sub" style="margin-top:8px">No entries yet.</p>';return}el.innerHTML=state.journal.map(function(e,i){return '<div class="journalItem"><b>'+esc(e.title)+'</b> <span style="font-size:11px;color:var(--grey)">'+e.date+'</span><div style="font-size:13px;margin-top:4px;white-space:pre-wrap">'+esc(e.text)+'</div><div class="row" style="margin-top:6px"><button class="btn btnGhost" onclick="editJournal('+i+')">Edit</button><button class="btn btnGhost" onclick="delJournal('+i+')">Delete</button></div></div>'}).join('')}
+// hook into updateStats for dev done + ring
+var _origUpdateStats=updateStats;
+updateStats=function(){try{_origUpdateStats()}catch(e){}var today=new Date().toISOString().slice(0,10);var b=document.getElementById('devDoneBtn');if(b)b.textContent=(state.devDone&&state.devDone[today])?'Devotional done ✓':'Mark devotional done';var pct=Math.min(100,((state.readCount||0)%5)*20);var ring=document.getElementById('goalRing');if(ring){ring.style.setProperty('--p',pct+'%');var t=document.getElementById('goalRingTxt');if(t)t.textContent=pct+'%'}var f=document.getElementById('focusLbl');if(f)f.textContent=state.focus||'—';var s=document.getElementById('styleLbl');if(s)s.textContent=state.readingStyle||'—';if(state.mood&&document.querySelector('.moodBtn[data-mood="'+state.mood+'"]')){document.querySelectorAll('.moodBtn[data-mood]').forEach(function(x){x.classList.toggle('sel',x.dataset.mood===state.mood)})}};
+renderJournal();showOnboard(false);if(state.mood){setMood(state.mood)}
 </script>
 </body>
 </html>
