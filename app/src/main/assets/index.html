@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="theme-color" content="#1F3D2B"/>
+<meta name="theme-color" content="#10131A"/>
 <title>Rooted — Grow Closer to God</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -519,6 +519,128 @@ h1{font-weight:900!important;letter-spacing:-.02em!important}
 input:focus,textarea:focus{border-color:#FF8A00!important;box-shadow:0 0 0 4px rgba(255,138,0,.18)!important}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="material-redesign-final">
+:root{
+--bg:#10131A; --surface:#171C26; --surface2:#212939; --surface3:#232B38; --interactive:#263555;
+--blue:#5AA9FF; --blue2:#6BB3FF; --sunset:#FF9E5C; --sunset2:#FF7A5C; --sunset3:#FFB86B;
+--lime:#B8F169; --ink:#F2F3F5; --muted:#9AA3B2; --line:#232B38; --danger:#FF6B6B;
+}
+html,body{background:var(--bg)!important;color:var(--ink)!important}
+body::before{display:none!important}
+.app{max-width:560px;padding:18px 20px 140px}
+h1{font-size:32px!important;line-height:1.05!important;font-weight:900!important;letter-spacing:-.02em;color:var(--ink)!important;margin:6px 0 8px!important}
+h2{font-size:20px!important;font-weight:800!important;color:var(--ink)!important}
+.sub{color:var(--muted)!important}
+.eyebrow{color:#8FA0B8!important;letter-spacing:.12em;font-size:11px;font-weight:800}
+.card{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:22px!important;padding:20px!important;margin:14px 0!important;box-shadow:0 12px 30px rgba(0,0,0,.28)!important;backdrop-filter:none!important}
+.card.glass,.sheet{background:rgba(23,28,38,.82)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important;border:1px solid rgba(107,179,255,.18)!important}
+.btn,.btnNavy{background:var(--blue)!important;color:#0B1424!important;border:2px solid var(--blue)!important;border-radius:16px!important;box-shadow:0 8px 20px rgba(90,169,255,.22)!important;font-weight:800}
+.btnGhost{background:var(--surface2)!important;color:var(--ink)!important;border:1.5px solid var(--surface3)!important;border-radius:16px!important;box-shadow:none!important}
+.btn:active{transform:scale(.96)!important}
+button{transition:transform .15s cubic-bezier(.34,1.56,.64,1),background .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+.chip{background:var(--surface2)!important;border:1px solid var(--surface3)!important;color:var(--ink)!important}
+.chip.sel{background:var(--blue)!important;border-color:var(--blue)!important;color:#0B1424!important}
+input,textarea,select{background:var(--surface2)!important;border:1.5px solid var(--surface3)!important;color:var(--ink)!important;border-radius:14px!important}
+input::placeholder,textarea::placeholder{color:var(--muted)!important}
+input:focus,textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 4px rgba(90,169,255,.18)!important}
+.barWrap{background:var(--surface3)!important}
+.bar{background:var(--lime)!important;animation:none!important}
+.home-hero{background:linear-gradient(145deg,#1B2233 0%,#171C26 55%,#1A2438 100%)!important;border:1px solid #263555!important;border-radius:28px!important;color:var(--ink)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important;overflow:hidden;position:relative}
+.home-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#FF9E5C33 0%,transparent 70%);opacity:1!important}
+.home-hero h1{color:var(--ink)!important}.home-hero .sub{color:var(--muted)!important}
+.avatarCircle{background:var(--blue)!important;color:#0B1424!important;border:3px solid rgba(107,179,255,.3)!important}
+.hpill{background:rgba(184,241,105,.12)!important;border:1px solid rgba(184,241,105,.32)!important;color:var(--lime)!important}
+.qaBtn{background:var(--surface)!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:18px!important}
+.qaIc{background:var(--blue)!important;color:#0B1424!important}
+.orangeQuote{background:linear-gradient(150deg,#FF9E5C 0%,#FF7A5C 48%,#E65A3A 100%)!important;border:1px solid rgba(255,158,92,.5)!important;color:#FFF7ED!important;border-radius:26px!important}
+.orangeQuote .verse{color:#FFF!important}
+.tile{background:var(--surface2)!important;border:1px solid var(--surface3)!important}
+.tile b{color:var(--ink)!important}.tile span{color:var(--muted)!important}
+.tile.pink{background:#2A2332!important}.tile.yellow{background:#2A2A1F!important}.tile.blue{background:#1B273D!important}.tile.green{background:#1E2B22!important}
+.gradStreak{background:var(--surface)!important}
+.calDay{background:var(--surface2)!important;border:1px solid var(--surface3)!important;color:var(--muted)!important}
+.calDay.today{background:var(--blue)!important;color:#0B1424!important;border-color:var(--blue)!important}
+.calDay.checked{background:rgba(184,241,105,.18)!important;border-color:var(--lime)!important;color:var(--lime)!important}
+.nav{background:rgba(16,19,26,.82)!important;backdrop-filter:blur(14px) saturate(1.2)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2)!important;border:1px solid rgba(107,179,255,.16)!important;border-radius:28px!important;height:78px!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+.navBtn{color:var(--muted)!important}
+.navBtn .ic{color:var(--muted)!important;transition:all .25s cubic-bezier(.34,1.56,.64,1)}
+.navBtn.active .ic{background:var(--blue)!important;color:#0B1424!important;box-shadow:0 0 0 4px rgba(90,169,255,.18),0 8px 18px rgba(90,169,255,.3)!important;transform:scale(1.05)}
+.navBtn.active .lbl{color:var(--ink)!important;font-weight:900!important}
+.navBtn.center .ic{background:var(--blue)!important;color:#0B1424!important}
+.navBtn::after{display:block!important;background:var(--lime)!important;height:3px!important;border-radius:999px!important;top:auto!important;bottom:4px!important}
+#startup{background:var(--bg)!important}
+#stepMood{background:var(--bg)!important}
+.moodTitle{color:var(--ink)!important}
+.moodSub{color:var(--muted)!important}
+#logMoodBtn{background:var(--blue)!important}
+#logMoodBtn:disabled{background:var(--surface3)!important;color:var(--muted)!important}
+#stepVerse{background:radial-gradient(120% 60% at 50% 0%,#2A2E1F 0%,#10131A 55%)!important}
+#mvDate{color:var(--muted)!important}
+#stepVerse .heroTitle{color:var(--ink)!important}
+#startRef{color:var(--blue2)!important}
+.mvBtnWrap{border-color:var(--blue)!important}
+#mvStart{background:var(--blue)!important;color:#0B1424!important;font-weight:900!important}
+#stepVerse .dots i{background:var(--surface3)!important}
+#stepVerse .dots i:first-child{background:var(--blue)!important}
+.mvBar{background:rgba(16,19,26,.9)!important;border-top:1px solid var(--line)!important}
+.mvTab{color:var(--ink)!important}
+.authTabs{background:var(--surface2)!important;border-color:var(--surface3)!important}
+.authTab.sel{color:#0B1424!important}
+.authPill{background:var(--blue)!important}
+.startCard{background:var(--surface)!important;border:1px solid var(--line)!important}
+.logo{color:var(--blue2)!important}
+.script.logo{color:var(--blue2)!important}
+.chapterText{color:var(--ink)!important}
+.chapterText .vn{color:var(--blue)!important}
+.chapterText p.selVerse,.chapterText p.verse-selected{background:rgba(90,169,255,.14)!important;box-shadow:inset 0 0 0 1px var(--blue)!important}
+.bookList .tile{background:var(--surface2)!important;border:1px solid var(--surface3)!important}
+.bookList .tile.sel{background:var(--interactive)!important;border-color:var(--blue)!important}
+.chBtn{background:var(--surface2)!important;border:1px solid var(--surface3)!important;color:var(--ink)!important}
+.chBtn.cur{background:var(--blue)!important;color:#0B1424!important}
+.transItem{background:var(--surface2)!important;color:var(--ink)!important}
+.transItem.sel{background:var(--interactive)!important;border-color:var(--blue)!important}
+.transItem small{color:var(--muted)!important}
+.devHero{background:linear-gradient(150deg,#2A1E18 0%,#171C26 60%)!important;border:1px solid rgba(255,158,92,.35)!important}
+#devPrompt{background:rgba(255,158,92,.1)!important;border:1px solid rgba(255,158,92,.3)!important;color:var(--ink)!important}
+.noticeRow,.noticeRow p{background:var(--surface)!important;color:var(--ink)!important}
+.blackTile{background:var(--surface3)!important;color:var(--blue)!important}
+.statBox{background:var(--surface2)!important;border:1px solid var(--surface3)!important}
+.statBox b{color:var(--blue2)!important}.statBox span{color:var(--muted)!important}
+.favItem{background:var(--surface2)!important;border:1px solid var(--surface3)!important;border-left:6px solid var(--sunset)!important;color:var(--ink)!important}
+.journalItem{background:var(--surface2)!important;border:1px solid var(--surface3)!important;color:var(--ink)!important}
+.checklist li{background:var(--surface2)!important;border:1px solid var(--surface3)!important;color:var(--ink)!important}
+.chk{border-color:var(--blue)!important}
+.done .chk{background:var(--lime)!important;color:#0B1424!important;border-color:var(--lime)!important}
+.switch{background:var(--surface3)!important}
+.switch.on{background:var(--blue)!important}
+.switch.on::after{left:23px!important}
+.toast{background:var(--surface3)!important;color:var(--ink)!important;border:1px solid var(--blue)!important}
+.spinner{border-top-color:var(--blue)!important}
+.moodSugg{background:rgba(90,169,255,.08)!important;border-color:rgba(90,169,255,.25)!important;color:var(--ink)!important}
+.moodBtn{background:var(--surface2)!important;border:1px solid var(--surface3)!important;color:var(--ink)!important}
+.moodBtn.sel{background:var(--blue)!important;color:#0B1424!important;border-color:var(--blue)!important}
+.faceBtn.sel{box-shadow:0 0 0 4px #10131A,0 0 0 7px var(--blue)!important}
+.ring{background:conic-gradient(var(--lime) var(--p,0%),var(--surface3) 0)!important}
+.ring span{background:var(--surface)!important;color:var(--ink)!important}
+#view-profile .home-hero{background:linear-gradient(145deg,#1B2233,#171C26)!important}
+.readProgWrap{background:var(--surface3)!important}
+#readProgBar{background:var(--blue)!important}
+.actionBar button{background:var(--surface2)!important;border-color:var(--surface3)!important;color:var(--ink)!important}
+.verseActions button{background:var(--surface2)!important;border-color:var(--surface3)!important;color:var(--ink)!important}
+.sheetOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:45;align-items:flex-end;justify-content:center}
+.sheetOverlay.open{display:flex}
+.sheet{background:#171C26;border-radius:24px 24px 0 0;padding:20px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;animation:sheetUp .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.dragHandle{width:44px;height:5px;border-radius:999px;background:var(--surface3);margin:0 auto 16px}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 4px}
+.sectionHead .seeAll{font-size:12px;font-weight:800;color:var(--blue)!important;background:none;border:0;cursor:pointer}
+.devCardMini{cursor:pointer}
+.devCardMini:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
 <div id="startup"><div id="stepAuth" class="showAuth"><svg class="sunrise" viewBox="0 0 88 88" aria-hidden="true"><g class="rays" stroke="#E07A5F" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="44" y1="8" x2="44" y2="18"/><line x1="44" y1="70" x2="44" y2="80"/><line x1="8" y1="44" x2="18" y2="44"/><line x1="70" y1="44" x2="80" y2="44"/><line x1="18" y1="18" x2="25" y2="25"/><line x1="63" y1="63" x2="70" y2="70"/><line x1="70" y1="18" x2="63" y2="25"/><line x1="25" y1="63" x2="18" y2="70"/></g><circle cx="44" cy="44" r="16" fill="#F8C474" stroke="#E07A5F" stroke-width="3"/><g fill="#fff"><ellipse class="cloud1" cx="22" cy="62" rx="14" ry="7"/><ellipse class="cloud2" cx="66" cy="64" rx="16" ry="8"/></g></svg>
@@ -605,7 +727,7 @@ feel right now.</p>
   <div class="view active" id="view-home">
     <div class="home-hero">
       <div style="display:flex;align-items:center;gap:12px"><div class="avatarCircle" id="avatarCircle">B</div><div style="flex:1"><div class="eyebrow" style="color:#8A6A00">Today</div><h1 id="homeGreeting" style="margin:0">Hi, Bruh</h1></div><span style="font-size:28px">🔥</span></div>
-      <p class="sub">Grow closer today — one verse, one chapter.</p>
+      <p class="sub">A good time to root in God's word — one verse, one chapter at a time.</p>
       <div class="heroPills">
         <span class="hpill" id="heroReadCount">0 chapters read</span>
         <span class="hpill" id="heroFavCount">0 saved</span>
@@ -620,8 +742,24 @@ feel right now.</p>
       <button class="qaBtn" id="qaTrans"><span class="qaIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M9 3v20M15 3v20"/></svg></span>Translation</button>
     </div>
 
+    <div class="card gradStreak" id="dailyProgressCard">
+      <div class="cloudRow">
+        <svg class="cloudChar" id="cloudChar" viewBox="0 0 72 56" aria-hidden="true"><path d="M12 40 Q10 24 30 22 Q38 8 56 14 Q66 20 64 32 Q68 42 58 44 L22 46 Q12 46 12 40Z" fill="#FFFFFF" stroke="#E9DFD0" stroke-width="2"/><circle cx="34" cy="32" r="3" fill="#1F3D2B"/><circle cx="46" cy="32" r="3" fill="#1F3D2B"/><path d="M36 39 Q40 42 44 39" stroke="#1F3D2B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <div style="flex:1">
+          <div class="eyebrow">DAILY SPIRITUAL PROGRESS</div>
+          <div style="font-weight:800;font-size:18px" id="streakHeadline">Keep going</div>
+        </div>
+      </div>
+      <div class="calStrip" id="calStrip"></div>
+      <p class="sub" style="margin:0 0 6px;font-size:12px">Tap today to check in.</p>
+      <div class="metaRow"><span><b id="doneCount">0</b> of 7 done</span><span id="dayPct">0%</span></div>
+      <div class="barWrap"><div class="bar" id="dayBar"></div></div>
+      <button class="btn btnNavy" id="checkinBtn" style="width:100%;margin-top:8px" onclick="toggleCheckin()">Check in today</button>
+    </div>
+
+    
     <div class="card orangeQuote">
-      <div class="eyebrow">Verse of the day ✦</div>
+      <div class="eyebrow">TODAY'S VERSE ✦</div>
       <div class="verse" id="verseText">—</div>
       <div class="ref" id="verseRef">—</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;position:relative;z-index:1"><span style="font-size:12px;opacity:.9">Day <b id="verseDayPct">1</b> of 7</span><span style="border:1px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:12px;font-weight:800" id="versePctCircle">14%</span></div><div style="height:4px;border-radius:999px;background:rgba(255,255,255,.35);margin-top:6px"><div id="verseProgBar" style="height:100%;width:14%;background:#fff;border-radius:999px;transition:width .8s"></div></div>
       <div class="chipRow" id="themeRow">
@@ -640,7 +778,15 @@ feel right now.</p>
       </div>
     </div>
 
-    <div class="card" style="background:#FFFBF5!important">
+<div class="card continueCard" id="continueCard">
+      <div class="eyebrow">CONTINUE READING</div>
+      <div style="font-weight:800;font-size:18px;margin:6px 0" id="continueTitle">Psalms 23</div>
+      <p class="sub" style="margin:0 0 10px;font-size:13px">Pick up where you left off.</p>
+      <button class="btn btnNavy" id="continueBtn" style="width:100%">Continue reading</button>
+    </div>
+
+    
+    <div class="card" style="background:var(--surface)!important">
       <div class="eyebrow">Verse collections</div>
       <div class="tileGrid">
         <button class="tile pink" onclick="setTheme('Peace')"><b>☀️ Peace</b><span>Calm for today</span></button>
@@ -662,8 +808,39 @@ feel right now.</p>
       <div class="vibeAvatars"><i style="background:#FFD6E8">B</i><i style="background:#DFF1FF">A</i><i style="background:#D8F3DC">J</i><i style="background:#FFF3B0">M</i><i style="background:#FFE0B3">+</i></div>
       <button class="btn btnNavy" style="width:100%;height:52px" onclick="shareText('Try Rooted — grow closer to God! Rooted v1.4')">+ Invite friends</button>
     </div>
+
+    <div class="sectionHead"><div class="eyebrow">DAILY DEVOTIONAL</div><button class="seeAll" onclick="go('devotional')">See All</button></div>
+    <div class="card devCardMini" id="homeDevCard" onclick="go('devotional')">
+      <div class="eyebrow" id="homeDevDate">Today</div>
+      <div style="font-weight:800;font-size:18px;margin:6px 0" id="homeDevTitle">Rooted in Him</div>
+      <p class="sub" style="margin:0" id="homeDevDesc">A short reading to help you apply God’s word today.</p>
+      <div class="row" style="align-items:center"><span style="font-size:12px;color:var(--muted)" id="homeDevTime">~3 min</span><span style="flex:1"></span><button class="btn btnNavy" style="padding:8px 14px;min-height:40px" onclick="event.stopPropagation();go('devotional')">Read Devotional</button></div>
+    </div>
+
+    <div class="sectionHead"><div class="eyebrow">YOUR READING PLAN</div><button class="seeAll" onclick="go('plan')">See All</button></div>
+    <div class="card" id="homePlanCard">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>7-Day Rooted Plan</b><span class="hpill" id="homePlanPct">0%</span></div>
+      <p class="sub" style="margin:6px 0">Day <span id="homePlanDay">1</span> of 7 · <span id="homePlanCount">0 of 7 done</span></p>
+      <div class="barWrap"><div class="bar" id="homePlanBar" style="width:0%"></div></div>
+      <p class="sub" style="margin:8px 0 0;font-size:13px" id="homePlanToday">Today: Read Psalm 23</p>
+      <button class="btn btnNavy" style="width:100%;margin-top:10px" onclick="go('plan')">Continue Plan</button>
+    </div>
+
+    <div class="sectionHead"><div class="eyebrow">YOUR PRAYERS</div><button class="seeAll" onclick="go('devotional')">See All</button></div>
     <div class="card">
-      <div class="eyebrow">How are you feeling?</div>
+      <div id="homePrayers"><p class="sub">No prayers saved yet — start one below.</p></div>
+      <button class="btn btnGhost" style="width:100%;margin-top:10px" onclick="openPrayerSheet()">+ Create Prayer</button>
+    </div>
+
+    <div class="sectionHead"><div class="eyebrow">YOUR COMMUNITY</div><button class="seeAll" onclick="go('community')">See All</button></div>
+    <div class="card" id="homeCommunityCard">
+      <b>Small groups are not connected yet</b>
+      <p class="sub" style="margin:6px 0 0">No fake members or activity here. When groups are added by a real backend, they will show up here automatically.</p>
+      <button class="btn btnGhost" style="width:100%;margin-top:10px" onclick="go('community')">View Community</button>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">HOW ARE YOU FEELING TODAY?</div>
       <p class="sub" style="margin:4px 0 0;font-size:13px">Tap one — we'll suggest a verse for today. Private, not medical.</p>
       <div class="moodRow" id="moodRow">
         <button class="moodBtn" data-mood="Anxious" onclick="setMood('Anxious')">Anxious</button>
@@ -676,33 +853,11 @@ feel right now.</p>
       <div class="moodSugg" id="moodSugg"></div>
     </div>
 
-    <div class="card gradStreak">
-      <div class="cloudRow">
-        <svg class="cloudChar" id="cloudChar" viewBox="0 0 72 56" aria-hidden="true"><path d="M12 40 Q10 24 30 22 Q38 8 56 14 Q66 20 64 32 Q68 42 58 44 L22 46 Q12 46 12 40Z" fill="#FFFFFF" stroke="#E9DFD0" stroke-width="2"/><circle cx="34" cy="32" r="3" fill="#1F3D2B"/><circle cx="46" cy="32" r="3" fill="#1F3D2B"/><path d="M36 39 Q40 42 44 39" stroke="#1F3D2B" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-        <div style="flex:1">
-          <div class="eyebrow">Streak</div>
-          <div style="font-weight:800;font-size:18px" id="streakHeadline">Keep going</div>
-        </div>
-      </div>
-      <div class="calStrip" id="calStrip"></div>
-      <p class="sub" style="margin:0 0 6px;font-size:12px">Tap today to check in.</p>
-      <div class="metaRow"><span><b id="doneCount">0</b> of 7 done</span><span id="dayPct">0%</span></div>
-      <div class="barWrap"><div class="bar" id="dayBar"></div></div>
-      <button class="btn btnNavy" id="checkinBtn" style="width:100%;margin-top:8px" onclick="toggleCheckin()">Check in today</button>
-    </div>
-
     <div class="card">
       <div class="eyebrow">Daily goal</div><div class="ringWrap"><div class="ring" id="goalRing"><span id="goalRingTxt">0%</span></div><div style="flex:1">
       <div class="metaRow"><span>Read today</span><span id="goalText">0 chapters</span></div>
       <div class="barWrap"><div class="bar" id="goalBar"></div></div>
       <p class="sub" style="margin:0;font-size:12px">Goal: 1 chapter a day. Your streak grows when you read.</p></div></div>
-    </div>
-
-    <div class="card continueCard" id="continueCard">
-      <div class="eyebrow">Continue reading</div>
-      <div style="font-weight:800;font-size:18px;margin:6px 0" id="continueTitle">Psalms 23</div>
-      <p class="sub" style="margin:0 0 10px;font-size:13px">Pick up where you left off.</p>
-      <button class="btn btnNavy" id="continueBtn" style="width:100%">Continue reading</button>
     </div>
 
     <div class="card">
@@ -719,7 +874,7 @@ feel right now.</p>
 
   <div class="view" id="view-read">
     <h1>Bible</h1>
-    <p class="sub">Pick a book and chapter.</p>
+    <p class="sub">Read the full Bible — books, chapters and real translations.</p>
 
     <div class="card">
       <div class="eyebrow">Search</div>
@@ -781,8 +936,9 @@ feel right now.</p>
     <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Find your next favourite verse — take a look at the latest saved ones!</p><span class="redDot"></span></div>
     <div class="noticeRow"><div class="blackTile greenPin">📍</div><p>Explore Psalms and easily find the chapter you cross paths with</p><span class="redDot"></span></div>
     <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Your streak is growing — keep it up, you&rsquo;re doing great!</p><span class="redDot"></span></div>
-    <h1 style="margin-top:26px">Devotional</h1>
-    <p class="sub">Today&rsquo;s reading and prayer.</p>
+    <h1 style="margin-top:26px">Devotionals</h1>
+    <p class="sub">Today’s reading and prayer — <span id="devDateLbl"></span></p>
+    <div id="devList" style="margin:12px 0"></div>
     <div class="card devHero" id="devCard">
       <div class="eyebrow">Today's devotional</div>
       <div class="title" id="devTitle" style="font-size:20px;font-weight:800;margin:6px 0">Rooted in Him</div>
@@ -798,7 +954,7 @@ feel right now.</p>
         <button id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
         <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
-      <button class="btn btnGhost" id="devDoneBtn" style="width:100%;margin-top:8px" onclick="toggleDevDone()">Mark devotional done</button>
+      <div class="row"><button class="btn btnGhost" style="flex:1" onclick="devNav(-1)">Prev</button><button class="btn btnGhost" style="flex:1" onclick="devNav(1)">Next</button></div><button class="btn btnGhost" id="devDoneBtn" style="width:100%;margin-top:8px" onclick="toggleDevDone()">Mark devotional done</button>
     </div>
     <div class="card glass">
       <div class="eyebrow">Prayer &amp; reflection journal</div>
@@ -855,17 +1011,48 @@ feel right now.</p>
       <button class="btn btnNavy" style="width:100%;margin-top:12px" onclick="shareText('Rooted v1.4 — free Bible app, no ads!')">Share Rooted</button>
     </div>
     <div class="card">
+      <div class="eyebrow">Account</div><p class="sub" style="font-size:13px">Signed in locally — <span id="acctLbl">Guest</span></p>
+      <div class="eyebrow" style="margin-top:14px">Reading</div>
+      <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btnGhost" style="flex:1" onclick="go('read')">Bible translation</button><button class="btn btnGhost" style="flex:1" onclick="go('read')">Reading history</button></div>
+      <div class="eyebrow" style="margin-top:14px">Reminders</div>
       <div class="toggleRow"><b>Daily reminder</b><div style="display:flex;align-items:center;gap:10px"><input type="time" id="reminderTime" class="timeInp" value="08:00"/><div class="switch on" id="remSwitch"></div></div></div>
       <div class="toggleRow"><b>Big text</b><div class="switch" id="bigSwitch"></div></div>
-      <div class="eyebrow" style="margin-top:14px">Accent</div>
+      <div class="eyebrow" style="margin-top:14px">Appearance</div>
       <div class="swatches">
         <div class="swatch sel" data-c="lime">V</div>
         <div class="swatch" data-c="blue" style="background:#E07A5F">B</div>
         <div class="swatch" data-c="peach" style="background:#E07A5F">P</div>
       </div>
-      <div class="eyebrow" style="margin-top:14px">Personalization</div><p class="sub" style="font-size:13px">Focus: <span id="focusLbl">—</span> · Style: <span id="styleLbl">—</span></p><button class="btn btnGhost" onclick="showOnboard(true)">Change preferences</button><p class="sub" style="font-size:12px;margin-top:10px">Reminder time is saved on this device. Real system notifications need native Android packaging and are not claimed here.</p><p class="sub" style="font-size:12px">Privacy: all notes, moods and journal entries stay on this phone. No account, no sync, no tracking.</p><p class="sub" style="margin-top:14px">Rooted v1.4 — Made for teens to grow closer to God — Offline, no ads</p>
+      <div class="eyebrow" style="margin-top:14px">Personalization</div>
+      <div class="eyebrow" style="margin-top:14px">Privacy &amp; About</div><p class="sub" style="font-size:13px">Focus: <span id="focusLbl">—</span> · Style: <span id="styleLbl">—</span></p><button class="btn btnGhost" onclick="showOnboard(true)">Change preferences</button><p class="sub" style="font-size:12px;margin-top:10px">Reminder time is saved on this device. Real system notifications need native Android packaging and are not claimed here.</p><p class="sub" style="font-size:12px">Privacy: all notes, moods and journal entries stay on this phone. No account, no sync, no tracking.</p><p class="sub" style="margin-top:14px">Rooted v1.4 — Made for teens to grow closer to God — Offline, no ads</p>
     </div>
   </div>
+
+
+<div class="sheetOverlay" id="prayerSheet">
+  <div class="sheet">
+    <div class="dragHandle"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>New Prayer</h2><button class="backLink" onclick="closePrayerSheet()">Close</button></div>
+    <p class="sub" style="font-size:12px">Only on this device. No sharing, no sync.</p>
+    <div class="eyebrow" style="margin-top:10px">Title</div>
+    <input id="sheetTitle" placeholder="Prayer title e.g. Prayer for exams"/>
+    <div class="eyebrow" style="margin-top:10px">Your prayer</div>
+    <textarea id="sheetText" placeholder="Write a prayer or reflection..." style="min-height:120px"></textarea>
+    <button class="btn btnNavy" style="width:100%;margin-top:12px" onclick="savePrayerSheet()">Save Prayer</button>
+  </div>
+</div>
+
+<div class="view" id="view-community">
+  <h1>Community</h1>
+  <p class="sub">Meaningful connection, at your pace. Groups need a real backend — nothing is faked here.</p>
+  <div class="card">
+    <div class="eyebrow">GROUPS</div>
+    <p class="sub">No groups connected yet. When your church or friends invite you to a real group, it will appear here with its current study and shared verses.</p>
+    <div class="card" style="margin-top:10px"><b>Study together, when it is ready</b><p class="sub" style="margin:6px 0 0">Join a group, read the same passage, and discuss it together. This screen is ready for that — it is waiting for a real connection.</p><button class="btn btnGhost" style="width:100%;margin-top:12px" onclick="toast('Groups need a backend — not connected yet')">How groups will work</button></div>
+    <div class="card"><b>Activity</b><p class="sub" style="margin:6px 0 0">No messages or member activity are shown, because no group is connected. We will not invent any.</p></div>
+  </div>
+  <div class="card"><div class="eyebrow">SHARE BIBLE STUDY</div><p class="sub">You can already share any verse or chapter from the Bible reader with friends.</p><button class="btn btnNavy" style="width:100%" onclick="go('read')">Open Bible to share</button></div>
+</div>
 
   <footer>Rooted · small roots, strong faith<br/>Offline · Lightweight · No ads</footer>
 </div>
@@ -953,8 +1140,11 @@ function chText(bi,ci){
 }
 function renderBookGrid(){
   var el=document.getElementById('bookGrid');if(!el)return;
-  var cols=['F1EBFF','FFF0F3','FFF6DE','FFF0E6','E6FFF9','F3EDFF','FFF6DE','F1EBFF'];
-  el.innerHTML=bibleBooks.map(function(b,i){return '<button class="tile'+(i===curBook?' sel':'')+'" style="background:#'+cols[i%8]+'" onclick="openBook('+i+')"><div class="tileImg">Book</div><b>'+esc(b.name)+'</b><span>'+b.chapters+' chapters - tap to open</span></button>'}).join('');
+  var ot=39;
+  function tile(b,i){return '<button class="tile'+(i===curBook?' sel':'')+'" onclick="openBook('+i+')"><b>'+esc(b.name)+'</b><span>'+b.chapters+' chapters</span></button>'}
+  var otHtml=bibleBooks.slice(0,ot).map(function(b,i){return tile(b,i)}).join('');
+  var ntHtml=bibleBooks.slice(ot).map(function(b,i){return tile(b,i+ot)}).join('');
+  el.innerHTML='<div style="margin:0 0 8px"><div class="eyebrow">Old Testament</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+otHtml+'</div></div><div style="margin:14px 0 4px"><div class="eyebrow">New Testament</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+ntHtml+'</div></div>';
   var t=document.getElementById('chPickTitle');if(t)t.textContent='Chapters - '+bookName(curBook);
   var bt=document.getElementById('booksTitle');if(bt)bt.textContent='Books - '+curTrans.name+' ('+curTrans.short+')';
   var bm=document.getElementById('bookMeta');if(bm){var tot=0;for(var i=0;i<bibleBooks.length;i++)tot+=bibleBooks[i].chapters||0;bm.textContent=bibleBooks.length+' books - '+tot+' chapters - '+curTrans.short}
@@ -1477,6 +1667,64 @@ document.addEventListener('DOMContentLoaded',function(){
   setTimeout(animateBars, 400);
  }catch(e){ console.warn('anim patch', e); }
 })();
+</script>
+
+
+<script>
+var _devIdx=0;
+function devNav(d){ _devIdx=(_devIdx+d+devotions.length)%devotions.length; openDev(_devIdx); }
+function renderDevList(){
+  var el=document.getElementById('devList'); if(!el||typeof devotions==='undefined') return;
+  var today=new Date().toISOString().slice(0,10);
+  el.innerHTML=devotions.map(function(d,i){
+    var done=state.devDone&&state.devDone[today+'-'+i];
+    return '<div class="card devCardMini" style="margin:0 0 10px" onclick="openDev('+i+')"><div class="eyebrow">Devotional '+(i+1)+'</div><b style="font-size:17px">'+d.title+'</b><p class="sub" style="margin:6px 0 0;font-size:13px">'+d.body.slice(0,90)+'...</p><div class="row" style="align-items:center"><span style="font-size:12px;color:var(--muted)">~3 min · '+today+'</span><span style="flex:1"></span><span class="hpill">'+(done?'Done ✓':'Read')+'</span></div></div>'
+  }).join('');
+}
+function openPrayerSheet(){ var o=document.getElementById('prayerSheet'); if(o) o.classList.add('open'); var t=document.getElementById('sheetTitle'); if(t) t.focus(); }
+function closePrayerSheet(){ var o=document.getElementById('prayerSheet'); if(o) o.classList.remove('open'); }
+function savePrayerSheet(){
+  var t=(document.getElementById('sheetTitle')||{}).value||'';
+  var x=(document.getElementById('sheetText')||{}).value||'';
+  var jt=document.getElementById('journalTitle'), jx=document.getElementById('journalText');
+  if(jt) jt.value=t.trim(); if(jx) jx.value=x.trim();
+  addJournal();
+  if(document.getElementById('sheetTitle')) document.getElementById('sheetTitle').value='';
+  if(document.getElementById('sheetText')) document.getElementById('sheetText').value='';
+  closePrayerSheet();
+}
+function renderHomeExtras(){
+  try{
+    var h=new Date().getHours();
+    var greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+    var g=document.getElementById('homeGreeting'); if(g) g.textContent=greet+', '+(state.userName||'Bruh');
+    var d=document.getElementById('homeDevDate'); if(d) d.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+    var dl=document.getElementById('devDateLbl'); if(dl) dl.textContent=d.textContent;
+    if(typeof devotions!=='undefined' && devotions.length){
+      var t=document.getElementById('homeDevTitle'); if(t) t.textContent=devotions[0].title;
+      var de=document.getElementById('homeDevDesc'); if(de) de.textContent=devotions[0].body.slice(0,100)+'...';
+    }
+    var done=(state.plan||[]).filter(Boolean).length;
+    var pct=Math.round(done/7*100);
+    var pp=document.getElementById('homePlanPct'); if(pp) pp.textContent=pct+'%';
+    var pb=document.getElementById('homePlanBar'); if(pb) pb.style.width=pct+'%';
+    var pd=document.getElementById('homePlanDay'); if(pd) pd.textContent=Math.min(7,done+1);
+    var pc=document.getElementById('homePlanCount'); if(pc) pc.textContent=done+' of 7 done';
+    var pt=document.getElementById('homePlanToday'); if(pt && typeof planDays!=='undefined') pt.textContent='Today: '+planDays[Math.min(6,done)][0];
+    var hp=document.getElementById('homePrayers');
+    if(hp){
+      if(!state.journal||!state.journal.length) hp.innerHTML='<p class="sub">No prayers saved yet — start one below.</p>';
+      else hp.innerHTML=state.journal.slice(0,3).map(function(e,i){return '<div class="journalItem" onclick="go(\'devotional\')"><b>'+esc(e.title)+'</b> <span style="font-size:11px;color:var(--muted)">'+e.date+'</span><div style="font-size:13px;margin-top:4px;white-space:pre-wrap">'+esc(e.text).slice(0,120)+(e.text.length>120?'...':'')+'</div></div>'}).join('');
+    }
+    renderDevList();
+  }catch(e){}
+}
+var _oldUP2=window.updateProgress;
+window.updateProgress=function(){ try{_oldUP2()}catch(e){} renderHomeExtras(); };
+var _oldGo2=window.go;
+window.go=function(v){ try{_oldGo2(v)}catch(e){} setTimeout(renderHomeExtras,50); };
+document.addEventListener('click', function(e){ if(e.target && e.target.id==='prayerSheet') closePrayerSheet(); });
+setTimeout(renderHomeExtras,300);
 </script>
 
 </body>
