@@ -347,18 +347,43 @@ input:focus, textarea:focus, select:focus{ border-color:var(--forest) !important
 #logMoodBtn.pulse{animation:pulseOnce .4s ease}
 @keyframes pulseOnce{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
 .backLink{background:none;border:0;color:#8A8D93;font-weight:700;font-size:13px;padding:8px;cursor:pointer}
+
+/* Morning Verse screen - match ref A1125985 */
+.hero{display:none!important}
+#stepVerse{display:none;flex-direction:column;min-height:100vh;min-height:100dvh;background:linear-gradient(to bottom,#FFE9A8 0%,#FFF2C8 28%,#FFF9EC 62%,#FFF9EC 100%);padding:52px 24px 0;text-align:center;position:relative;overflow:hidden}
+#stepVerse.show{display:flex;animation:verseIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes verseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.mvSun{width:210px;height:210px;border-radius:50%;background:#FFB300;margin:18px auto 0;position:relative;z-index:1;animation:sunRise 1.2s cubic-bezier(.22,1,.36,1) both}
+.mvCloudL{position:absolute;left:38px;top:196px;width:84px;height:38px;background:#fff;border-radius:999px;z-index:2;animation:cloudL 9s ease-in-out infinite alternate;box-shadow:0 2px 0 rgba(0,0,0,.02)}
+.mvCloudL:before,.mvCloudL:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.mvCloudL:before{width:44px;height:44px;left:14px;top:-22px}
+.mvCloudL:after{width:32px;height:32px;left:42px;top:-14px}
+.mvCloudR{position:absolute;right:34px;top:200px;width:96px;height:42px;background:#fff;border-radius:999px;z-index:2;animation:cloudR 11s ease-in-out infinite alternate}
+.mvCloudR:before,.mvCloudR:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.mvCloudR:before{width:48px;height:48px;left:18px;top:-24px}
+.mvCloudR:after{width:34px;height:34px;left:52px;top:-16px}
+@keyframes cloudL{from{transform:translateX(-6px)}to{transform:translateX(10px)}}
+@keyframes cloudR{from{transform:translateX(8px)}to{transform:translateX(-8px)}}
+#mvDate{margin-top:38px;font-size:16px;font-weight:600;color:#5b6570;animation:fadeUp .55s .15s both}
+.heroTitle{font-family:Georgia,'Times New Roman',serif!important;font-size:26px!important;letter-spacing:.04em;color:#111!important;margin:10px 0 6px!important;font-weight:800;animation:fadeUp .55s .25s both}
+#startRef{font-family:Georgia,serif;font-style:italic;font-size:15px;color:#222;animation:fadeUp .55s .35s both}
+#startVerse{display:none!important}
+.mvBtnWrap{margin:30px auto 0;padding:5px;border:1.5px solid #111;border-radius:999px;display:block;max-width:320px;width:88%;animation:fadeUp .55s .45s both}
+#mvStart{width:100%;height:56px;border:0;border-radius:999px;background:#111;color:#fff;font-size:18px;font-weight:500;cursor:pointer;display:block;animation:mvRing 3s ease-in-out infinite}
+#mvStart:active{transform:scale(.96)}
+@keyframes mvRing{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.12)}50%{box-shadow:0 0 0 6px rgba(0,0,0,.05)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#stepVerse .dots{display:flex;gap:8px;justify-content:center;margin:26px 0 0;animation:fadeUp .55s .55s both}
+#stepVerse .dots i{width:8px;height:8px;border-radius:50%;background:#b9b9b9}
+#stepVerse .dots i:first-child{width:24px;border-radius:999px;background:#111}
+.mvBar{margin-top:auto;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:10px 8px 18px;margin-left:-24px;margin-right:-24px;animation:fadeUp .55s .65s both}
+.mvTab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#111;background:none;border:0;cursor:pointer;min-width:64px}
+.mvTab svg{width:24px;height:24px}
+.mvTab:active svg{transform:scale(1.2)}
+@media (prefers-reduced-motion:reduce){.mvCloudL,.mvCloudR,.mvSun,#mvStart{animation:none!important}}
 </style></head>
 <body>
 <div id="startup"><div id="stepAuth" class="showAuth"><svg class="sunrise" viewBox="0 0 88 88" aria-hidden="true"><g class="rays" stroke="#E07A5F" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="44" y1="8" x2="44" y2="18"/><line x1="44" y1="70" x2="44" y2="80"/><line x1="8" y1="44" x2="18" y2="44"/><line x1="70" y1="44" x2="80" y2="44"/><line x1="18" y1="18" x2="25" y2="25"/><line x1="63" y1="63" x2="70" y2="70"/><line x1="70" y1="18" x2="63" y2="25"/><line x1="25" y1="63" x2="18" y2="70"/></g><circle cx="44" cy="44" r="16" fill="#F8C474" stroke="#E07A5F" stroke-width="3"/><g fill="#fff"><ellipse class="cloud1" cx="22" cy="62" rx="14" ry="7"/><ellipse class="cloud2" cx="66" cy="64" rx="16" ry="8"/></g></svg>
-  <div class="hero">
-    <div class="sun"></div>
-    <svg class="clouds" viewBox="0 0 360 70" aria-hidden="true"><path d="M18 46 Q22 24 52 26 Q64 11 88 17 Q110 7 130 19 Q155 11 171 23 Q200 29 196 46 Q198 57 183 57 L30 57 Q15 57 18 46Z" fill="#FFFFFF" opacity=".95"/><path d="M214 48 Q218 31 243 33 Q256 20 277 26 Q295 18 312 28 Q333 34 331 48 Q331 57 320 57 L224 57 Q211 57 214 48Z" fill="#FFFFFF" opacity=".75"/></svg>
-    <div class="heroDate" id="startDate">Morning</div>
-    <div class="heroTitle">MORNING VERSE</div>
-    <div id="startVerse"></div>
-    <div id="startRef"></div>
-    <div class="dots"><i></i><i></i><i></i></div>
-  </div>
   <div class="startCard">
     <div style="text-align:center">
       <div class="script logo" style="font-size:36px;color:var(--forest)">Rooted</div>
@@ -410,6 +435,23 @@ feel right now.</p>
   <button id="logMoodBtn" disabled onclick="logMood()"><span style="font-size:20px;font-weight:800">+</span> Log Today Mood</button>
 </div>
 
+
+<div id="stepVerse" style="display:none">
+  <div class="mvSun"></div>
+  <div class="mvCloudL"></div>
+  <div class="mvCloudR"></div>
+  <div id="mvDate">Wed, July 2</div>
+  <div class="heroTitle">MORNING VERSE</div>
+  <div id="startVerse"></div>
+  <div id="startRef">1 Corinthians 3:16</div>
+  <div class="mvBtnWrap"><button id="mvStart" onclick="startApp()">Start</button></div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <div class="mvBar">
+    <button class="mvTab" onclick="toast('Tap Start first')"><svg viewBox="0 0 24 24" fill="#111"><path d="M3 11l9-8 9 8v9a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/></svg>Home</button>
+    <button class="mvTab" onclick="toast('Tap Start first')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>Bible</button>
+    <button class="mvTab" onclick="toast('Tap Start first')"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</button>
+  </div>
+</div>
 </div>
 
 <div id="onboard"><div class="onboardCard"><div class="eyebrow">Welcome to Rooted</div><h2>How do you want to grow?</h2><p class="sub">Pick what fits — you can change this later in Profile.</p><div class="eyebrow" style="margin-top:10px">Focus</div><div class="moodRow"><button class="moodBtn" onclick="setFocus('Peace')">Peace</button><button class="moodBtn" onclick="setFocus('Faith')">Faith</button><button class="moodBtn" onclick="setFocus('Strength')">Strength</button><button class="moodBtn" onclick="setFocus('Hope')">Hope</button></div><div class="eyebrow" style="margin-top:10px">Reading style</div><div class="moodRow"><button class="moodBtn" onclick="setStyle('Short daily')">Short daily</button><button class="moodBtn" onclick="setStyle('Deep study')">Deep study</button><button class="moodBtn" onclick="setStyle('Verse a day')">Verse a day</button></div><button class="btn btnNavy" style="width:100%;margin-top:16px" onclick="finishOnboard()">Start reading</button><button class="skipLink" style="width:100%" onclick="finishOnboard()">Skip for now</button></div></div>
@@ -1022,7 +1064,7 @@ document.querySelectorAll('.faceBtn').forEach(function(b){b.addEventListener('cl
 function logMood(){if(!selectedMood){toast('Pick a face first');return}state.mood=selectedMood;state.moods.push({mood:selectedMood,date:new Date().toISOString(),at:Date.now()});save();try{setMood(selectedMood)}catch(e){}document.getElementById('stepMood').style.display='none';var sa=document.getElementById('stepAuth');sa.classList.add('showAuth');sa.classList.remove('showMood');toast(selectedMood+' logged')}
 function backToMood(){document.getElementById('stepAuth').classList.remove('showAuth');document.getElementById('stepAuth').classList.remove('showMood');document.getElementById('stepMood').style.display='flex'}
 function refreshGreeting(){var g=document.getElementById('homeGreeting');if(!g)return;var n=state.userName||state.userEmail||'Bruh';var first=(n+'').trim().split(' ')[0]||'Bruh';g.textContent='Hi, '+first}
-function startApp(name,email){if(name){state.userName=name;state.userEmail=email||state.userEmail;save()}document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1');refreshGreeting()}
+function startApp(name,email){if(name){state.userName=name;state.userEmail=email||state.userEmail;save()}if(!window.__verseShown){window.__verseShown=true;var sa=document.getElementById('stepAuth');if(sa)sa.style.display='none';var sm=document.getElementById('stepMood');if(sm)sm.style.display='none';var sv=document.getElementById('stepVerse');if(sv){sv.style.display='flex';sv.classList.add('show');try{renderVerse()}catch(e){}var md=document.getElementById('mvDate');if(md)md.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})}return}document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1');refreshGreeting()}
 function switchAuthTab(m){var up=(m==='up');document.getElementById('authPill').classList.toggle('up',up);document.getElementById('tabIn').classList.toggle('sel',!up);document.getElementById('tabUp').classList.toggle('sel',up);document.getElementById('formIn').classList.toggle('show',!up);document.getElementById('formUp').classList.toggle('show',up)}
 function togglePw(id,btn){var i=document.getElementById(id);if(!i)return;i.type=(i.type==='password')?'text':'password';if(btn)btn.style.transform='translateY(-50%) scale(1.15)';setTimeout(function(){if(btn)btn.style.transform=''},150)}
 function fieldErr(el){if(!el)return;el.classList.add('err','shake');el.closest('.fieldWrap').classList.add('shake');setTimeout(function(){el.classList.remove('err','shake');el.closest('.fieldWrap').classList.remove('shake')},500);el.focus()}
@@ -1034,7 +1076,7 @@ function googleAuth(m){toast('Google sign-in needs backend — using local demo'
 function forgotPw(){var e=document.getElementById('inEmail');if(e&&validEmail(e.value)){toast('Reset link sent to '+e.value)}else{toast('Password reset needs backend — ask admin');if(e)e.focus()}}
 
 refreshGreeting();
-if(!localStorage.getItem('rooted_started')){document.getElementById('startup').classList.add('show');var _sa=document.getElementById('stepAuth');_sa.classList.remove('showAuth');document.getElementById('stepMood').style.display='flex';document.getElementById('stepMood').classList.add('show')} else {var _sm=document.getElementById('stepMood'); if(_sm)_sm.style.display='none'}
+if(!localStorage.getItem('rooted_started')){document.getElementById('startup').classList.add('show');var _sa=document.getElementById('stepAuth');_sa.classList.remove('showAuth');document.getElementById('stepMood').style.display='flex';document.getElementById('stepMood').classList.add('show')} else {var _sm=document.getElementById('stepMood'); if(_sm)_sm.style.display='none'} var _mv=document.getElementById('mvDate'); if(_mv){_mv.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})}
 
 document.getElementById('notes').value=state.notes||'';
 let bs=document.getElementById('bibleSearch');if(bs)bs.addEventListener('input',()=>doSearch(bs.value));
