@@ -198,6 +198,25 @@ footer{text-align:center;font-size:11px;color:var(--grey);padding:14px 0}
 /* v1.4 complete upgrade: liquid glass, transitions, reduced motion, mood/journal/onboarding, verse tap, branded loading */
 .view{animation:viewIn .32s ease both}
 @keyframes viewIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+.authTabs{position:relative;display:flex;background:#F2EADF;border:1px solid var(--line);border-radius:999px;padding:4px;margin:14px 0 16px}
+.authTab{flex:1;z-index:1;border:0;background:transparent;font-weight:800;font-size:14px;padding:11px 8px;cursor:pointer;color:#5A6660;transition:color .25s}
+.authTab.sel{color:#fff}
+.authPill{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);background:var(--forest);border-radius:999px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.authPill.up{transform:translateX(100%)}
+.fieldWrap{position:relative;margin:10px 0}
+.fieldWrap input{height:52px;padding:13px 46px 13px 14px;border-radius:14px}
+.eyeBtn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:#5A6660;border-radius:10px;transition:transform .15s,background .2s}
+.eyeBtn:active{transform:translateY(-50%) scale(.9);background:#F2EADF}
+.fieldWrap input.err{border-color:#C0452E;box-shadow:0 0 0 4px rgba(192,69,46,.15)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.shake{animation:shake .4s ease}
+.authForm{display:none}
+.authForm.show{display:block;animation:rise .35s ease both}
+.linkBtn{background:none;border:0;color:var(--forest);font-weight:800;font-size:13px;cursor:pointer;padding:6px}
+.linkBtn:active{transform:scale(.96)}
+.googleBtn{width:100%;height:52px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .12s,box-shadow .2s}
+.googleBtn:active{transform:scale(.97);box-shadow:0 6px 16px rgba(26,29,26,.08)}
+
 @keyframes cardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .card{animation:cardIn .35s ease both}
 .card.glass{background:#1F3D2B,rgba(255,255,255,.58));backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.75);box-shadow:0 14px 30px rgba(26,29,26,.10)}
@@ -321,17 +340,39 @@ input:focus, textarea:focus, select:focus{ border-color:var(--forest) !important
   </div>
   <div class="startCard">
     <div style="text-align:center">
-      <div class="script logo" style="font-size:36px;color:var(--violet)">Rooted</div>
-      <h1 style="font-size:24px;margin-top:8px">Welcome Back</h1>
-      <p class="sub" style="margin:0 auto 8px;text-align:center">Peaceful, private — grow closer to God.</p>
+      <div class="script logo" style="font-size:36px;color:var(--forest)">Rooted</div>
+      <p class="sub" style="margin:2px auto 0;text-align:center">Grow closer to God</p>
     </div>
-    <div class="field"><input type="email" placeholder="Email" autocomplete="email"/></div>
-    <div class="field"><input type="password" placeholder="Password" autocomplete="current-password"/></div>
-    <div style="text-align:right"><button class="forgot" onclick="toast('Reset link sent to your email')">Forgot Password?</button></div>
-    <button class="btn btnNavy" id="getStarted" style="width:100%">Start</button>
-    <div class="divider">or continue with</div>
-    <button class="btn btnGhost" id="alreadyBtn" style="width:100%">Continue as Guest (local demo)</button>
-    <p style="text-align:center;font-size:12px;color:var(--grey);margin:12px 0 0">Local demo only — accounts / sync not connected. No long forms. No ads.</p>
+    <div class="authTabs">
+      <div class="authPill" id="authPill"></div>
+      <button class="authTab sel" id="tabIn" onclick="switchAuthTab('in')">Sign In</button>
+      <button class="authTab" id="tabUp" onclick="switchAuthTab('up')">Sign Up</button>
+    </div>
+    <div class="authForm show" id="formIn">
+      <h1 style="font-size:24px;margin:0 0 4px">Welcome Back</h1>
+      <p class="sub" style="margin:0 0 6px">Sign in to continue your streak.</p>
+      <div class="fieldWrap"><input type="email" id="inEmail" placeholder="Email" autocomplete="email"/></div>
+      <div class="fieldWrap"><input type="password" id="inPass" placeholder="Password" autocomplete="current-password"/><button class="eyeBtn" onclick="togglePw('inPass',this)" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div style="text-align:right"><button class="linkBtn" onclick="forgotPw()">Forgot password?</button></div>
+      <button class="btn btnNavy" id="getStarted" style="width:100%;min-height:52px" onclick="doSignIn()">Sign In</button>
+      <div class="divider">or continue with</div>
+      <button class="googleBtn" id="googleIn" onclick="googleAuth('in')"><span style="font-weight:900;font-size:16px;color:#4285F4">G</span> Continue with Google</button>
+      <p style="text-align:center;font-size:13px;margin:14px 0 0">New here? <button class="linkBtn" onclick="switchAuthTab('up')">Create account</button></p>
+    </div>
+    <div class="authForm" id="formUp">
+      <h1 style="font-size:24px;margin:0 0 4px">Join Rooted</h1>
+      <p class="sub" style="margin:0 0 6px">Create your account in 10 seconds.</p>
+      <div class="fieldWrap"><input type="text" id="upName" placeholder="Full name" autocomplete="name"/></div>
+      <div class="fieldWrap"><input type="email" id="upEmail" placeholder="Email" autocomplete="email"/></div>
+      <div class="fieldWrap"><input type="password" id="upPass" placeholder="Password (min 6 chars)" autocomplete="new-password"/><button class="eyeBtn" onclick="togglePw('upPass',this)" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="fieldWrap"><input type="password" id="upPass2" placeholder="Confirm password" autocomplete="new-password"/><button class="eyeBtn" onclick="togglePw('upPass2',this)" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <button class="btn btnNavy" id="signUpBtn" style="width:100%;min-height:52px;background:var(--accent);border-color:transparent" onclick="doSignUp()">Create account</button>
+      <div class="divider">or continue with</div>
+      <button class="googleBtn" id="googleUp" onclick="googleAuth('up')"><span style="font-weight:900;font-size:16px;color:#4285F4">G</span> Continue with Google</button>
+      <p style="text-align:center;font-size:13px;margin:14px 0 0">Already have an account? <button class="linkBtn" onclick="switchAuthTab('in')">Sign in</button></p>
+    </div>
+    <button class="btn btnGhost" id="alreadyBtn" style="width:100%;margin-top:14px" onclick="continueGuest()">Continue as Guest</button>
+    <p style="text-align:center;font-size:12px;color:var(--grey);margin:12px 0 0">Local demo — account stays on this device. No ads, no paywall.</p>
   </div>
 </div>
 
@@ -348,7 +389,7 @@ input:focus, textarea:focus, select:focus{ border-color:var(--forest) !important
   <div class="view active" id="view-home">
     <div class="home-hero">
       <div class="eyebrow" style="color:#E9D9B8">Today</div>
-      <h1>Hi, Bruh</h1>
+      <h1 id="homeGreeting">Hi, Bruh</h1>
       <p class="sub">Grow closer today — one verse, one chapter.</p>
       <div class="heroPills">
         <span class="hpill" id="heroReadCount">0 chapters read</span>
@@ -805,7 +846,7 @@ const planDays=[
 ];
 let verseIdx=Math.floor((Date.now()/864e5)%verses.length);
 let state={}; try{state=JSON.parse(localStorage.getItem('rooted_state')||'{}')||{}}catch(e){state={}} state.onboarded=state.onboarded||false; state.focus=state.focus||''; state.readingStyle=state.readingStyle||''; state.mood=state.mood||''; state.journal=Array.isArray(state.journal)?state.journal:[]; state.devDone=state.devDone||{}; state.plans=state.plans||{sevenDay:{id:'sevenDay',name:'7-Day Rooted Plan',days:planDays.map(function(d){return {title:d[0],note:d[1]}})}};
-state.plan=state.plan||[false,false,false,false,false,false,false];
+state.userName=state.userName||''; state.userEmail=state.userEmail||''; state.plan=state.plan||[false,false,false,false,false,false,false];
 state.favorites=state.favorites||[];state.checkins=state.checkins||{};state.amens=state.amens||0;state.readCount=state.readCount||0;state.viewedCount=state.viewedCount||0;state.reminder=state.reminder||{on:true,time:'08:00'};state.theme=state.theme||'All';bibleFont=state.bibleFont||18;if(state.translation&&state.translation.id){curTrans={id:state.translation.id,short:state.translation.short||state.translation.id,name:state.translation.name||state.translation.id}}if(state.lastRead&&state.lastRead.bookId){var _bi=BOOKS_66.findIndex(function(b){return b[0]===state.lastRead.bookId});if(_bi>=0){curBook=_bi;curCh=Math.max(0,(state.lastRead.chapter||1)-1)}}else if(state.lastBook!=null){var _oldNames=["Genesis","Psalms","Proverbs","Ecclesiastes","Matthew","John","Romans","Ephesians"];var _old=_oldNames[state.lastBook];var _bi2=_old?BOOKS_66.findIndex(function(b){return b[1]===_old}):-1;if(_bi2>=0){curBook=_bi2;curCh=state.lastCh||0}}
 function save(){localStorage.setItem('rooted_state',JSON.stringify(state))}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
@@ -939,9 +980,19 @@ document.getElementById('remSwitch').addEventListener('click',e=>{state.reminder
 let rt=document.getElementById('reminderTime');if(rt){rt.value=state.reminder.time||'08:00';rt.addEventListener('change',()=>{state.reminder.time=rt.value;save();toast('Reminder set to '+rt.value)})}
 document.getElementById('bigSwitch').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');document.body.style.fontSize=e.currentTarget.classList.contains('on')?'17px':''});
 document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');let c=s.dataset.c;let r=document.documentElement.style;if(c==='lime'){r.setProperty('--lime','#1F3D2B');r.setProperty('--nav-bg','#1F3D2B');r.setProperty('--nav-active','#FFFFFF')}if(c==='blue'){r.setProperty('--lime','#E07A5F');r.setProperty('--nav-bg','#1A1D1A');r.setProperty('--nav-active','#FFD9B0')}if(c==='peach'){r.setProperty('--lime','#E07A5F');r.setProperty('--nav-bg','#1F3D2B');r.setProperty('--nav-active','#FFD9B0')}toast('Accent saved!')}));
-function startApp(){document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1')}
-document.getElementById('getStarted').addEventListener('click',startApp);
-document.getElementById('alreadyBtn').addEventListener('click',startApp);
+function refreshGreeting(){var g=document.getElementById('homeGreeting');if(!g)return;var n=state.userName||state.userEmail||'Bruh';var first=(n+'').trim().split(' ')[0]||'Bruh';g.textContent='Hi, '+first}
+function startApp(name,email){if(name){state.userName=name;state.userEmail=email||state.userEmail;save()}document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1');refreshGreeting()}
+function switchAuthTab(m){var up=(m==='up');document.getElementById('authPill').classList.toggle('up',up);document.getElementById('tabIn').classList.toggle('sel',!up);document.getElementById('tabUp').classList.toggle('sel',up);document.getElementById('formIn').classList.toggle('show',!up);document.getElementById('formUp').classList.toggle('show',up)}
+function togglePw(id,btn){var i=document.getElementById(id);if(!i)return;i.type=(i.type==='password')?'text':'password';if(btn)btn.style.transform='translateY(-50%) scale(1.15)';setTimeout(function(){if(btn)btn.style.transform=''},150)}
+function fieldErr(el){if(!el)return;el.classList.add('err','shake');el.closest('.fieldWrap').classList.add('shake');setTimeout(function(){el.classList.remove('err','shake');el.closest('.fieldWrap').classList.remove('shake')},500);el.focus()}
+function validEmail(v){return v&&v.indexOf('@')>0&&v.indexOf('.')>0}
+function doSignIn(){var e=document.getElementById('inEmail'),p=document.getElementById('inPass');if(!validEmail(e.value)){fieldErr(e);toast('Enter a valid email');return}if(!p.value||p.value.length<6){fieldErr(p);toast('Password needs 6+ characters');return}var name=(e.value||'').split('@')[0];startApp(name,e.value);toast('Signed in — welcome back')}
+function doSignUp(){var n=document.getElementById('upName'),e=document.getElementById('upEmail'),p=document.getElementById('upPass'),p2=document.getElementById('upPass2');if(!n.value.trim()){fieldErr(n);toast('Enter your name');return}if(!validEmail(e.value)){fieldErr(e);toast('Enter a valid email');return}if(!p.value||p.value.length<6){fieldErr(p);toast('Password needs 6+ characters');return}if(p.value!==p2.value){fieldErr(p2);toast('Passwords do not match');return}startApp(n.value.trim(),e.value);toast('Account created — welcome')}
+function continueGuest(){startApp(state.userName||'Bruh',state.userEmail||'');toast('Continuing as guest')}
+function googleAuth(m){toast('Google sign-in needs backend — using local demo');setTimeout(function(){startApp(state.userName||'Bruh',state.userEmail||'')},400)}
+function forgotPw(){var e=document.getElementById('inEmail');if(e&&validEmail(e.value)){toast('Reset link sent to '+e.value)}else{toast('Password reset needs backend — ask admin');if(e)e.focus()}}
+
+refreshGreeting();
 if(!localStorage.getItem('rooted_started'))document.getElementById('startup').classList.add('show');
 document.getElementById('notes').value=state.notes||'';
 let bs=document.getElementById('bibleSearch');if(bs)bs.addEventListener('input',()=>doSearch(bs.value));
