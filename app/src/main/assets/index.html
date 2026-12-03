@@ -527,6 +527,37 @@ footer{color:var(--grey)}
 #formUp>*{animation:rise .55s var(--spring) both}
 #formUp>*:nth-child(2){animation-delay:.05s}#formUp>*:nth-child(3){animation-delay:.1s}#formUp>*:nth-child(4){animation-delay:.15s}#formUp>*:nth-child(5){animation-delay:.2s}.authThemeRow{display:flex;justify-content:space-between;align-items:center;margin:6px 0 0}
 .authThemeRow .themeBtn{flex:none}
+
+/* ===== SEPARATED SCREENS + TRANSITIONS (v31) ===== */
+:root{--trans-ease:cubic-bezier(.22,1,.36,1);--trans-spring:cubic-bezier(.34,1.45,.64,1)}
+body.auth-locked{overflow:hidden}
+body.auth-locked .app,body.auth-locked .nav,body.auth-locked #onboard{visibility:hidden!important;pointer-events:none!important}
+body:not(.auth-locked) #startup{display:none!important}
+#stepSplash,#stepWelcome,#stepSignup,#stepLogin{isolation:isolate;background:var(--bg)}
+#stepSplash.active.screen-in-fwd,#stepWelcome.active.screen-in-fwd,#stepSignup.active.screen-in-fwd,#stepLogin.active.screen-in-fwd,#stepVerse.active.screen-in-fwd{animation:screenInFwd .32s var(--trans-ease) both}
+#stepSplash.active.screen-in-back,#stepWelcome.active.screen-in-back,#stepSignup.active.screen-in-back,#stepLogin.active.screen-in-back,#stepVerse.active.screen-in-back{animation:screenInBack .32s var(--trans-ease) both}
+#stepSplash.active.screen-fade,#stepWelcome.active.screen-fade,#stepSignup.active.screen-fade,#stepLogin.active.screen-fade{animation:screenFade .3s var(--trans-ease) both}
+@keyframes screenInFwd{from{opacity:0;transform:translateX(56px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes screenInBack{from{opacity:0;transform:translateX(-56px) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes screenFade{from{opacity:0}to{opacity:1}}
+#stepSplash.active .splashWrap>*,#stepWelcome.active .authShell>*,#stepSignup.active .authShell>*,#stepLogin.active .authShell>*{animation:rise .45s var(--trans-spring) both}
+#stepSplash.active .splashWrap>*:nth-child(2),#stepWelcome.active .authShell>*:nth-child(2){animation-delay:.05s}
+#stepSplash.active .splashWrap>*:nth-child(3),#stepWelcome.active .authShell>*:nth-child(3){animation-delay:.1s}
+#stepSplash.active .splashWrap>*:nth-child(4),#stepWelcome.active .authShell>*:nth-child(4){animation-delay:.15s}
+.view.view-enter{animation:viewInUp .32s var(--trans-ease) both}
+@keyframes viewInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.view.active .card{animation:cardIn .45s var(--trans-ease) both}
+.nav{overflow:hidden}
+.navPill{position:absolute;top:10px;left:0;width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,#7C5CFF,#FF6B8B);opacity:0;transition:left .32s var(--trans-spring),opacity .2s;box-shadow:0 8px 18px rgba(124,92,255,.35);z-index:0;pointer-events:none}
+.navBtn{position:relative;z-index:1}
+.navBtn.active .ic{animation:tabPop .38s var(--trans-spring)}
+@keyframes tabPop{0%{transform:scale(.82)}60%{transform:scale(1.14)}100%{transform:scale(1.06)}}
+.navBtn .ic,.navBtn .lbl{transition:transform .3s var(--trans-spring),background .25s,color .25s}
+.sheetOverlay.closing{display:flex}
+.sheetOverlay.closing .sheet{animation:sheetDown .28s var(--trans-ease) both}
+@keyframes sheetDown{from{transform:translateY(0);opacity:1}to{transform:translateY(48px);opacity:0}}
+.sheet{animation:sheetUp .35s var(--trans-spring) both}
+@media (prefers-reduced-motion:reduce){#stepSplash.active,#stepWelcome.active,#stepSignup.active,#stepLogin.active,.view.view-enter,.navPill,.navBtn.active .ic{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -953,7 +984,7 @@ feeling today?</h1>
   <footer>Rooted · Offline · No ads</footer>
 </div>
 
-<div class="nav">
+<div class="nav"><div class="navPill" id="navPill" aria-hidden="true"></div>
   <button class="navBtn active" data-view="home" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-8 9 8"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg></span><span class="lbl">Home</span></button>
   <button class="navBtn" data-view="read" aria-label="Bible"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><span class="lbl">Bible</span></button>
   <button class="navBtn center" onclick="newVerse();toast('New verse!')" aria-label="New verse"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">New</span></button>
@@ -1227,7 +1258,9 @@ state.userName=state.userName||''; state.userEmail=state.userEmail||''; state.mo
 state.favorites=state.favorites||[];state.checkins=state.checkins||{};state.amens=state.amens||0;state.readCount=state.readCount||0;state.viewedCount=state.viewedCount||0;state.reminder=state.reminder||{on:true,time:'08:00'};state.theme=state.theme||'All';bibleFont=state.bibleFont||18;if(state.translation&&state.translation.id){curTrans={id:state.translation.id,short:state.translation.short||state.translation.id,name:state.translation.name||state.translation.id}}if(state.lastRead&&state.lastRead.bookId){var _bi=BOOKS_66.findIndex(function(b){return b[0]===state.lastRead.bookId});if(_bi>=0){curBook=_bi;curCh=Math.max(0,(state.lastRead.chapter||1)-1)}}else if(state.lastBook!=null){var _oldNames=["Genesis","Psalms","Proverbs","Ecclesiastes","Matthew","John","Romans","Ephesians"];var _old=_oldNames[state.lastBook];var _bi2=_old?BOOKS_66.findIndex(function(b){return b[1]===_old}):-1;if(_bi2>=0){curBook=_bi2;curCh=state.lastCh||0}}
 function save(){localStorage.setItem('rooted_state',JSON.stringify(state))}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function go(v){if(v==='bible')v='read';document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0});updateProgress();try{syncWrapCard()}catch(e){}}
+function _moveNavPill(btn){ var pill=document.getElementById('navPill'); var nav=document.querySelector('.nav'); if(!pill||!nav||!btn) return; var nr=nav.getBoundingClientRect(); var br=btn.getBoundingClientRect(); var w=Math.min(52, br.width*0.62); pill.style.width=w+'px'; pill.style.left=(br.left-nr.left+(br.width-w)/2)+'px'; pill.style.opacity='1'; }
+window._moveNavPill=_moveNavPill;
+function go(v){if(v==='bible')v='read';document.querySelectorAll('.view').forEach(el=>{el.classList.remove('active','view-enter')});var nv=document.getElementById('view-'+v); if(nv){ void nv.offsetWidth; nv.classList.add('active','view-enter'); } document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); var ab=document.querySelector('.navBtn.active[data-view]'); if(ab){ _moveNavPill(ab); } window.scrollTo({top:0});updateProgress();try{syncWrapCard()}catch(e){}}
 function wrapGoVerse(){go('read')} function wrapGoPrayer(){go('devotional');setTimeout(function(){openPrayerSheet()},280)} function wrapGoDevotional(){go('devotional')} function syncWrapCard(){try{var wv=document.getElementById('wrapVerseRef');if(wv&&typeof verses!=='undefined'&&verses[verseIdx])wv.textContent=verses[verseIdx][1];var wd=document.getElementById('wrapDevTitle');if(wd&&typeof devotions!=='undefined'&&devotions.length)wd.textContent=devotions[0].title;var wp=document.getElementById('wrapPrayerCount');if(wp&&state.journal)wp.textContent=state.journal.length?state.journal.length+(state.journal.length===1?' prayer':' prayers'):'No prayers yet'}catch(e){}}
 function themePool(){let t=state.theme||'All';if(t==='All')return verses;let p=verses.filter(v=>v[3]===t);return p.length?p:verses}
 function newVerse(){let pool=themePool();let next=verseIdx;while(pool.length>1&&verseIdx===verses.indexOf(next))next=pool[Math.floor(Math.random()*pool.length)];verseIdx=verses.indexOf(next);state.viewedCount=(state.viewedCount||0)+1;save();renderVerse();updateStats()}
@@ -1330,6 +1363,7 @@ function toggleCheckin(){
  if(nowOn){let s=streakCount();if(s===3||s===7)toast('Congratulations! '+s+'-day streak!');else toast('Checked in! Day '+s)}else toast('Check-in removed');
 }
 document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+window.addEventListener('resize',function(){var ab=document.querySelector('.navBtn.active[data-view]'); if(ab) _moveNavPill(ab);}); try{ _moveNavPill(document.querySelector('.navBtn.active[data-view]')); }catch(e){}
 document.getElementById('newBtn').addEventListener('click',newVerse);
 document.getElementById('copyBtn').addEventListener('click',()=>{let v=verses[verseIdx];navigator.clipboard&&navigator.clipboard.writeText('"'+v[2]+'" — '+v[1]);toast('Verse copied!')});
 document.getElementById('favBtn').addEventListener('click',toggleFav);
@@ -1405,12 +1439,14 @@ function forgotPw(){var e=document.getElementById('inEmail');if(e&&validEmail(e.
 /* ===== REAL STARTUP FLOW ENGINE ===== */
 var _homeMood = null; /* selected mood in home card, no navigation */
 function _allStartupSteps(){ return ["stepSplash","stepWelcome","stepSignup","stepLogin","stepVerse"]; }
-function _hideStartupSteps(){ _allStartupSteps().forEach(function(id){ var el=document.getElementById(id); if(!el) return; el.classList.remove("active","show"); if(id==="stepVerse"){el.style.display="none";} else {el.style.display="none";} }); var sa=document.getElementById("stepAuth"); if(sa) sa.style.display="none"; var sm=document.getElementById("stepMood"); if(sm) sm.style.display="none"; }
-function _showStep(id){ _hideStartupSteps(); var el=document.getElementById(id); if(!el) return; el.classList.add("active"); el.style.display="flex"; try{ window.scrollTo(0,0); }catch(e){} }
+var _stepOrder={stepSplash:0,stepWelcome:1,stepSignup:2,stepLogin:2,stepVerse:3}; var _lastStep=null;
+function _hideStartupSteps(){ _allStartupSteps().forEach(function(id){ var el=document.getElementById(id); if(!el) return; el.classList.remove("active","show","screen-in-fwd","screen-in-back","screen-fade"); el.style.display="none"; }); var sa=document.getElementById("stepAuth"); if(sa) sa.style.display="none"; var sm=document.getElementById("stepMood"); if(sm) sm.style.display="none"; }
+function _showStep(id,dir){ var from=_lastStep; _hideStartupSteps(); var el=document.getElementById(id); if(!el) return; document.body.classList.add("auth-locked"); var d=dir; if(!d){ if(!from||from===id) d="fwd"; else d=((_stepOrder[id]||0)>=(_stepOrder[from]||0))?"fwd":"back"; } el.classList.add("active"); el.classList.add(d==="back"?"screen-in-back":"screen-in-fwd"); el.style.display="flex"; _lastStep=id; try{ window.scrollTo(0,0); }catch(e){} }
+function _unlockApp(){ document.body.classList.remove("auth-locked"); }
 window.showSplash = function(){ _showStep("stepSplash"); };
-window.showWelcome = function(){ _showStep("stepWelcome"); };
-window.showSignup = function(){ _showStep("stepSignup"); };
-window.showLogin = function(){ _showStep("stepLogin"); };
+window.showWelcome = function(){ _showStep("stepWelcome", _lastStep==="stepSplash"?"fwd":"back"); };
+window.showSignup = function(){ _showStep("stepSignup","fwd"); };
+window.showLogin = function(){ _showStep("stepLogin","fwd"); };
 window.showSignupFromHome = function(){ localStorage.removeItem("rooted_guest"); _showStep("stepSignup"); };
 function showVerse(){ /* Morning Verse, existing #stepVerse, honors prior startApp two-tap logic */ if(!window.__verseShown){ _showStep("stepVerse"); var sv=document.getElementById("stepVerse"); if(sv){ sv.classList.add("show"); try{renderVerse();}catch(e){} var md=document.getElementById("mvDate"); if(md) md.textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"long",day:"numeric"}); } window.__verseShown=true; return; } try{ startApp(); }catch(e){ document.getElementById("startup").classList.remove("show"); localStorage.setItem("rooted_started","1"); refreshGreeting(); } }
 window.showVerse = showVerse;
@@ -1426,7 +1462,7 @@ window.logHomeMood = logHomeMood;
 function _syncGuest(){ var g=document.getElementById("guestBanner"); if(!g) return; var isGuest = localStorage.getItem("rooted_guest")==="1"; var hasUser=false; try{ hasUser = !!JSON.parse(localStorage.getItem("rooted_user")||"null"); }catch(e){} g.classList.toggle("show", isGuest && !hasUser); }
 /* Wrap startApp to keep rooted_started + refresh + guest sync */
 var _origStartApp = window.startApp;
-window.startApp = function(name,email){ if(_origStartApp){ _origStartApp(name,email); } else { document.getElementById("startup").classList.remove("show"); } if(!name){ _syncGuest(); } };
+window.startApp = function(name,email){ if(_origStartApp){ _origStartApp(name,email); } else { document.getElementById("startup").classList.remove("show"); } var _st=document.getElementById("startup"); if(_st && !_st.classList.contains("show")){ _unlockApp(); } if(!name){ _syncGuest(); } };
 var _origDoSignUp = window.doSignUp;
 window.doSignUp = function(){ _origDoSignUp(); };
 /* Returning users bypass splash+welcome */
@@ -1437,7 +1473,7 @@ try{
     document.getElementById("startup").classList.add("show");
     setTimeout(function(){ try{ showVerse(); }catch(e){} }, 1100);
   } else {
-    document.getElementById("startup").classList.add("show");
+    document.getElementById("startup").classList.add("show"); document.body.classList.add("auth-locked");
     _showStep("stepSplash");
     setTimeout(function(){ if(document.getElementById("stepSplash").classList.contains("active") || document.getElementById("stepSplash").style.display!=="none"){ showWelcome(); } }, 1200);
   }
@@ -1676,7 +1712,7 @@ function renderDevList(){
   }).join('');
 }
 function openPrayerSheet(){ var o=document.getElementById('prayerSheet'); if(o) o.classList.add('open'); var t=document.getElementById('sheetTitle'); if(t) t.focus(); }
-function closePrayerSheet(){ var o=document.getElementById('prayerSheet'); if(o) o.classList.remove('open'); }
+function closePrayerSheet(){ var o=document.getElementById('prayerSheet'); if(!o) return; if(o.classList.contains('closing')) return; o.classList.add('closing'); setTimeout(function(){ o.classList.remove('open','closing'); },280); }
 function savePrayerSheet(){
   var t=(document.getElementById('sheetTitle')||{}).value||'';
   var x=(document.getElementById('sheetText')||{}).value||'';
