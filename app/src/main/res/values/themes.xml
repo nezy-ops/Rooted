@@ -1,5 +1,8 @@
 <resources>
     <style name="Theme.Rooted" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="android:windowBackground">@color/rooted_cream</item>
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+        <item name="android:colorAccent">#E85002</item>
     </style>
 </resources>
