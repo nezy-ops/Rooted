@@ -299,6 +299,26 @@ body[data-theme="light"] .btnGhost{border-color:#E2E2E2}
 .chBtn.cur{background:#E85002!important;color:#fff!important}
 .bar{background:#34C759!important}
 /* QA squircle */
+
+/* Uiverse wrap_card (ilkhoeri) — adapted to Rooted Vetro palette */
+.wrap_card{position:relative;display:flex;gap:10px;justify-content:center;margin:16px 0 6px;padding:6px 0 2px}
+.wrap_card .card{position:relative;flex:1 1 0;max-width:112px;min-height:118px;margin:0;padding:14px 8px 10px;border-radius:22px;background:rgba(20,20,20,.62);border:1px solid rgba(241,96,1,.28);box-shadow:0 16px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);color:var(--ink);cursor:pointer;animation:wrapFloat 4.2s ease-in-out infinite;transition:transform .18s var(--spring),border-color .2s}
+.view.active .wrap_card .card{animation:wrapFloat 4.2s ease-in-out infinite}
+.wrap_card .card:nth-child(2){animation-delay:.7s}
+.wrap_card .card:nth-child(3){animation-delay:1.4s}
+.wrap_card .card:active{transform:scale(.95)}
+.wrap_card .card:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.wrap_card .content{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:86px;justify-content:flex-start}
+.wrap_card .content span{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.wrap_card .icon{width:48px;height:48px;flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(232,80,2,.28))}
+.wrap_card .wrap-sub{font-size:10px;line-height:1.3;color:var(--muted);font-weight:700;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wrap_card .lines{position:absolute;left:18%;right:18%;top:50%;height:2px;z-index:-1;pointer-events:none}
+.wrap_card .line{position:absolute;left:0;right:0;top:0;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(241,96,1,.55),rgba(193,8,1,.45),transparent);animation:wrapLine 3s ease-in-out infinite}
+.wrap_card .line:nth-child(2){animation-delay:1.5s;opacity:.6}
+@keyframes wrapFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes wrapLine{0%,100%{opacity:.25;transform:scaleX(.72)}50%{opacity:1;transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.wrap_card .card,.wrap_card .line{animation:none}}
+[data-theme="light"] .wrap_card .card{background:rgba(255,255,255,.72);border-color:rgba(232,80,2,.3)}
 </style>
 </head>
 <body>
@@ -437,6 +457,53 @@ feel right now.</p>
       </div>
     </div>
 
+
+<div class="wrap_card" aria-label="Today's focus: Verse, Prayer, Devotional">
+  <button type="button" class="card" onclick="wrapGoVerse()" aria-label="Open today's verse in Bible">
+    <div class="content">
+      <span>Verse</span>
+      <svg fill="none" viewBox="0 0 24 24" height="48" width="48" class="icon" xmlns="http://www.w3.org/2000/svg">
+        <path fill="url(#gradient-full)" d="M12.3999 17.4999C11.8999 17.2999 11.2999 17.3999 11.0999 17.8999L9.29989 21.4999C8.99989 21.9999 9.19989 22.5999 9.69989 22.8999C9.79989 22.9999 9.99989 22.9999 10.1999 22.9999C10.5999 22.9999 10.8999 22.7999 11.0999 22.4999L12.8999 18.8999C13.0999 18.2999 12.8999 17.6999 12.3999 17.4999Z"></path>
+        <path fill="url(#gradient-full)" d="M17 17.4999C16.5 17.2999 15.9 17.3999 15.7 17.8999L13.9 21.4999C13.7 21.9999 13.8 22.5999 14.3 22.7999C14.4 22.8999 14.6 22.8999 14.8 22.8999C15.2 22.8999 15.5 22.6999 15.7 22.3999L17.5 18.7999C17.7 18.2999 17.5 17.6999 17 17.4999Z"></path>
+        <path fill="url(#gradient-full)" d="M7.89994 17.4999C7.39994 17.2999 6.79994 17.3999 6.59994 17.8999L4.79994 21.4999C4.59994 21.9999 4.69994 22.5999 5.19994 22.7999C5.29994 22.9999 5.49994 22.9999 5.59994 22.9999C5.99994 22.9999 6.29994 22.7999 6.49994 22.4999L8.29994 18.8999C8.59994 18.2999 8.39994 17.6999 7.89994 17.4999Z"></path>
+        <path fill="url(#gradient-full)" d="M15.2 1C12.4 1 9.9 2.5 8.5 4.8C8 4.7 7.5 4.6 7 4.6C3.7 4.6 1 7.3 1 10.6C1 13.9 3.7 16.6 7 16.6H15.2C19.5 16.6 23 13.1 23 8.8C23 4.5 19.5 1 15.2 1Z"></path>
+      </svg>
+      <small class="wrap-sub" id="wrapVerseRef">Psalms 23</small>
+    </div>
+  </button>
+  <button type="button" class="card" onclick="wrapGoPrayer()" aria-label="Open prayer journal">
+    <div class="content">
+      <span>Prayer</span>
+      <svg fill="none" viewBox="0 0 24 24" height="48" width="48" class="icon" xmlns="http://www.w3.org/2000/svg">
+        <path fill="url(#gradient-half)" d="M12.2999 22.0001C9.59992 22.0001 6.99992 21.0001 4.99992 19.0001C0.999923 15.0001 0.999923 8.70009 4.89992 4.80009C6.29992 3.30009 8.19992 2.30009 10.2999 2.00009C10.6999 1.90009 11.0999 2.10009 11.2999 2.50009C11.4999 2.90009 11.4999 3.30009 11.1999 3.60009C8.99992 6.10009 9.19992 10.0001 11.5999 12.4001C13.9999 14.8001 17.7999 15.0001 20.2999 12.8001C20.5999 12.5001 21.0999 12.5001 21.3999 12.7001C21.7999 12.9001 21.9999 13.3001 21.8999 13.7001C21.5999 15.8001 20.5999 17.6001 19.1999 19.1001C17.2999 21.0001 14.7999 22.0001 12.2999 22.0001Z"></path>
+      </svg>
+      <small class="wrap-sub" id="wrapPrayerCount">No prayers yet</small>
+    </div>
+  </button>
+  <button type="button" class="card" onclick="wrapGoDevotional()" aria-label="Open today's devotional">
+    <div class="content">
+      <span>Devotional</span>
+      <svg fill="none" viewBox="0 0 24 24" height="48" width="48" class="icon" xmlns="http://www.w3.org/2000/svg">
+        <path fill="url(#gradient-full)" d="M8.49995 22.9999C8.19995 22.9999 7.89995 22.8999 7.59995 22.7999C6.79995 22.3999 6.39995 21.5999 6.59995 20.7999L7.79995 14.9999H5.99995C5.19995 14.9999 4.49995 14.4999 4.19995 13.7999C3.89995 13.0999 3.99995 12.2999 4.59995 11.7999L14.0999 1.6999C14.6999 1.0999 15.6999 0.899901 16.3999 1.2999C17.1999 1.6999 17.5999 2.4999 17.3999 3.2999L16.1999 9.0999H17.9999C18.7999 9.0999 19.4999 9.5999 19.7999 10.2999C20.0999 10.9999 19.9999 11.7999 19.3999 12.2999L9.89995 22.3999C9.49995 22.7999 8.99995 22.9999 8.49995 22.9999Z"></path>
+      </svg>
+      <small class="wrap-sub" id="wrapDevTitle">Rooted in Him</small>
+    </div>
+  </button>
+  <svg style="visibility: hidden; width: 0; height: 0; position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gradient-full" x1="0%" y1="0%" x2="120%" y2="120%">
+        <stop offset="0%" stop-color="#F16001"></stop>
+        <stop offset="55%" stop-color="#E85002"></stop>
+        <stop offset="100%" stop-color="#C10801"></stop>
+      </linearGradient>
+      <linearGradient id="gradient-half" x1="-50%" y1="-50%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34C759"></stop>
+        <stop offset="100%" stop-color="#D9C3AB"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="lines"><div class="line"></div><div class="line"></div></div>
+</div>
 <div class="card continueCard" id="continueCard">
       <div class="eyebrow">CONTINUE READING</div>
       <div style="font-weight:800;font-size:18px;margin:6px 0" id="continueTitle">Psalms 23</div>
@@ -962,11 +1029,12 @@ state.userName=state.userName||''; state.userEmail=state.userEmail||''; state.mo
 state.favorites=state.favorites||[];state.checkins=state.checkins||{};state.amens=state.amens||0;state.readCount=state.readCount||0;state.viewedCount=state.viewedCount||0;state.reminder=state.reminder||{on:true,time:'08:00'};state.theme=state.theme||'All';bibleFont=state.bibleFont||18;if(state.translation&&state.translation.id){curTrans={id:state.translation.id,short:state.translation.short||state.translation.id,name:state.translation.name||state.translation.id}}if(state.lastRead&&state.lastRead.bookId){var _bi=BOOKS_66.findIndex(function(b){return b[0]===state.lastRead.bookId});if(_bi>=0){curBook=_bi;curCh=Math.max(0,(state.lastRead.chapter||1)-1)}}else if(state.lastBook!=null){var _oldNames=["Genesis","Psalms","Proverbs","Ecclesiastes","Matthew","John","Romans","Ephesians"];var _old=_oldNames[state.lastBook];var _bi2=_old?BOOKS_66.findIndex(function(b){return b[1]===_old}):-1;if(_bi2>=0){curBook=_bi2;curCh=state.lastCh||0}}
 function save(){localStorage.setItem('rooted_state',JSON.stringify(state))}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function go(v){if(v==='bible')v='read';document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0});updateProgress()}
+function go(v){if(v==='bible')v='read';document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.getElementById('view-'+v).classList.add('active');document.querySelectorAll('.navBtn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));window.scrollTo({top:0});updateProgress();try{syncWrapCard()}catch(e){}}
+function wrapGoVerse(){go('read')} function wrapGoPrayer(){go('devotional');setTimeout(function(){openPrayerSheet()},280)} function wrapGoDevotional(){go('devotional')} function syncWrapCard(){try{var wv=document.getElementById('wrapVerseRef');if(wv&&typeof verses!=='undefined'&&verses[verseIdx])wv.textContent=verses[verseIdx][1];var wd=document.getElementById('wrapDevTitle');if(wd&&typeof devotions!=='undefined'&&devotions.length)wd.textContent=devotions[0].title;var wp=document.getElementById('wrapPrayerCount');if(wp&&state.journal)wp.textContent=state.journal.length?state.journal.length+(state.journal.length===1?' prayer':' prayers'):'No prayers yet'}catch(e){}}
 function themePool(){let t=state.theme||'All';if(t==='All')return verses;let p=verses.filter(v=>v[3]===t);return p.length?p:verses}
 function newVerse(){let pool=themePool();let next=verseIdx;while(pool.length>1&&verseIdx===verses.indexOf(next))next=pool[Math.floor(Math.random()*pool.length)];verseIdx=verses.indexOf(next);state.viewedCount=(state.viewedCount||0)+1;save();renderVerse();updateStats()}
 function setTheme(t){state.theme=t;save();document.querySelectorAll('.themeChip').forEach(c=>c.classList.toggle('sel',c.dataset.theme===t));let pool=themePool();verseIdx=verses.indexOf(pool[Math.floor(Math.random()*pool.length)]);state.viewedCount=(state.viewedCount||0)+1;save();renderVerse();updateStats();toast('Theme: '+t)}
-function renderVerse(){let v=verses[verseIdx];document.getElementById('verseText').textContent='"'+v[2]+'"';document.getElementById('verseRef').textContent=v[1]+(v[3]?' \u00b7 '+v[3]:'');let fb=document.getElementById('favBtn');if(fb)fb.classList.toggle('afav',isFav());let sv=document.getElementById('startVerse');if(sv)sv.textContent='"'+v[2]+'"';let sr=document.getElementById('startRef');if(sr)sr.textContent=v[1]}
+function renderVerse(){let v=verses[verseIdx];document.getElementById('verseText').textContent='"'+v[2]+'"';document.getElementById('verseRef').textContent=v[1]+(v[3]?' \u00b7 '+v[3]:'');let fb=document.getElementById('favBtn');if(fb)fb.classList.toggle('afav',isFav());let sv=document.getElementById('startVerse');if(sv)sv.textContent='"'+v[2]+'"';let sr=document.getElementById('startRef');if(sr)sr.textContent=v[1];var wv=document.getElementById('wrapVerseRef');if(wv)wv.textContent=v[1]}
 function streakCount(){
  let keys=Object.keys(state.checkins).filter(k=>state.checkins[k]).sort();
  if(!keys.length)return state.streak||1;
@@ -1237,7 +1305,7 @@ function toggleDevDone(){var today=new Date().toISOString().slice(0,10);state.de
 function addJournal(){var t=document.getElementById('journalTitle').value.trim();var x=document.getElementById('journalText').value.trim();if(!x&&!t){toast('Write something first');return}state.journal.unshift({title:t||'Reflection',text:x,date:new Date().toISOString().slice(0,10)});save();document.getElementById('journalTitle').value='';document.getElementById('journalText').value='';renderJournal();toast('Saved to journal')}
 function delJournal(i){if(!confirm('Delete this entry?'))return;state.journal.splice(i,1);save();renderJournal()}
 function editJournal(i){var e=state.journal[i];if(!e)return;var nt=prompt('Edit title',e.title);if(nt===null)return;var nx=prompt('Edit entry',e.text);if(nx===null)return;e.title=nt;e.text=nx;save();renderJournal()}
-function renderJournal(){var el=document.getElementById('journalList');if(!el)return;if(!state.journal.length){el.innerHTML='<p class="sub" style="margin-top:8px">No entries yet.</p>';return}el.innerHTML=state.journal.map(function(e,i){return '<div class="journalItem"><b>'+esc(e.title)+'</b> <span style="font-size:11px;color:var(--muted)">'+e.date+'</span><div style="font-size:13px;margin-top:4px;white-space:pre-wrap">'+esc(e.text)+'</div><div class="row" style="margin-top:6px"><button class="btn btnGhost" onclick="editJournal('+i+')">Edit</button><button class="btn btnGhost" onclick="delJournal('+i+')">Delete</button></div></div>'}).join('')}
+function renderJournal(){var wp=document.getElementById('wrapPrayerCount');if(wp)wp.textContent=state.journal&&state.journal.length?state.journal.length+(state.journal.length===1?' prayer':' prayers'):'No prayers yet';var el=document.getElementById('journalList');if(!el)return;if(!state.journal.length){el.innerHTML='<p class="sub" style="margin-top:8px">No entries yet.</p>';return}el.innerHTML=state.journal.map(function(e,i){return '<div class="journalItem"><b>'+esc(e.title)+'</b> <span style="font-size:11px;color:var(--muted)">'+e.date+'</span><div style="font-size:13px;margin-top:4px;white-space:pre-wrap">'+esc(e.text)+'</div><div class="row" style="margin-top:6px"><button class="btn btnGhost" onclick="editJournal('+i+')">Edit</button><button class="btn btnGhost" onclick="delJournal('+i+')">Delete</button></div></div>'}).join('')}
 // hook into updateStats for dev done + ring
 var _origUpdateStats=updateStats;
 updateStats=function(){try{_origUpdateStats()}catch(e){}var today=new Date().toISOString().slice(0,10);var b=document.getElementById('devDoneBtn');if(b)b.textContent=(state.devDone&&state.devDone[today])?'Devotional done ✓':'Mark devotional done';var pct=Math.min(100,((state.readCount||0)%5)*20);var ring=document.getElementById('goalRing');if(ring){ring.style.setProperty('--p',pct+'%');var t=document.getElementById('goalRingTxt');if(t)t.textContent=pct+'%'}var f=document.getElementById('focusLbl');if(f)f.textContent=state.focus||'—';var s=document.getElementById('styleLbl');if(s)s.textContent=state.readingStyle||'—';if(state.mood&&document.querySelector('.moodBtn[data-mood="'+state.mood+'"]')){document.querySelectorAll('.moodBtn[data-mood]').forEach(function(x){x.classList.toggle('sel',x.dataset.mood===state.mood)})}};
@@ -1361,7 +1429,7 @@ function renderHomeExtras(){
     var d=document.getElementById('homeDevDate'); if(d) d.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
     var dl=document.getElementById('devDateLbl'); if(dl) dl.textContent=d.textContent;
     if(typeof devotions!=='undefined' && devotions.length){
-      var t=document.getElementById('homeDevTitle'); if(t) t.textContent=devotions[0].title;
+      var t=document.getElementById('homeDevTitle'); if(t) t.textContent=devotions[0].title; var wd=document.getElementById('wrapDevTitle'); if(wd) wd.textContent=devotions[0].title;
       var de=document.getElementById('homeDevDesc'); if(de) de.textContent=devotions[0].body.slice(0,100)+'...';
     }
     var done=(state.plan||[]).filter(Boolean).length;
