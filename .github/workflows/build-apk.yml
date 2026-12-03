@@ -36,7 +36,7 @@ jobs:
       - name: Rename APK to v1.5
         run: |
           ls -lh app/build/outputs/apk/debug/
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Rooted-v1.5.apk || cp app/build/outputs/apk/debug/*.apk app/build/outputs/apk/debug/Rooted-v1.5.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Rooted-v1-beta.apk || cp app/build/outputs/apk/debug/*.apk app/build/outputs/apk/debug/Rooted-v1-beta.apk
           ls -lh app/build/outputs/apk/debug/
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -55,7 +55,7 @@ jobs:
             - Built with GitHub Actions (debug signing)
 
             Note: debug-signed build.
-          files: app/build/outputs/apk/debug/Rooted-v1.5.apk
+          files: app/build/outputs/apk/debug/Rooted-v1-beta.apk
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
