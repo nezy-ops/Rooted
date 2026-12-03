@@ -233,7 +233,7 @@ body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
 .googleBtn{width:100%;height:52px;border-radius:999px;border:1.5px solid var(--surface3);background:var(--surface2);color:var(--ink);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px}
 .backLink{background:none;border:0;color:var(--muted);font-weight:700;font-size:13px;padding:8px}
 #stepVerse{display:none;flex-direction:column;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,var(--surface3) 0%,var(--bg) 55%);padding:52px 24px 0;text-align:center;position:relative;overflow:hidden}
-#stepVerse.show{display:flex;animation:cardIn .5s var(--ease) both}
+#stepVerse.show,#stepVerse.active{display:flex;animation:cardIn .5s var(--ease) both}
 .mvSun{width:180px;height:180px;border-radius:50%;background:var(--sunset);margin:18px auto 0;animation:sunRise 1.2s var(--ease) both}
 @keyframes sunRise{from{transform:translateY(40px) scale(.8);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
 .mvCloudL{position:absolute;left:38px;top:196px;width:84px;height:38px;background:#fff;border-radius:999px;animation:cloudDrift 9s ease-in-out infinite alternate}
@@ -690,7 +690,7 @@ feeling today?</h1>
 </div>
 
 
-<div id="stepVerse" style="display:none">
+<div id="stepVerse">
   <div class="mvSun"></div>
   <div class="mvCloudL"></div>
   <div class="mvCloudR"></div>
@@ -1493,7 +1493,7 @@ function closeTerms(){var t=document.getElementById('termsModal');if(t)t.classLi
 var _tEl=document.getElementById('upTerms');if(_tEl)_tEl.addEventListener('change',function(){_suPaint(false)});
 ['inEmail','inPass'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();doSignIn()}})});
 _suPaint(false);
-function continueGuest(){try{localStorage.setItem('rooted_guest','1');}catch(e){}startApp(state.userName||'Guest',state.userEmail||'');toast('Continuing as guest')}
+function continueGuest(){try{localStorage.setItem('rooted_guest','1');}catch(e){}toast('Continuing as guest'); try{ if(typeof window.startApp==='function'){ startApp(state.userName||'Guest',state.userEmail||''); } else { showVerse(); } }catch(e){ try{ showVerse(); }catch(e2){ try{ _enterApp(); }catch(e3){} } }}
 function googleAuth(m){if(m==='up'){var un=document.getElementById('upName'),ue=document.getElementById('upEmail');var name=(un&&un.value||'').trim()||state.userName||'Bruh';var email=(ue&&ue.value||'').trim()||state.userEmail||'guest@rooted.local';var saved=null;try{saved=JSON.parse(localStorage.getItem('rooted_user')||'null')}catch(e){saved=null}if(saved&&saved.email&&email&&saved.email.toLowerCase()===email.toLowerCase()){toast('Account exists — log in');switchAuthTab('in');return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){localStorage.setItem('rooted_user',JSON.stringify({name:name,email:email,created:new Date().toISOString()}));startApp(name,email)},400);return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){startApp(state.userName||'Bruh',state.userEmail||'')},400)}
 function forgotPw(){var e=document.getElementById('inEmail');if(!e||!validEmail(e.value)){toast('Enter your email first');if(e)e.focus();return}if(firebaseReady){firebase.auth().sendPasswordResetEmail(e.value.trim()).then(function(){toast('Reset link sent to '+e.value.trim())}).catch(function(err){toast(_fbErr(err.code))});return}toast('Reset link sent to '+e.value)}
 
@@ -1502,15 +1502,17 @@ function forgotPw(){var e=document.getElementById('inEmail');if(!e||!validEmail(
 var _homeMood = null; /* selected mood in home card, no navigation */
 function _allStartupSteps(){ return ["stepSplash","stepWelcome","stepSignup","stepLogin","stepVerse"]; }
 var _stepOrder={stepSplash:0,stepWelcome:1,stepSignup:2,stepLogin:2,stepVerse:3}; var _lastStep=null;
-function _hideStartupSteps(){ _allStartupSteps().forEach(function(id){ var el=document.getElementById(id); if(!el) return; el.classList.remove("active","show","screen-in-fwd","screen-in-back","screen-fade"); el.style.display="none"; }); var sa=document.getElementById("stepAuth"); if(sa) sa.style.display="none"; var sm=document.getElementById("stepMood"); if(sm) sm.style.display="none"; }
-function _showStep(id,dir){ var from=_lastStep; _hideStartupSteps(); var el=document.getElementById(id); if(!el) return; document.body.classList.add("auth-locked"); var su=document.getElementById("startup"); if(su) su.classList.add("show"); var d=dir||"fwd"; el.classList.add("active"); el.classList.add(d==="back"?"screen-in-back":"screen-in-fwd"); el.style.display="flex"; el.style.opacity="1"; el.style.visibility="visible"; _lastStep=id; try{ window.scrollTo(0,0); }catch(e){} setTimeout(function(){ el.classList.remove("screen-in-fwd","screen-in-back","screen-fade"); el.style.opacity="1"; el.style.transform=""; },450); }
-function _unlockApp(){ document.body.classList.remove("auth-locked"); }
+var __bootTimers=[]; function _clearBootTimers(){ try{ __bootTimers.forEach(function(t){ clearTimeout(t); }); }catch(e){} __bootTimers=[]; } function _arm(t){ __bootTimers.push(t); return t; }
+function _hideStartupSteps(){ _allStartupSteps().forEach(function(id){ var el=document.getElementById(id); if(!el) return; el.classList.remove("active","show","screen-in-fwd","screen-in-back","screen-fade"); el.style.display="none"; el.style.opacity=""; el.style.visibility=""; el.style.transform=""; }); var sa=document.getElementById("stepAuth"); if(sa) sa.style.display="none"; var sm=document.getElementById("stepMood"); if(sm) sm.style.display="none"; }
+function _showStep(id,dir){ _clearBootTimers(); var from=_lastStep; _hideStartupSteps(); var el=document.getElementById(id); if(!el) return; document.body.classList.add("auth-locked"); var su=document.getElementById("startup"); if(su) su.classList.add("show"); var d=dir||"fwd"; el.classList.add("active"); el.classList.add(d==="back"?"screen-in-back":"screen-in-fwd"); el.style.display="flex"; el.style.opacity="1"; el.style.visibility="visible"; el.style.transform=""; _lastStep=id; try{ var _st=document.getElementById("startup"); if(_st) _st.scrollTop=0; window.scrollTo(0,0); }catch(e){} setTimeout(function(){ try{ el.classList.remove("screen-in-fwd","screen-in-back","screen-fade"); el.style.opacity="1"; el.style.transform=""; }catch(e){} },450); }
+function _unlockApp(){ document.body.classList.remove("auth-locked"); _clearBootTimers(); _hideStartupSteps(); _lastStep=null; }
+function _enterApp(){ _unlockApp(); var st=document.getElementById("startup"); if(st) st.classList.remove("show"); try{ localStorage.setItem("rooted_started","1"); }catch(e){} try{ refreshGreeting(); }catch(e){} try{ _syncGuest(); }catch(e){} try{ if(!document.querySelector(".view.active") && typeof go==="function") go("home"); }catch(e){} }
 window.showSplash = function(){ _showStep("stepSplash"); };
 window.showWelcome = function(){ _showStep("stepWelcome", _lastStep==="stepSplash"?"fwd":"back"); };
 window.showSignup = function(){ _showStep("stepSignup","fwd"); };
 window.showLogin = function(){ _showStep("stepLogin","fwd"); };
 window.showSignupFromHome = function(){ localStorage.removeItem("rooted_guest"); _showStep("stepSignup"); };
-function showVerse(){ /* Morning Verse, existing #stepVerse, honors prior startApp two-tap logic */ if(!window.__verseShown){ _showStep("stepVerse"); var sv=document.getElementById("stepVerse"); if(sv){ sv.classList.add("show"); try{renderVerse();}catch(e){} var md=document.getElementById("mvDate"); if(md) md.textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"long",day:"numeric"}); } window.__verseShown=true; return; } try{ startApp(); }catch(e){ document.getElementById("startup").classList.remove("show"); localStorage.setItem("rooted_started","1"); refreshGreeting(); } }
+function showVerse(){ if(!window.__verseShown){ var sv0=document.getElementById("stepVerse"); if(!sv0) return; window.__verseShown=true; _showStep("stepVerse"); var sv=document.getElementById("stepVerse"); if(sv){ sv.classList.add("show"); sv.style.display="flex"; sv.style.opacity="1"; sv.style.visibility="visible"; try{renderVerse();}catch(e){} var md=document.getElementById("mvDate"); if(md) md.textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"long",day:"numeric"}); } return; } try{ _enterApp(); }catch(e){ try{ var _st2=document.getElementById("startup"); if(_st2) _st2.classList.remove("show"); document.body.classList.remove("auth-locked"); }catch(e2){} } }
 window.showVerse = showVerse;
 /* Keep old names working */
 function backToMood(){ showWelcome(); }
@@ -1524,7 +1526,7 @@ window.logHomeMood = logHomeMood;
 function _syncGuest(){ var g=document.getElementById("guestBanner"); if(!g) return; var isGuest = localStorage.getItem("rooted_guest")==="1"; var hasUser=false; try{ hasUser = !!JSON.parse(localStorage.getItem("rooted_user")||"null"); }catch(e){} g.classList.toggle("show", isGuest && !hasUser); }
 /* Wrap startApp to keep rooted_started + refresh + guest sync */
 var _origStartApp = window.startApp;
-window.startApp = function(name,email){ if(_origStartApp){ _origStartApp(name,email); } else { document.getElementById("startup").classList.remove("show"); } var _st=document.getElementById("startup"); if(_st && !_st.classList.contains("show")){ _unlockApp(); } if(!name){ _syncGuest(); } };
+window.startApp = function(name,email){ try{ if(_origStartApp){ _origStartApp(name,email); } }catch(e){} var _st=document.getElementById("startup"); if(!_st || !_st.classList.contains("show")){ try{ _enterApp(); }catch(e){ _unlockApp(); } } if(!name){ try{ _syncGuest(); }catch(e){} } };
 var _origDoSignUp = window.doSignUp;
 window.doSignUp = function(){ _origDoSignUp(); };
 /* Returning users bypass splash+welcome */
@@ -1533,14 +1535,15 @@ try{
   var _started = localStorage.getItem("rooted_started")==="1";
   if(_ru && _ru.email && _started){
     document.getElementById("startup").classList.add("show");
-    setTimeout(function(){ try{ showVerse(); }catch(e){} }, 1100);
+    _arm(setTimeout(function(){ try{ showVerse(); }catch(e){} }, 1100));
   } else {
     document.getElementById("startup").classList.add("show"); document.body.classList.add("auth-locked");
     _showStep("stepSplash");
-    setTimeout(function(){ try{ showWelcome(); }catch(e){} }, 1400);
-    setTimeout(function(){ try{ if(!_lastStep || _lastStep==="stepSplash"){ showWelcome(); } }catch(e){} }, 3000);
+    _arm(setTimeout(function(){ try{ if(!_lastStep || _lastStep==="stepSplash") showWelcome(); }catch(e){} }, 1400));
+    _arm(setTimeout(function(){ try{ if(!_lastStep || _lastStep==="stepSplash"){ showWelcome(); } }catch(e){} }, 3000));
   }
 }catch(e){}
+try{ document.addEventListener("pointerdown", function(){ _clearBootTimers(); }, {once:true, passive:true}); }catch(e){}
 
 if(firebaseReady){
   firebase.auth().onAuthStateChanged(function(u){
@@ -1550,11 +1553,11 @@ if(firebaseReady){
       if(existing && existing.uid===u.uid) return;
       localStorage.setItem('rooted_user',JSON.stringify({name:(u.displayName||u.email.split('@')[0]),email:u.email,uid:u.uid,created:new Date().toISOString()}));
     }catch(e){}
-    try{ document.getElementById('startup').classList.add('show'); showVerse(); }catch(e){}
+    try{ if(_lastStep && _lastStep!=="stepSplash" && _lastStep!=="stepWelcome") return; if(!document.body.classList.contains("auth-locked")) return; document.getElementById('startup').classList.add('show'); showVerse(); }catch(e){}
   });
 }
 
-setTimeout(function(){ try{ var anyActive=document.querySelector('.step.active, #stepSplash.active, #stepWelcome.active, #stepSignup.active, #stepLogin.active'); if(!anyActive && document.body.classList.contains('auth-locked')){ _showStep('stepWelcome'); } }catch(e){} }, 4000);
+_arm(setTimeout(function(){ try{ var anyActive=document.querySelector('#stepSplash.active, #stepWelcome.active, #stepSignup.active, #stepLogin.active, #stepVerse.active'); if(!anyActive && document.body.classList.contains('auth-locked')){ _showStep(_lastStep || 'stepWelcome'); } }catch(e){} }, 4000));
 refreshGreeting(); _syncGuest();
 /*LEGACY_INIT_DISABLED*/
 if(false && !localStorage.getItem('rooted_started')){document.getElementById('startup').classList.add('show');var _sa=document.getElementById('stepAuth');_sa.classList.remove('showAuth');document.getElementById('stepMood').style.display='flex';document.getElementById('stepMood').classList.add('show')} else {var _sm=document.getElementById('stepMood'); if(_sm)_sm.style.display='none'} var _mv=document.getElementById('mvDate'); if(_mv){_mv.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})}
