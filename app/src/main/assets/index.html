@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="theme-color" content="#F5F5F7"/>
+<meta name="theme-color" content="#FFF8EC"/>
 <title>Rooted — Grow Closer to God</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
---bg:#F5F5F7;--surface:#fafaff;--surface2:#eef0f2;--surface3:#ecebe4;--interactive:#eef0f2;
---blue:#7C5CFF;--blue2:#7C5CFF;--sunset:#7C5CFF;--sunset2:#7C5CFF;--sunset3:#7C5CFF;
---lime:#7C5CFF;--ink:#1D1D1F;--muted:rgba(29,29,31,.62);--grey:#AAAAAA;--black:#1c1c1c;--line:#daddd8;--danger:#1D1D1F;
+--bg:#FFF8EC;--surface:#FFFBF2;--surface2:#F3E9D8;--surface3:#F3E9D8;--interactive:#F3E9D8;
+--blue:#1F3D2B;--blue2:#1F3D2B;--sunset:#1F3D2B;--sunset2:#1F3D2B;--sunset3:#1F3D2B;
+--lime:#1F3D2B;--ink:#1D1D1F;--muted:rgba(29,29,31,.62);--grey:#AAAAAA;--black:#1c1c1c;--line:#daddd8;--danger:#1D1D1F;
 --spring:cubic-bezier(.34,1.45,.64,1);--ease:cubic-bezier(.16,1,.3,1);
---violet:#fafaff;--violet2:#eef0f2;--plum:#7C5CFF;--magenta:#7C5CFF;--gold:#7C5CFF;--gold2:#7C5CFF;
---peach:#fafaff;--cream:#F5F5F7;--pink:#eef0f2;--forest:#fafaff;--forest2:#eef0f2;--accent:#7C5CFF;--accent2:#7C5CFF;--sage:#daddd8;--nav-bg:#fafaff;--nav-active:#7C5CFF;
+--violet:#FFFBF2;--violet2:#F3E9D8;--plum:#1F3D2B;--magenta:#1F3D2B;--gold:#1F3D2B;--gold2:#1F3D2B;
+--peach:#FFFBF2;--cream:#FFF8EC;--pink:#F3E9D8;--forest:#FFFBF2;--forest2:#F3E9D8;--accent:#1F3D2B;--accent2:#1F3D2B;--sage:#daddd8;--nav-bg:#FFFBF2;--nav-active:#1F3D2B;
 }
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden;font-size:16px;line-height:1.5;font-weight:400}
@@ -29,8 +29,8 @@ h2{font-size:20px;margin:8px 0;font-weight:700;letter-spacing:-.02em;color:var(-
 .sub{color:var(--muted);margin:4px 0 12px}
 .eyebrow{color:#AAAAAA;letter-spacing:.12em;font-size:11px;font-weight:800;text-transform:uppercase}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 6px 18px rgba(29,29,31,.08)}
-.card.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(124,92,255,.18)}
-.btn,.btnNavy{background:var(--blue);color:var(--surface);border:2px solid var(--blue);border-radius:16px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:transform .15s var(--spring),background .2s,box-shadow .2s;box-shadow:0 8px 20px rgba(124,92,255,.22)}
+.card.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(31,61,43,.18)}
+.btn,.btnNavy{background:var(--blue);color:var(--surface);border:2px solid var(--blue);border-radius:16px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;transition:transform .15s var(--spring),background .2s,box-shadow .2s;box-shadow:0 8px 20px rgba(31,61,43,.22)}
 .btnGhost{background:var(--surface2);color:var(--ink);border:1.5px solid var(--surface3);border-radius:16px;padding:12px 18px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:48px;transition:transform .15s var(--spring),background .2s}
 .btn:active,button:active,.btnNavy:active{transform:scale(.96)}
 button{transition:transform .15s var(--spring),background .2s,box-shadow .2s;cursor:pointer}
@@ -41,16 +41,16 @@ button{transition:transform .15s var(--spring),background .2s,box-shadow .2s;cur
 .chipRow,.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 input,textarea,select{background:var(--surface2);border:1.5px solid var(--surface3);color:var(--ink);border-radius:14px;padding:13px 14px;width:100%;font-size:15px;outline:none}
 input::placeholder,textarea::placeholder{color:var(--muted)}
-input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(124,92,255,.18)}
+input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,61,43,.18)}
 .barWrap{height:10px;background:var(--surface3);border-radius:999px;overflow:hidden;margin:8px 0}
 .bar{height:100%;width:0%;background:var(--lime);border-radius:999px;transition:width .8s var(--ease)}
 .progressBar,.barFill,.progFill{transition:width .8s var(--ease)}
 .home-hero{background:linear-gradient(145deg,var(--surface) 0%,var(--surface2) 55%,var(--surface3) 100%);border:1px solid var(--line);border-radius:28px;padding:22px 20px;margin:10px 0 16px;box-shadow:0 10px 24px rgba(29,29,31,.08);position:relative;overflow:hidden}
-.home-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.12) 0%,transparent 70%)}
+.home-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(31,61,43,.12) 0%,transparent 70%)}
 .home-hero h1{color:var(--ink)}.home-hero .sub{color:var(--muted)}
-.avatarCircle{width:52px;height:52px;border-radius:50%;background:var(--blue);color:var(--surface);display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid rgba(124,92,255,.3);flex-shrink:0}
+.avatarCircle{width:52px;height:52px;border-radius:50%;background:var(--blue);color:var(--surface);display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid rgba(31,61,43,.3);flex-shrink:0}
 .heroPills{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.hpill{background:rgba(124,92,255,.12);border:1px solid rgba(124,92,255,.32);color:var(--lime);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800}
+.hpill{background:rgba(31,61,43,.12);border:1px solid rgba(31,61,43,.32);color:var(--lime);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800}
 .qaRow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .qaBtn{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:18px;padding:12px 6px;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:8px}
 .qaBtn:active{transform:scale(.96)}
@@ -61,9 +61,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .calStrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0}
 .calDay{background:var(--surface2);border:1px solid var(--surface3);color:var(--muted);border-radius:14px;padding:8px 2px;text-align:center;font-size:11px;font-weight:800;cursor:pointer}
 .calDay.today{background:var(--blue);color:var(--surface);border-color:var(--blue)}
-.calDay.checked{background:rgba(124,92,255,.18);border-color:var(--lime);color:var(--lime)}
+.calDay.checked{background:rgba(31,61,43,.18);border-color:var(--lime);color:var(--lime)}
 .metaRow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin:6px 0}
-.orangeQuote{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;border:1px solid rgba(124,92,255,.45);color:#FFF!important;border-radius:26px}
+.orangeQuote{background:linear-gradient(135deg,#1F3D2B,#E07A5F)!important;border:1px solid rgba(31,61,43,.45);color:#FFF!important;border-radius:26px}
 .orangeQuote .eyebrow{color:var(--surface);opacity:.9}
 .orangeQuote .verse{color:#FFF;font-size:18px;line-height:1.6;font-family:Nunito,system-ui,sans-serif}
 .orangeQuote .ref{color:var(--surface);font-weight:800;margin-top:6px}
@@ -76,7 +76,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .tile b{display:block;font-size:15px;margin-bottom:4px}.tile span{font-size:12px;color:var(--muted)}
 .tile.pink{background:var(--surface3)}.tile.yellow{background:var(--line)}.tile.blue{background:var(--surface)}.tile.green{background:var(--surface2)}
 .gradStreak{background:var(--surface)}
-.gradVerse{background:linear-gradient(150deg,var(--ink),#7C5CFF,#7C5CFF);color:#FFF}
+.gradVerse{background:linear-gradient(150deg,var(--ink),#1F3D2B,#1F3D2B);color:#FFF}
 .devHero{background:linear-gradient(150deg,var(--surface) 0%,var(--surface2) 60%);border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 0}
 .continueCard{background:var(--surface)}
 .shareVibe{text-align:center}
@@ -89,7 +89,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .fHead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;color:var(--ink);padding:15px 16px;min-height:56px;cursor:pointer;text-align:left}
 .fHead b{font-size:16px;font-weight:900}
 .fHead small{color:var(--muted);font-size:12px;font-weight:700}
-.fHead .chev,.bookRow .chev{flex:0 0 auto;transition:transform .28s var(--ease);color:#7C5CFF;display:grid;place-items:center}
+.fHead .chev,.bookRow .chev{flex:0 0 auto;transition:transform .28s var(--ease);color:#1F3D2B;display:grid;place-items:center}
 .fHead .chev svg,.bookRow .chev svg{width:18px;height:18px;display:block}
 .open>.fHead .chev,.bookRow.open .chev{transform:rotate(180deg)}
 .fBody{border-top:1px solid var(--line);animation:folderIn .3s var(--ease) both}
@@ -101,16 +101,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .bookRow.sel{background:var(--interactive)}
 .bookRow:active{transform:scale(.99)}
 .bookCh{background:var(--surface2);border-top:1px solid var(--line);padding:12px 14px 14px;animation:folderIn .3s var(--ease) both}
-[data-theme="light"] .bookCh{background:rgba(124,92,255,.06)}
+[data-theme="light"] .bookCh{background:rgba(31,61,43,.06)}
 .chGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .chBtn{position:relative;background:var(--surface);border:1px solid var(--surface3);color:var(--ink);border-radius:12px;padding:10px 2px;font-weight:800;min-height:46px;cursor:pointer;animation:chIn .3s var(--ease) both}
 .chBtn:active{transform:scale(.94)}
-.chBtn.cur{background:linear-gradient(150deg,#7C5CFF,#7C5CFF);border-color:#7C5CFF;color:#fff;box-shadow:0 4px 12px rgba(124,92,255,.35)}
-.chBtn.lastRead::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#7C5CFF}
+.chBtn.cur{background:linear-gradient(150deg,#1F3D2B,#1F3D2B);border-color:#1F3D2B;color:#fff;box-shadow:0 4px 12px rgba(31,61,43,.35)}
+.chBtn.lastRead::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#1F3D2B}
 .chBtn.cur.lastRead::after{background:#fff}
 @keyframes folderIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes chIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.continuePill{display:none;width:100%;margin-top:12px;background:linear-gradient(150deg,#7C5CFF,#7C5CFF);border:0;color:#fff;border-radius:16px;padding:13px 16px;font-weight:900;font-size:14px;min-height:50px;cursor:pointer;text-align:left}
+.continuePill{display:none;width:100%;margin-top:12px;background:linear-gradient(150deg,#1F3D2B,#1F3D2B);border:0;color:#fff;border-radius:16px;padding:13px 16px;font-weight:900;font-size:14px;min-height:50px;cursor:pointer;text-align:left}
 .continuePill.show{display:block}
 .bookEmpty{display:none;text-align:center;color:var(--muted);padding:18px 8px;font-size:13px}
 .bookEmpty.show{display:block}
@@ -118,8 +118,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .chapterText{font-size:17px;line-height:1.8;color:var(--ink)}
 .chapterText p{margin:0 0 12px}
 .chapterText .vn{font-size:12px;font-weight:800;color:var(--blue);margin-right:8px}
-.chapterText p.selVerse,.chapterText p.verse-selected{background:rgba(124,92,255,.14);box-shadow:inset 0 0 0 1px var(--blue)}
-.verse.tapped{background:rgba(124,92,255,.14)}
+.chapterText p.selVerse,.chapterText p.verse-selected{background:rgba(31,61,43,.14);box-shadow:inset 0 0 0 1px var(--blue)}
+.verse.tapped{background:rgba(31,61,43,.14)}
 .transItem{display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--surface3);color:var(--ink);border-radius:14px;padding:12px 14px;margin:6px 0;width:100%;text-align:left}
 .transItem.sel{background:var(--interactive);border-color:var(--blue)}
 .transItem small{color:var(--muted)}
@@ -136,14 +136,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .navBtn{flex:1 1 0;border:0;background:transparent;color:rgba(28,28,28,.55);font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;min-height:48px;position:relative;cursor:pointer}
 .navBtn .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:0 0 44px;transition:transform .28s cubic-bezier(.34,1.45,.64,1),background .25s,box-shadow .25s,color .25s}
 .navBtn .ic svg{width:24px;height:24px;display:block;flex:0 0 24px}
-.navBtn.active .ic{background:linear-gradient(150deg,#7C5CFF,#7C5CFF);color:#fff;box-shadow:0 6px 16px rgba(124,92,255,.38);transform:scale(1.06)}
+.navBtn.active .ic{background:linear-gradient(150deg,#1F3D2B,#1F3D2B);color:#fff;box-shadow:0 6px 16px rgba(31,61,43,.38);transform:scale(1.06)}
 .navBtn .lbl{font-size:10px;line-height:1;color:rgba(28,28,28,.55);font-weight:700}
-.navBtn.active .lbl{color:#7C5CFF;font-weight:900}
-.navBtn.center .ic{background:linear-gradient(150deg,#7C5CFF,#7C5CFF);color:#fff;border-radius:13px;box-shadow:0 6px 16px rgba(124,92,255,.38)}
+.navBtn.active .lbl{color:#1F3D2B;font-weight:900}
+.navBtn.center .ic{background:linear-gradient(150deg,#1F3D2B,#1F3D2B);color:#fff;border-radius:13px;box-shadow:0 6px 16px rgba(31,61,43,.38)}
 .navBtn.center .ic svg{width:24px;height:24px}
 .navBtn.center .lbl{color:rgba(28,28,28,.55)}
-.navBtn.center.active .lbl,.navBtn.center .lbl{color:#7C5CFF}
-.navBtn::after{content:"";position:absolute;left:32%;right:32%;bottom:4px;height:3px;background:#7C5CFF;border-radius:999px;opacity:0;transform:scaleX(.4);transition:opacity .2s,transform .28s cubic-bezier(.34,1.45,.64,1)}
+.navBtn.center.active .lbl,.navBtn.center .lbl{color:#1F3D2B}
+.navBtn::after{content:"";position:absolute;left:32%;right:32%;bottom:4px;height:3px;background:#1F3D2B;border-radius:999px;opacity:0;transform:scaleX(.4);transition:opacity .2s,transform .28s cubic-bezier(.34,1.45,.64,1)}
 .navBtn.active::after{opacity:1;transform:scaleX(1)}
 .navBtn:active .ic{transform:scale(.94)}
 .navBtn.center:active .ic svg{transform:rotate(90deg)}
@@ -151,8 +151,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 body[data-theme="light"] .nav{background:var(--glass);border-color:var(--line)}
 body[data-theme="light"] .navBtn{color:#AAAAAA}
 body[data-theme="light"] .navBtn .lbl{color:#AAAAAA}
-body[data-theme="light"] .navBtn.active .lbl{color:#7C5CFF}
-body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
+body[data-theme="light"] .navBtn.active .lbl{color:#1F3D2B}
+body[data-theme="light"] .navBtn.center .lbl{color:#1F3D2B}
 @media(prefers-reduced-motion:reduce){.navBtn .ic,.navBtn::after,.navBtn.center .ic svg{transition:none;transform:none}}
 .view{transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .view:not(.active){opacity:0;transform:translateX(16px);pointer-events:none}
@@ -263,7 +263,7 @@ body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
 .moodRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .moodBtn{flex:1 1 30%;min-height:44px;border-radius:999px;border:1px solid var(--surface3);background:var(--surface2);color:var(--ink);font-weight:800}
 .moodBtn.sel{background:var(--blue);color:var(--surface);border-color:var(--blue)}
-.moodSugg{display:none;margin-top:12px;background:rgba(124,92,255,.08);border:1px solid rgba(124,92,255,.25);border-radius:18px;padding:14px;color:var(--ink)}
+.moodSugg{display:none;margin-top:12px;background:rgba(31,61,43,.08);border:1px solid rgba(31,61,43,.25);border-radius:18px;padding:14px;color:var(--ink)}
 .moodSugg.show{display:block}
 .noticeRow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin:8px 0;color:var(--ink)}
 .blackTile{width:44px;height:44px;border-radius:14px;background:var(--surface3);display:grid;place-items:center;color:var(--blue);flex-shrink:0;font-weight:900}
@@ -279,12 +279,12 @@ body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
 }
 
 /* ===== APPLE MODERN DESIGN SYSTEM (Rooted v1.5) =====
-   Apple Modern: Accent #7C5CFF / Ink var(--ink) / var(--ink) / Muted #AAAAAA / Border var(--line) / Surfaces var(--surface) var(--surface2) var(--surface3) / Bg var(--bg)
-   Apple Modern: bg var(--bg) surface var(--surface) variant var(--surface2)/var(--surface3) ink var(--ink)/var(--ink) muted #AAAAAA accent #7C5CFF border var(--line)
+   Apple Modern: Accent #1F3D2B / Ink var(--ink) / var(--ink) / Muted #AAAAAA / Border var(--line) / Surfaces var(--surface) var(--surface2) var(--surface3) / Bg var(--bg)
+   Apple Modern: bg var(--bg) surface var(--surface) variant var(--surface2)/var(--surface3) ink var(--ink)/var(--ink) muted #AAAAAA accent #1F3D2B border var(--line)
    Motion: Vetro MotionTokens standard (0.825/130.5), press (0.6/987), hero (0.70/157.9), modal (0.86/93.5)
 */
 :root{
---vetro-brand:#7C5CFF;--vetro-bright:#7C5CFF;--vetro-deep:var(--ink);--vetro-green:#7C5CFF;--vetro-sand:var(--line);
+--vetro-brand:#1F3D2B;--vetro-bright:#1F3D2B;--vetro-deep:var(--ink);--vetro-green:#1F3D2B;--vetro-sand:var(--line);
 --vetro-gray:#AAAAAA;--vetro-lightgray:#AAAAAA;--vetro-darkgray:var(--surface2);
 --vetro-bg:var(--bg);--vetro-surface:var(--surface);--vetro-variant:var(--surface2);
 --vetro-ink:var(--ink);--vetro-muted:rgba(29,29,31,.62);--vetro-line:var(--line);
@@ -297,9 +297,9 @@ body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
 body[data-theme="light"] .card.glass,body[data-theme="light"] .sheet{background:rgba(255,255,255,.78);border:1px solid var(--line)}
 /* Icon well — Vetro squircle 32dp radius 9dp */
 .iconWell{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;background:var(--surface3);color:var(--ink)}
-.iconWell.orange{background:#7C5CFF;color:#fff}
-.iconWell.bright{background:#7C5CFF;color:#fff}
-.iconWell.green{background:#7C5CFF;color:#fff}
+.iconWell.orange{background:#1F3D2B;color:#fff}
+.iconWell.bright{background:#1F3D2B;color:#fff}
+.iconWell.green{background:#1F3D2B;color:#fff}
 .iconWell.deep{background:var(--ink);color:#fff}
 .iconWell.sand{background:var(--line);color:var(--ink)}
 body[data-theme="light"] .iconWell{background:var(--surface2);color:var(--ink)}
@@ -314,7 +314,7 @@ body[data-theme="light"] .iconWell.orange,body[data-theme="light"] .iconWell.bri
 .btn:active,button:active{transform:scale(.96)}
 .navBtn .ic{transition:transform .28s var(--vetro-press),background .25s var(--vetro-standard),box-shadow .25s var(--vetro-standard)}
 /* Verse hero brand gradient */
-.orangeQuote{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important}
+.orangeQuote{background:linear-gradient(135deg,#1F3D2B,#E07A5F)!important}
 /* Splash wordmark like Vetro Asgrike */
 .brand .logo,.logo{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.02em}
 /* Frosted nav stronger */
@@ -327,15 +327,15 @@ body[data-theme="light"] .home-hero{background:linear-gradient(145deg,var(--surf
 body[data-theme="light"] .home-hero h1,body[data-theme="light"] .home-hero .sub{color:var(--ink)}
 body[data-theme="light"] .btnGhost{border-color:var(--line)}
 
-.qaBtn .qaIc{border-radius:9px!important;width:32px!important;height:32px!important;background:#7C5CFF!important;color:#fff!important}
-.chip.sel{background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fff!important}
-.chBtn.cur{background:#7C5CFF!important;color:#fff!important}
-.bar{background:#7C5CFF!important}
+.qaBtn .qaIc{border-radius:9px!important;width:32px!important;height:32px!important;background:#1F3D2B!important;color:#fff!important}
+.chip.sel{background:#1F3D2B!important;border-color:#1F3D2B!important;color:#fff!important}
+.chBtn.cur{background:#1F3D2B!important;color:#fff!important}
+.bar{background:#1F3D2B!important}
 /* QA squircle */
 
 /* Uiverse wrap_card (ilkhoeri) — adapted to Rooted Apple Modern palette */
 .wrap_card{position:relative;display:flex;gap:10px;justify-content:center;margin:16px 0 6px;padding:6px 0 2px}
-.wrap_card .card{position:relative;flex:1 1 0;max-width:112px;min-height:118px;margin:0;padding:14px 8px 10px;border-radius:22px;background:var(--glass);border:1px solid rgba(124,92,255,.28);box-shadow:0 10px 24px rgba(29,29,31,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);color:var(--ink);cursor:pointer;animation:wrapFloat 4.2s ease-in-out infinite;transition:transform .18s var(--spring),border-color .2s}
+.wrap_card .card{position:relative;flex:1 1 0;max-width:112px;min-height:118px;margin:0;padding:14px 8px 10px;border-radius:22px;background:var(--glass);border:1px solid rgba(31,61,43,.28);box-shadow:0 10px 24px rgba(29,29,31,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);color:var(--ink);cursor:pointer;animation:wrapFloat 4.2s ease-in-out infinite;transition:transform .18s var(--spring),border-color .2s}
 .view.active .wrap_card .card{animation:wrapFloat 4.2s ease-in-out infinite}
 .wrap_card .card:nth-child(2){animation-delay:.7s}
 .wrap_card .card:nth-child(3){animation-delay:1.4s}
@@ -343,15 +343,15 @@ body[data-theme="light"] .btnGhost{border-color:var(--line)}
 .wrap_card .card:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
 .wrap_card .content{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:86px;justify-content:flex-start}
 .wrap_card .content span{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.wrap_card .icon{width:48px;height:48px;flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(124,92,255,.28))}
+.wrap_card .icon{width:48px;height:48px;flex-shrink:0;filter:drop-shadow(0 6px 14px rgba(31,61,43,.28))}
 .wrap_card .wrap-sub{font-size:10px;line-height:1.3;color:var(--muted);font-weight:700;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wrap_card .lines{position:absolute;left:18%;right:18%;top:50%;height:2px;z-index:-1;pointer-events:none}
-.wrap_card .line{position:absolute;left:0;right:0;top:0;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(124,92,255,.55),rgba(29,29,31,.45),transparent);animation:wrapLine 3s ease-in-out infinite}
+.wrap_card .line{position:absolute;left:0;right:0;top:0;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(31,61,43,.55),rgba(29,29,31,.45),transparent);animation:wrapLine 3s ease-in-out infinite}
 .wrap_card .line:nth-child(2){animation-delay:1.5s;opacity:.6}
 @keyframes wrapFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes wrapLine{0%,100%{opacity:.25;transform:scaleX(.72)}50%{opacity:1;transform:scaleX(1)}}
 @media (prefers-reduced-motion: reduce){.wrap_card .card,.wrap_card .line{animation:none}}
-[data-theme="light"] .wrap_card .card{background:var(--glass);border-color:rgba(124,92,255,.3)}
+[data-theme="light"] .wrap_card .card{background:var(--glass);border-color:rgba(31,61,43,.3)}
 
 /* ===== REAL STARTUP FLOW (v1 beta) ===== */
 #stepSplash,#stepWelcome,#stepSignup,#stepLogin{display:none;min-height:100vh;padding:22px 20px 40px;max-width:560px;margin:0 auto;flex-direction:column}
@@ -361,23 +361,23 @@ body[data-theme="light"] .btnGhost{border-color:var(--line)}
 .backCircle{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;display:grid;place-items:center;flex:none}
 .backCircle:active{transform:scale(.94)}
 .splashWrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px 10px}
-.splashLogo{width:120px;height:120px;border-radius:32px;background:linear-gradient(145deg,#7C5CFF,#FF6B8B);display:grid;place-items:center;box-shadow:0 18px 40px rgba(124,92,255,.35);animation:floatY 3s ease-in-out infinite}
+.splashLogo{width:120px;height:120px;border-radius:32px;background:linear-gradient(145deg,#1F3D2B,#E07A5F);display:grid;place-items:center;box-shadow:0 18px 40px rgba(31,61,43,.35);animation:floatY 3s ease-in-out infinite}
 .splashWord{font-size:42px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
 .splashSub{color:var(--muted);font-weight:700;font-size:14px}
 .splashBar{width:180px;height:8px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:18px}
-.splashBar i{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,#7C5CFF,#FF6B8B);animation:shimmer 1.1s ease-in-out infinite}
+.splashBar i{display:block;height:100%;width:40%;border-radius:999px;background:linear-gradient(90deg,#1F3D2B,#E07A5F);animation:shimmer 1.1s ease-in-out infinite}
 @keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .welcomeHero{border-radius:28px;padding:28px 22px;background:linear-gradient(150deg,#FFF0E3,#FFE3EE);border:1px solid var(--line);margin:10px 0 18px;position:relative;overflow:hidden}
 [data-theme="dark"] .welcomeHero{background:linear-gradient(150deg,#211C30,#2A2345)}
-.welcomeLogo{width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#7C5CFF,#FF6B8B);display:grid;place-items:center;margin-bottom:14px}
+.welcomeLogo{width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,#1F3D2B,#E07A5F);display:grid;place-items:center;margin-bottom:14px}
 .homeMoodCard{margin-top:12px}
 .homeMoodRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .homeMoodBtn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px;min-height:44px}
-.homeMoodBtn.sel{background:linear-gradient(135deg,#7C5CFF,#FF6B8B);color:#fff;border-color:transparent}
+.homeMoodBtn.sel{background:linear-gradient(135deg,#1F3D2B,#E07A5F);color:#fff;border-color:transparent}
 .guestBanner{border-radius:20px;padding:16px;background:var(--surface);border:1px solid var(--line);margin:10px 0;display:none}
 .guestBanner.show{display:block}
-.primaryGrad{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;color:#fff!important;border-color:transparent!important}
+.primaryGrad{background:linear-gradient(135deg,#1F3D2B,#E07A5F)!important;color:#fff!important;border-color:transparent!important}
 
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -387,10 +387,10 @@ body[data-theme="light"] .btnGhost{border-color:var(--line)}
 :root,[data-theme="light"]{
 --bg:#FFF8F0;--surface:#FFFFFF;--surface2:#FFF0E3;--surface3:#FFE2CC;--interactive:#FFF0E3;--line:#F3DFCF;
 --ink:#2A1F3D;--muted:rgba(42,31,61,.62);--grey:#9A8FA8;--black:#2A1F3D;
---blue:#7C5CFF;--blue2:#7C5CFF;--accent:#7C5CFF;--accent2:#FF6B8B;--sunset:#FF8A3D;--sunset2:#FF6B8B;--sunset3:#FFC93D;--lime:#2BD9A0;
---plum:#7C5CFF;--magenta:#FF6B8B;--gold:#FFC93D;--gold2:#FF8A3D;--nav-active:#7C5CFF;--nav-bg:#FFFFFF;
---glass:rgba(255,255,255,.86);--shadow:0 10px 0 -4px rgba(124,92,255,.10),0 14px 30px -12px rgba(42,31,61,.22);
---grad:linear-gradient(135deg,#7C5CFF 0%,#FF6B8B 60%,#FF8A3D 100%);
+--blue:#1F3D2B;--blue2:#1F3D2B;--accent:#1F3D2B;--accent2:#E07A5F;--sunset:#FF8A3D;--sunset2:#E07A5F;--sunset3:#FFC93D;--lime:#2BD9A0;
+--plum:#1F3D2B;--magenta:#E07A5F;--gold:#FFC93D;--gold2:#FF8A3D;--nav-active:#1F3D2B;--nav-bg:#FFFFFF;
+--glass:rgba(255,255,255,.86);--shadow:0 10px 0 -4px rgba(31,61,43,.10),0 14px 30px -12px rgba(42,31,61,.22);
+--grad:linear-gradient(135deg,#1F3D2B 0%,#E07A5F 60%,#FF8A3D 100%);
 --font-body:"Nunito",system-ui,sans-serif;--font-head:"Fredoka","Nunito",system-ui,sans-serif;
 }
 [data-theme="dark"]{
@@ -419,14 +419,14 @@ h2{font-weight:600}
 .card.glass{background:var(--glass)!important}
 .gradStreak,.card.gradStreak{background:var(--grad)!important;border-color:transparent!important;color:#fff}
 .gradStreak *{color:#fff!important}
-.btn,.btnNavy{border-radius:999px!important;background:var(--grad)!important;border:0!important;color:#fff!important;font-weight:600;letter-spacing:.01em;box-shadow:0 6px 0 -1px rgba(124,92,255,.35),0 12px 24px -10px rgba(255,107,139,.6)!important;transition:transform .25s var(--spring),box-shadow .25s}
-.btn:active,.btnNavy:active{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 -1px rgba(124,92,255,.35)!important}
+.btn,.btnNavy{border-radius:999px!important;background:var(--grad)!important;border:0!important;color:#fff!important;font-weight:600;letter-spacing:.01em;box-shadow:0 6px 0 -1px rgba(31,61,43,.35),0 12px 24px -10px rgba(255,107,139,.6)!important;transition:transform .25s var(--spring),box-shadow .25s}
+.btn:active,.btnNavy:active{transform:translateY(3px) scale(.97);box-shadow:0 2px 0 -1px rgba(31,61,43,.35)!important}
 .btnGhost{border-radius:999px!important;background:var(--surface2)!important;color:var(--ink)!important;border:2px solid var(--line)!important;box-shadow:none!important;font-weight:600}
 .chip,.moodBtn,.themeChip{border-radius:999px;border:2px solid var(--line)!important;background:var(--surface2)!important;color:var(--ink)!important;font-weight:800;transition:transform .25s var(--spring),background .2s}
 .chip:active,.moodBtn:active{transform:scale(.9)}
 .chip.sel,.moodBtn.sel,.themeChip.sel{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;animation:pop .4s var(--spring)}
 input,textarea,select{background:var(--surface2)!important;color:var(--ink)!important;border:2px solid var(--line)!important;border-radius:18px!important;font-family:var(--font-body)}
-input:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 4px rgba(124,92,255,.2)}
+input:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box-shadow:0 0 0 4px rgba(31,61,43,.2)}
 .nav{background:var(--glass)!important;border:2px solid var(--line)!important;border-radius:32px!important;box-shadow:var(--shadow)!important}
 .navBtn{color:var(--grey)!important;transition:transform .3s var(--spring),color .2s}
 .navBtn.active{color:var(--nav-active)!important}
@@ -458,10 +458,10 @@ footer{color:var(--grey)}
 <style id="rooted-fix-5">
 /* ===== 5-fix pass: contrast, nav, fonts, polish ===== */
 /* 1. Verse contrast: rich gradient, white text legible in light + dark */
-.orangeQuote,#view-home .orangeQuote{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;color:#FFF!important}
+.orangeQuote,#view-home .orangeQuote{background:linear-gradient(135deg,#1F3D2B,#E07A5F)!important;color:#FFF!important}
 .orangeQuote .verse,.orangeQuote .ref,.orangeQuote .eyebrow{color:#FFF!important}
 .orangeQuote .verse{font-family:var(--font-body)!important}
-[data-theme="dark"] .orangeQuote,[data-theme="dark"] .orangeQuote .verse,[data-theme="dark"] .orangeQuote .ref{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;color:#FFF!important}
+[data-theme="dark"] .orangeQuote,[data-theme="dark"] .orangeQuote .verse,[data-theme="dark"] .orangeQuote .ref{background:linear-gradient(135deg,#1F3D2B,#E07A5F)!important;color:#FFF!important}
 /* 2. Dark nav contrast */
 [data-theme="dark"] .nav,[data-theme="dark"] .bNav{background:var(--glass)!important;border-color:var(--line)}
 [data-theme="dark"] .navBtn,[data-theme="dark"] .navBtn .lbl,[data-theme="dark"] .bNav .lbl{color:rgba(246,241,255,0.7)!important}
@@ -548,7 +548,7 @@ body:not(.auth-locked) #startup{display:none!important}
 @keyframes viewInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .view.active .card{animation:cardIn .45s var(--trans-ease) both}
 .nav{overflow:hidden}
-.navPill{position:absolute;top:10px;left:0;width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,#7C5CFF,#FF6B8B);opacity:0;transition:left .32s var(--trans-spring),opacity .2s;box-shadow:0 8px 18px rgba(124,92,255,.35);z-index:0;pointer-events:none}
+.navPill{position:absolute;top:10px;left:0;width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,#1F3D2B,#E07A5F);opacity:0;transition:left .32s var(--trans-spring),opacity .2s;box-shadow:0 8px 18px rgba(31,61,43,.35);z-index:0;pointer-events:none}
 .navBtn{position:relative;z-index:1}
 .navBtn.active .ic{animation:tabPop .38s var(--trans-spring)}
 @keyframes tabPop{0%{transform:scale(.82)}60%{transform:scale(1.14)}100%{transform:scale(1.06)}}
@@ -621,15 +621,15 @@ function _fbErr(code){
       <h1 style="font-size:30px;margin:0 0 6px;letter-spacing:-.02em">Welcome to Rooted</h1>
       <p style="margin:0;color:var(--muted);font-weight:700;line-height:1.5">Read the Bible. Grow daily. Small steps, rooted habits.</p>
     </div>
-    <button class="btn primaryGrad" style="width:100%;min-height:56px;font-size:16px" onclick="showSignup()">Create Account</button>
+    <div class="card" style="margin:14px 0;text-align:left"><div class="eyebrow">Your first verse — free, no account</div><div class="verse" id="welcomeVerse" style="font-size:15px;margin-top:6px">&quot;Your word is a lamp for my feet, a light on my path.&quot;</div><div class="ref">Psalm 119:105</div><p class="sub" style="font-size:12px;margin:8px 0 0">2 mins/day · 7 days ready · start at 20%, not 0</p></div><button class="btn btnNavy" style="width:100%;min-height:56px;font-size:16px" onclick="showOnboard(true)">Continue — show my verse →</button>
     <button class="btn btnGhost" style="width:100%;min-height:56px;margin-top:12px" onclick="showLogin()">I already have an account</button>
     <button class="linkBtn" style="margin-top:16px;min-height:48px" onclick="continueGuest()">Continue as guest</button>
     <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:auto;padding-top:18px">Free Firebase backend — accounts save in the cloud when configured.</p>
   </div>
 </div>
 <div id="stepSignup"><div class="authShell"><div class="authHead"><button class="backCircle" onclick="showWelcome()" aria-label="Back">←</button><div style="flex:1"><div class="script logo" style="font-size:26px;color:var(--blue2)">Rooted</div></div><button class="themeBtn" id="themeToggleSignup" aria-label="Toggle dark mode" onclick="if(window._rootedToggleTheme)window._rootedToggleTheme()"><span class="sun">☀️</span><span class="moon">🌙</span></button></div><div class="authForm" id="formUp">
-      <h1 style="font-size:24px;margin:0 0 4px">Join Rooted</h1>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 2px;font-weight:700">Create your free account to start your journey.</p>
+      <h1 style="font-size:24px;margin:0 0 4px">Save your progress</h1>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 2px;font-weight:700">Your verse + 7-day plan are ready. Create a free account only to keep name/streak on this device.</p>
       <label class="fLabel" for="upName">Full name</label>
       <div class="fieldWrap"><input type="text" id="upName" placeholder="Full name" autocomplete="name"/></div>
       <p class="errMsg" id="errUpName"></p>
@@ -647,7 +647,7 @@ function _fbErr(code){
       <p class="errMsg" id="errUpTerms"></p>
       <button class="btn btnNavy" id="signUpBtn" style="width:100%;min-height:52px;margin-top:14px" onclick="doSignUp()" disabled>Create account</button>
       <div class="divider">or continue with</div>
-      <button class="googleBtn" id="googleUp" onclick="googleAuth('up')"><span style="font-weight:900;font-size:16px;color:#7C5CFF">G</span> Continue with Google</button>
+      <button class="googleBtn" id="googleUp" onclick="googleAuth('up')"><span style="font-weight:900;font-size:16px;color:#1F3D2B">G</span> Continue with Google</button>
       <p style="text-align:center;font-size:13px;margin:14px 0 0">Already have an account? <button class="linkBtn" onclick="showLogin()">Log in</button></p>
     </div></div></div>
 <div id="stepLogin"><div class="authShell"><div class="authHead"><button class="backCircle" onclick="showWelcome()" aria-label="Back">←</button><div style="flex:1"><div class="script logo" style="font-size:26px;color:var(--blue2)">Rooted</div></div><button class="themeBtn" id="themeToggleLogin" aria-label="Toggle dark mode" onclick="if(window._rootedToggleTheme)window._rootedToggleTheme()"><span class="sun">☀️</span><span class="moon">🌙</span></button></div><div class="authForm show" id="formIn">
@@ -657,10 +657,10 @@ function _fbErr(code){
       <div style="text-align:right"><button class="linkBtn" onclick="forgotPw()">Forgot password?</button></div>
       <button class="btn btnNavy" id="getStarted" style="width:100%;min-height:52px" onclick="doSignIn()">Sign In</button>
       <div class="divider">or continue with</div>
-      <button class="googleBtn" id="googleIn" onclick="googleAuth('in')"><span style="font-weight:900;font-size:16px;color:#7C5CFF">G</span> Continue with Google</button>
+      <button class="googleBtn" id="googleIn" onclick="googleAuth('in')"><span style="font-weight:900;font-size:16px;color:#1F3D2B">G</span> Continue with Google</button>
       <p style="text-align:center;font-size:13px;margin:14px 0 0">New here? <button class="linkBtn" onclick="showSignup()">Create account</button></p>
     </div></div></div>
-<div id="stepAuth" class="showAuth" style="display:none!important"><svg class="sunrise" viewBox="0 0 88 88" aria-hidden="true"><g class="rays" stroke="#7C5CFF" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="44" y1="8" x2="44" y2="18"/><line x1="44" y1="70" x2="44" y2="80"/><line x1="8" y1="44" x2="18" y2="44"/><line x1="70" y1="44" x2="80" y2="44"/><line x1="18" y1="18" x2="25" y2="25"/><line x1="63" y1="63" x2="70" y2="70"/><line x1="70" y1="18" x2="63" y2="25"/><line x1="25" y1="63" x2="18" y2="70"/></g><circle cx="44" cy="44" r="16" fill="#7C5CFF" stroke="#7C5CFF" stroke-width="3"/><g fill="#fff"><ellipse class="cloud1" cx="22" cy="62" rx="14" ry="7"/><ellipse class="cloud2" cx="66" cy="64" rx="16" ry="8"/></g></svg>
+<div id="stepAuth" class="showAuth" style="display:none!important"><svg class="sunrise" viewBox="0 0 88 88" aria-hidden="true"><g class="rays" stroke="#1F3D2B" stroke-width="3" stroke-linecap="round" opacity=".7"><line x1="44" y1="8" x2="44" y2="18"/><line x1="44" y1="70" x2="44" y2="80"/><line x1="8" y1="44" x2="18" y2="44"/><line x1="70" y1="44" x2="80" y2="44"/><line x1="18" y1="18" x2="25" y2="25"/><line x1="63" y1="63" x2="70" y2="70"/><line x1="70" y1="18" x2="63" y2="25"/><line x1="25" y1="63" x2="18" y2="70"/></g><circle cx="44" cy="44" r="16" fill="#1F3D2B" stroke="#1F3D2B" stroke-width="3"/><g fill="#fff"><ellipse class="cloud1" cx="22" cy="62" rx="14" ry="7"/><ellipse class="cloud2" cx="66" cy="64" rx="16" ry="8"/></g></svg>
   <div class="startCard">
     <div style="text-align:center">
       <div class="script logo" style="font-size:36px;color:var(--blue2)">Rooted</div>
@@ -679,10 +679,10 @@ function _fbErr(code){
 <div id="stepMood" class="show" style="display:none!important">
   <div class="faceCluster" id="faceCluster">
     <button class="faceBtn" data-mood="Happy" style="left:-8px;top:34px;background:#FFD93D;color:#FFD93D;animation-delay:.02s" aria-label="Happy"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#FFD93D"/><circle cx="34" cy="38" r="7" fill="#fff"/><circle cx="62" cy="38" r="7" fill="#fff"/><circle cx="36" cy="40" r="4" fill="#111"/><circle cx="60" cy="40" r="4" fill="#111"/><path d="M28 56 Q48 74 68 56 L66 62 Q48 74 30 62Z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M34 58 Q48 68 62 58 L60 62 Q48 70 36 62Z" fill="#E86A5A"/><path d="M30 58 Q48 72 66 58 Q48 66 30 58" fill="#fff"/></svg></button>
-    <button class="faceBtn" data-mood="Angry" style="left:116px;top:0px;width:110px;height:110px;background:#7C5CFF;color:#7C5CFF;animation-delay:.08s" aria-label="Angry"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="55" fill="#7C5CFF"/><circle cx="40" cy="44" r="8" fill="#fff"/><circle cx="70" cy="44" r="8" fill="#fff"/><circle cx="43" cy="46" r="4.5" fill="#111"/><circle cx="67" cy="46" r="4.5" fill="#111"/><path d="M28 32 L46 40 M82 32 L64 40" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M38 74 Q55 66 72 74" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
+    <button class="faceBtn" data-mood="Angry" style="left:116px;top:0px;width:110px;height:110px;background:#E07A5F;color:#E07A5F;animation-delay:.08s" aria-label="Angry"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="55" fill="#E07A5F"/><circle cx="40" cy="44" r="8" fill="#fff"/><circle cx="70" cy="44" r="8" fill="#fff"/><circle cx="43" cy="46" r="4.5" fill="#111"/><circle cx="67" cy="46" r="4.5" fill="#111"/><path d="M28 32 L46 40 M82 32 L64 40" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M38 74 Q55 66 72 74" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
     <button class="faceBtn" data-mood="Neutral" style="left:118px;top:96px;width:84px;height:84px;background:#AAAAAA;color:#AAAAAA;animation-delay:.14s" aria-label="Neutral"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="42" fill="#AAAAAA"/><circle cx="32" cy="34" r="4.5" fill="#111"/><circle cx="52" cy="34" r="4.5" fill="#111"/><path d="M30 54 H54" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></svg></button>
     <button class="faceBtn" data-mood="Calm" style="right:-10px;top:92px;width:110px;height:110px;background:#4CAF50;color:#4CAF50;animation-delay:.2s" aria-label="Calm"><svg width="110" height="110" viewBox="0 0 110 110"><circle cx="55" cy="55" r="55" fill="#4CAF50"/><path d="M30 46 Q40 38 50 46 M60 46 Q70 38 80 46" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M38 64 Q55 78 72 64" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg></button>
-    <button class="faceBtn" data-mood="Worried" style="left:22px;top:168px;width:88px;height:88px;background:#7C5CFF;color:#7C5CFF;animation-delay:.26s" aria-label="Worried"><svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="44" fill="#7C5CFF"/><circle cx="32" cy="36" r="7" fill="#fff"/><circle cx="56" cy="36" r="7" fill="#fff"/><circle cx="35" cy="38" r="4" fill="#111"/><circle cx="53" cy="38" r="4" fill="#111"/><path d="M24 24 Q32 18 40 21 M64 24 Q56 18 48 21" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="62" rx="9" ry="6" fill="#111"/></svg></button>
+    <button class="faceBtn" data-mood="Worried" style="left:22px;top:168px;width:88px;height:88px;background:#E07A5F;color:#E07A5F;animation-delay:.26s" aria-label="Worried"><svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="44" fill="#E07A5F"/><circle cx="32" cy="36" r="7" fill="#fff"/><circle cx="56" cy="36" r="7" fill="#fff"/><circle cx="35" cy="38" r="4" fill="#111"/><circle cx="53" cy="38" r="4" fill="#111"/><path d="M24 24 Q32 18 40 21 M64 24 Q56 18 48 21" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="62" rx="9" ry="6" fill="#111"/></svg></button>
   </div>
   <h1 class="moodTitle">How are you
 feeling today?</h1>
@@ -708,20 +708,38 @@ feeling today?</h1>
 </div>
 </div>
 
-<div id="onboard"><div class="onboardCard"><h2>How do you want to grow?</h2><div class="eyebrow" style="margin-top:10px">Focus</div><div class="moodRow"><button class="moodBtn" onclick="setFocus('Peace')">Peace</button><button class="moodBtn" onclick="setFocus('Faith')">Faith</button><button class="moodBtn" onclick="setFocus('Strength')">Strength</button><button class="moodBtn" onclick="setFocus('Hope')">Hope</button></div><div class="eyebrow" style="margin-top:10px">Reading style</div><div class="moodRow"><button class="moodBtn" onclick="setStyle('Short daily')">Short daily</button><button class="moodBtn" onclick="setStyle('Deep study')">Deep study</button><button class="moodBtn" onclick="setStyle('Verse a day')">Verse a day</button></div><button class="btn btnNavy" style="width:100%;margin-top:16px" onclick="finishOnboard()">Start reading</button><button class="skipLink" style="width:100%" onclick="finishOnboard()">Skip for now</button></div></div>
+<div id="onboard"><div class="onboardCard">
+  <h2>Make Rooted yours, Nezy — 30 seconds</h2>
+  <p class="sub" style="margin:4px 0 8px">We pre-picked what most teens choose. Just check it looks right — no filling forms.</p>
+  <div class="eyebrow" style="margin-top:10px">1 · Your name (pick yours)</div>
+  <input id="onboardName" placeholder="e.g. Nezy" style="margin-top:6px" value="Nezy" oninput="onboardNameInput()" />
+  <div class="eyebrow" style="margin-top:12px">2 · Focus — pre-picked for you</div>
+  <p class="sub" style="font-size:12px;margin:2px 0">Most pick Peace · <b>change only if it feels off</b></p>
+  <div class="moodRow" id="onboardFocusRow"><button class="moodBtn sel" onclick="setFocus('Peace',this)">Peace · most picked</button><button class="moodBtn" onclick="setFocus('Faith',this)">Faith</button><button class="moodBtn" onclick="setFocus('Strength',this)">Strength</button><button class="moodBtn" onclick="setFocus('Hope',this)">Hope</button></div>
+  <div class="eyebrow" style="margin-top:12px">3 · Reading style — 2 mins is enough</div>
+  <div class="moodRow" id="onboardStyleRow"><button class="moodBtn sel" onclick="setStyle('Short daily',this)">Short daily · 2 min</button><button class="moodBtn" onclick="setStyle('Deep study',this)">Deep study</button><button class="moodBtn" onclick="setStyle('Verse a day',this)">Verse a day</button></div>
+  <div class="eyebrow" style="margin-top:12px">4 · Bible translation — most read this</div>
+  <div class="moodRow"><button class="moodBtn sel" onclick="onboardTrans('WEB',this)">WEB · most popular</button><button class="moodBtn" onclick="onboardTrans('KJAV',this)">KJAV</button><button class="moodBtn" onclick="onboardTrans('BSB',this)">BSB</button></div>
+  <div class="eyebrow" style="margin-top:12px">5 · Daily goal — head start built in</div>
+  <div class="moodRow"><button class="moodBtn sel" onclick="onboardGoal(7,this)">7 days · recommended</button><button class="moodBtn" onclick="onboardGoal(3,this)">3 days · chill</button></div>
+  <div class="toggleRow" style="margin-top:10px"><b>Daily reminder · 08:00</b><div class="switch on" id="onboardRemSwitch" onclick="onboardRemToggle(this)"></div></div>
+  <button class="btn btnNavy" style="width:100%;margin-top:16px;min-height:54px" onclick="finishOnboard()">Continue — your 7 days are ready →</button>
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin:8px 0 0">Day 1 is already ticked for you — you start at 20%, not 0.</p>
+  <button class="skipLink" style="width:100%" onclick="finishOnboard()">Skip — use defaults</button>
+</div></div>
 <div class="app">
   <div class="top">
     <div class="brand"><div class="script logo">Rooted</div></div>
     <div style="display:flex;gap:8px;align-items:center">
       <button class="themeBtn" id="themeToggleRow" aria-label="Toggle dark mode"><span class="sun">☀️</span><span class="moon">🌙</span></button>
-      <div class="pill" id="progressPill">0%</div>
+      <div class="pill" id="progressPill">20% · head start</div>
       <div class="pill" id="streakPill"><span class="dot"></span><span id="streakPillText">Day 1</span></div>
     </div>
   </div>
 
   <div class="view active" id="view-home">
     <div class="home-hero">
-      <div style="display:flex;align-items:center;gap:12px"><div class="avatarCircle" id="avatarCircle">B</div><div style="flex:1"><div class="eyebrow" style="color:#AAAAAA">Today</div><h1 id="homeGreeting" style="margin:0">Hi, Bruh</h1></div><span style="font-size:28px">🔥</span></div>
+      <div style="display:flex;align-items:center;gap:12px"><div class="avatarCircle" id="avatarCircle">N</div><div style="flex:1"><div class="eyebrow" style="color:#AAAAAA">Today</div><h1 id="homeGreeting" style="margin:0">Hi, Nezy</h1></div><span style="font-size:28px">🔥</span></div>
 
 <div class="card homeMoodCard" id="homeMoodCard">
   <div class="eyebrow">HOW ARE YOU FEELING TODAY?</div>
@@ -733,12 +751,13 @@ feeling today?</h1>
     <button class="homeMoodBtn" data-hmood="Worried" onclick="selectHomeMood('Worried',this)">😟 Worried</button>
     <button class="homeMoodBtn" data-hmood="Angry" onclick="selectHomeMood('Angry',this)">😠 Angry</button>
   </div>
-  <button class="btn primaryGrad" id="homeMoodLog" style="width:100%;margin-top:12px;min-height:48px" onclick="logHomeMood()">Log Today Mood</button>
+  <div id="homeMoodResult" style="display:none;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:12px;animation:cardIn .35s var(--ease) both"></div><button class="btn btnNavy" id="homeMoodLog" style="width:100%;margin-top:12px;min-height:48px" onclick="logHomeMood()">Log Today Mood</button>
 </div>
 <div class="guestBanner" id="guestBanner">
+  <button class="linkBtn" style="display:block;margin:0 0 6px 6px;min-height:32px;font-size:12px" onclick="document.getElementById('guestBanner').style.display='none';toast('Okay — streak stays on this device only')">I'll risk it for now</button>
   <div style="display:flex;gap:12px;align-items:center">
     <div style="flex:1"><div style="font-weight:800">You're browsing as guest</div><div style="color:var(--muted);font-size:13px;margin-top:2px">Create a free account to save your name and progress on this device.</div></div>
-    <button class="btn primaryGrad" style="min-height:44px;padding:0 18px" onclick="showSignupFromHome()">Create account</button>
+    <button class="btn btnNavy" style="min-height:44px;padding:0 18px" onclick="showSignupFromHome()">Save my streak</button>
   </div>
 </div>
 
@@ -749,13 +768,13 @@ feeling today?</h1>
         
         <div style="flex:1">
           
-          <div style="font-weight:800;font-size:18px" id="streakHeadline">Keep going</div>
+          <div style="font-weight:800;font-size:18px" id="streakHeadline">Keep going</div><div id="streakRisk" style="display:none;background:#FDECEA;border:1px solid #E07A5F;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.5"></div><div style="font-size:12px;color:var(--muted);margin-top:6px" id="anchorLine">2 mins/day = rooted. 6 days left to finish your week.</div>
         </div>
       </div>
       <div class="calStrip" id="calStrip"></div>
       
-      <div class="metaRow"><span><b id="doneCount">0</b> of 7 done</span><span id="dayPct">0%</span></div>
-      <div class="barWrap"><div class="bar" id="dayBar"></div></div>
+      <div class="metaRow"><span><b id="doneCount">1</b> of 7 done · head start</span><span id="dayPct">20%</span></div>
+      <div class="barWrap"><div class="bar" id="dayBar" style="width:20%"></div></div>
       <button class="btn btnNavy" id="checkinBtn" style="width:100%;margin-top:8px" onclick="toggleCheckin()">Check in today</button>
     </div>
 
@@ -764,12 +783,12 @@ feeling today?</h1>
       <div class="eyebrow">TODAY'S VERSE ✦</div>
       <div class="verse" id="verseText">—</div>
       <div class="ref" id="verseRef">—</div><div class="chipRow" id="themeRow">
-        <button class="chip themeChip sel" data-theme="All"><i style="background:#7C5CFF"></i>All</button>
-        <button class="chip themeChip" data-theme="Peace"><i style="background:#7C5CFF"></i>Peace</button>
-        <button class="chip themeChip" data-theme="Strength"><i style="background:#7C5CFF"></i>Strength</button>
-        <button class="chip themeChip" data-theme="Hope"><i style="background:#7C5CFF"></i>Hope</button>
-        <button class="chip themeChip" data-theme="Love"><i style="background:#7C5CFF"></i>Love</button>
-        <button class="chip themeChip" data-theme="Faith"><i style="background:#7C5CFF"></i>Faith</button>
+        <button class="chip themeChip sel" data-theme="All"><i style="background:#1F3D2B"></i>All</button>
+        <button class="chip themeChip" data-theme="Peace"><i style="background:#1F3D2B"></i>Peace</button>
+        <button class="chip themeChip" data-theme="Strength"><i style="background:#1F3D2B"></i>Strength</button>
+        <button class="chip themeChip" data-theme="Hope"><i style="background:#1F3D2B"></i>Hope</button>
+        <button class="chip themeChip" data-theme="Love"><i style="background:#1F3D2B"></i>Love</button>
+        <button class="chip themeChip" data-theme="Faith"><i style="background:#1F3D2B"></i>Faith</button>
       </div>
       <div class="row">
         <button class="btn btnNavy" id="newBtn">Another verse</button>
@@ -814,12 +833,12 @@ feeling today?</h1>
   <svg style="visibility: hidden; width: 0; height: 0; position:absolute" aria-hidden="true">
     <defs>
       <linearGradient id="gradient-full" x1="0%" y1="0%" x2="120%" y2="120%">
-        <stop offset="0%" stop-color="#7C5CFF"></stop>
-        <stop offset="55%" stop-color="#7C5CFF"></stop>
+        <stop offset="0%" stop-color="#1F3D2B"></stop>
+        <stop offset="55%" stop-color="#1F3D2B"></stop>
         <stop offset="100%" stop-color="#1D1D1F"></stop>
       </linearGradient>
       <linearGradient id="gradient-half" x1="-50%" y1="-50%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#7C5CFF"></stop>
+        <stop offset="0%" stop-color="#1F3D2B"></stop>
         <stop offset="100%" stop-color="#daddd8"></stop>
       </linearGradient>
     </defs>
@@ -838,7 +857,7 @@ feeling today?</h1>
       <div style="text-align:center"><div class="cloudPair"><span style="width:62px;height:62px;background:#111;color:#FFD93D;border-radius:50%;display:grid;place-items:center;font-size:28px">☁️</span><span style="width:62px;height:62px;background:#FFD93D;border-radius:50%;display:grid;place-items:center;font-size:28px">😊</span></div>
       <h2 style="margin:6px 0">Congratulations!</h2>
       <p class="sub" style="margin:0 auto 12px">You reached a streak milestone! Keep going to the next level!</p>
-      <button class="btn btnNavy" style="width:100%;background:#7C5CFF!important;border-color:#7C5CFF!important;color:#fafaff!important" onclick="shareText('I hit a Rooted streak! Join me — Rooted v1.5')">Share with friends</button></div>
+      <button class="btn btnNavy" style="width:100%;background:#1F3D2B!important;border-color:#1F3D2B!important;color:#FFFBF2!important" onclick="shareText('I hit a Rooted streak! Join me — Rooted v1.5')">Share with friends</button></div>
     </div>
     <div class="sectionHead"><div class="eyebrow">DAILY DEVOTIONAL</div><button class="seeAll" onclick="go('devotional')">See All</button></div>
     <div class="card devCardMini" id="homeDevCard" onclick="go('devotional')">
@@ -955,21 +974,21 @@ feeling today?</h1>
   <div class="view" id="view-plan">
     <h1>My plan</h1>
     <div class="card">
-      <div class="metaRow"><span>Progress</span><span id="planPct">0%</span></div>
-      <div class="barWrap"><div class="bar" id="planBar"></div></div>
-      <div class="metaRow"><span id="planCount">0 of 7 done</span><button class="btn btnGhost" style="padding:6px 12px;font-size:12px;min-height:36px" onclick="resetPlan()">Reset</button></div>
+      <div class="metaRow"><span>Progress · Day 1 ready</span><span id="planPct">20%</span></div>
+      <div class="barWrap"><div class="bar" id="planBar" style="width:20%"></div></div><p class="sub" style="font-size:12px;margin:4px 0 0">Anchor: 20% = 1 day done. Remaining is just 2 mins × 6 days.</p>
+      <div class="metaRow"><span id="planCount">Day 1 ready — 20% to weekly</span><button class="btn btnGhost" style="padding:6px 12px;font-size:12px;min-height:36px" onclick="resetPlan()">I'll risk it — reset</button></div>
     </div>
     <div id="planList"></div>
   </div>
 
   <div class="view" id="view-profile">
     <div class="home-hero" style="text-align:center">
-      <div class="avatarCircle" id="profileAvatar" style="margin:0 auto 10px;width:74px;height:74px;font-size:26px">B</div>
-      <div id="profileName" style="font-weight:900;font-size:22px">Bruh</div>
+      <div class="avatarCircle" id="profileAvatar" style="margin:0 auto 10px;width:74px;height:74px;font-size:26px">N</div>
+      <div id="profileName" style="font-weight:900;font-size:22px">Nezy</div>
       <div id="profileEmail" style="font-size:13px;color:#AAAAAA">Guest</div>
       </div>
     <div class="card">
-      <div class="eyebrow">Your stats</div>
+      <div class="eyebrow">Your stats</div><p class="sub" style="font-size:12px;margin:2px 0 8px">Anchor: every verse = 2 mins rooted, not 2 hrs scrolling. You have banked 20% already.</p>
       <div class="statGrid">
         <div class="statBox"><b id="statRead">0</b><span>Chapters</span></div>
         <div class="statBox"><b id="statFav">0</b><span>Favorites</span></div>
@@ -994,8 +1013,8 @@ feeling today?</h1>
       <div class="eyebrow" style="margin-top:14px">Appearance</div>
       <div class="swatches">
         <div class="swatch sel" data-c="lime">V</div>
-        <div class="swatch" data-c="blue" style="background:#7C5CFF;color:var(--surface)">B</div>
-        <div class="swatch" data-c="peach" style="background:#7C5CFF;color:var(--surface)">P</div>
+        <div class="swatch" data-c="blue" style="background:#1F3D2B;color:var(--surface)">B</div>
+        <div class="swatch" data-c="peach" style="background:#1F3D2B;color:var(--surface)">P</div>
       </div>
       <div class="eyebrow" style="margin-top:14px">Personalization</div>
       <div class="eyebrow" style="margin-top:14px">Privacy &amp; About</div><p class="sub" style="font-size:13px">Focus: <span id="focusLbl">—</span> · Style: <span id="styleLbl">—</span></p><button class="btn btnGhost" onclick="showOnboard(true)">Change preferences</button><p class="sub" style="font-size:12px;margin-top:10px">On this device only.</p><p class="sub" style="margin-top:14px">Rooted v1.5 · Offline · No ads</p>
@@ -1324,21 +1343,32 @@ function streakCount(){
 }
 function updateProgress(){
  let done=state.plan.filter(Boolean).length;
- let pct=Math.round(done/7*100);
- document.getElementById('planPct').textContent=pct+'%';
+ let pct=done===0?20:Math.max(20,Math.round(done/7*100));
+ var pctLabel=done===0?'20% · head start':pct+'%';
+ document.getElementById('planPct').textContent=pctLabel;
  document.getElementById('planBar').style.width=pct+'%';
- document.getElementById('planCount').textContent=done+' of 7 done';
- document.getElementById('doneCount').textContent=done;
- document.getElementById('dayPct').textContent=pct+'%';
+ document.getElementById('planCount').textContent=done===0?'Day 1 ready — 20% to weekly':done+' of 7 done';
+ document.getElementById('doneCount').textContent=done===0?1:done;
+ document.getElementById('dayPct').textContent=pctLabel;
  document.getElementById('dayBar').style.width=pct+'%';
- document.getElementById('progressPill').textContent=pct+'%';
+ document.getElementById('progressPill').textContent=pctLabel;
  let streak=streakCount();
  document.getElementById('streakPillText').textContent='Day '+streak;
- document.querySelectorAll('#planList li').forEach((li,i)=>li.classList.toggle('done',state.plan[i]));
+ document.querySelectorAll('#planList li').forEach((li,i)=>li.classList.toggle('done', i===0&&done===0 ? true : state.plan[i]));
+ // Loss aversion: streak at risk if today not checked in
+ try{
+   var todayStr=new Date().toISOString().slice(0,10);
+   var checked=!!(state.checkins&&state.checkins[todayStr]);
+   var rk=document.getElementById('streakRisk'); var shk=document.getElementById('streakHeadline');
+   if(rk){ if(!checked){ rk.style.display='block'; rk.innerHTML='⚠️ <b>Streak at risk</b> — check in today or your Day '+streak+' resets tonight. Do not lose <b>Day '+streak+'</b>.'; } else { rk.style.display='none'; } }
+   if(shk && checked){ if(streak>=7)shk.textContent='Congratulations — 7-day hero!'; else if(streak>=3)shk.textContent=streak+'-day streak — amazing!'; else shk.textContent='Day '+streak+' — keep going'; }
+   var an=document.getElementById('anchorLine'); if(an){ var left=Math.max(0,7-(done===0?1:done)); an.textContent='2 mins/day = rooted. '+left+(left===1?' day':' days')+' left to finish your week.'; }
+   var cb=document.getElementById('checkinBtn'); if(cb) cb.textContent=checked?'Checked in today ✓':'Check in today';
+ }catch(e){}
  updateStats();
 }
 function updateStats(){
- let sp=document.getElementById('statPlan');if(sp)sp.textContent=Math.round(state.plan.filter(Boolean).length/7*100)+'%';
+ let sp=document.getElementById('statPlan');var _dc=state.plan.filter(Boolean).length;if(sp)sp.textContent=(_dc===0?20:Math.max(20,Math.round(_dc/7*100)))+'%';
  let sr=document.getElementById('statRead');if(sr)sr.textContent=state.readCount||0;
  let sf=document.getElementById('statFav');if(sf)sf.textContent=(state.favorites||[]).length;
  let sa=document.getElementById('statAmen');if(sa)sa.textContent=state.amens||0;
@@ -1357,12 +1387,12 @@ function isFav(){return state.favorites.includes(verses[verseIdx][1])}
 function toggleFav(){let ref=verses[verseIdx][1];let i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed from favorites')}else{state.favorites.push(ref);toast('Saved to favorites!')}save();renderVerse();renderFavorites();updateStats()}
 function renderFavorites(){
  let el=document.getElementById('favList');
- try{let m=document.getElementById('favListMe');if(m){if(!state.favorites.length){m.innerHTML='<p class="sub">No saved verses yet.</p>'}else{m.innerHTML=state.favorites.map(function(ref){var v=verses.find(function(x){return x[1]===ref});if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Nunito,system-ui,sans-serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#7C5CFF">★</span></div>';return '<div class="favItem"><b>'+ref+'</b></div>'}).join('')}}}catch(e){}
+ try{let m=document.getElementById('favListMe');if(m){if(!state.favorites.length){m.innerHTML='<p class="sub">No saved verses yet.</p>'}else{m.innerHTML=state.favorites.map(function(ref){var v=verses.find(function(x){return x[1]===ref});if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Nunito,system-ui,sans-serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#1F3D2B">★</span></div>';return '<div class="favItem"><b>'+ref+'</b></div>'}).join('')}}}catch(e){}
  if(!el)return;
  if(!state.favorites.length){el.innerHTML='<p class="sub">No favorites yet — tap Save on a verse to keep it here.</p>';return}
  el.innerHTML=state.favorites.map(ref=>{
    let v=verses.find(x=>x[1]===ref);
-   if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Nunito,system-ui,sans-serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#7C5CFF">★</span></div>';
+   if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Nunito,system-ui,sans-serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#1F3D2B">★</span></div>';
    return '<div class="favItem"><div><b>'+ref+'</b></div></div>';
  }).join('');
 }
@@ -1436,13 +1466,13 @@ document.getElementById('remSwitch').classList.toggle('on',!!(state.reminder&&st
 document.getElementById('remSwitch').addEventListener('click',e=>{state.reminder.on=!state.reminder.on;e.currentTarget.classList.toggle('on',state.reminder.on);save();toast(state.reminder.on?'Reminder on at '+(state.reminder.time||'08:00'):'Reminder off')});
 let rt=document.getElementById('reminderTime');if(rt){rt.value=state.reminder.time||'08:00';rt.addEventListener('change',()=>{state.reminder.time=rt.value;save();toast('Reminder set to '+rt.value)})}
 document.getElementById('bigSwitch').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');document.body.style.fontSize=e.currentTarget.classList.contains('on')?'17px':''});
-document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');let c=s.dataset.c;let r=document.documentElement.style;if(c==='lime'){r.setProperty('--lime','#7C5CFF');r.setProperty('--nav-bg','#fafaff');r.setProperty('--nav-active','#7C5CFF')}if(c==='blue'){r.setProperty('--lime','#7C5CFF');r.setProperty('--nav-bg','#fafaff');r.setProperty('--nav-active','#7C5CFF')}if(c==='peach'){r.setProperty('--lime','#7C5CFF');r.setProperty('--nav-bg','#fafaff');r.setProperty('--nav-active','#7C5CFF')}toast('Accent saved!')}));
+document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');let c=s.dataset.c;let r=document.documentElement.style;if(c==='lime'){r.setProperty('--lime','#1F3D2B');r.setProperty('--nav-bg','#FFFBF2');r.setProperty('--nav-active','#1F3D2B')}if(c==='blue'){r.setProperty('--lime','#1F3D2B');r.setProperty('--nav-bg','#FFFBF2');r.setProperty('--nav-active','#1F3D2B')}if(c==='peach'){r.setProperty('--lime','#1F3D2B');r.setProperty('--nav-bg','#FFFBF2');r.setProperty('--nav-active','#1F3D2B')}toast('Accent saved!')}));
 var selectedMood='';
 function selectMood(m){selectedMood=m;document.querySelectorAll('.faceBtn').forEach(function(b){var on=(b.dataset.mood===m);b.classList.toggle('sel',on);b.classList.toggle('dim',!on)});var btn=document.getElementById('logMoodBtn');btn.disabled=false;btn.classList.remove('pulse');void btn.offsetWidth;btn.classList.add('pulse')}
 document.querySelectorAll('.faceBtn').forEach(function(b){b.addEventListener('click',function(){selectMood(b.dataset.mood)})});
 function logMood(){if(!selectedMood){toast('Pick a face first');return}state.mood=selectedMood;state.moods.push({mood:selectedMood,date:new Date().toISOString(),at:Date.now()});save();try{setMood(selectedMood)}catch(e){}toast(selectedMood+' logged')}
 function backToMood(){document.getElementById('stepAuth').classList.remove('showAuth');document.getElementById('stepAuth').classList.remove('showMood');document.getElementById('stepMood').style.display='flex'}
-function refreshGreeting(){var g=document.getElementById('homeGreeting');if(!g)return;var n=state.userName||state.userEmail||(localStorage.getItem('rooted_guest')==='1'?'Guest':'Bruh');var first=(n+'').trim().split(' ')[0]||'Bruh';g.textContent='Hi, '+first;var ac=document.getElementById('avatarCircle');if(ac)ac.textContent=first.charAt(0).toUpperCase();var pa=document.getElementById('profileAvatar');if(pa)pa.textContent=first.charAt(0).toUpperCase();var pn=document.getElementById('profileName');if(pn)pn.textContent=first;var pe=document.getElementById('profileEmail');if(pe)pe.textContent=state.userEmail||'Guest · Local demo'}
+function refreshGreeting(){var g=document.getElementById('homeGreeting');if(!g)return;var n=state.userName||state.userEmail||(localStorage.getItem('rooted_guest')==='1'?'Guest':'Nezy');var first=(n+'').trim().split(' ')[0]||'Nezy';g.textContent='Hi, '+first;var ac=document.getElementById('avatarCircle');if(ac)ac.textContent=first.charAt(0).toUpperCase();var pa=document.getElementById('profileAvatar');if(pa)pa.textContent=first.charAt(0).toUpperCase();var pn=document.getElementById('profileName');if(pn)pn.textContent=first;var pe=document.getElementById('profileEmail');if(pe)pe.textContent=state.userEmail||'Guest · Local demo'}
 function startApp(name,email){if(name){state.userName=name;state.userEmail=email||state.userEmail;save()}if(!window.__verseShown){try{showVerse()}catch(e){}return}document.getElementById('startup').classList.remove('show');localStorage.setItem('rooted_started','1');refreshGreeting();try{_syncGuest()}catch(e){}}
 function switchAuthTab(m){var up=(m==='up');document.getElementById('authPill').classList.toggle('up',up);document.getElementById('tabIn').classList.toggle('sel',!up);document.getElementById('tabUp').classList.toggle('sel',up);document.getElementById('formIn').classList.toggle('show',!up);document.getElementById('formUp').classList.toggle('show',up)}
 function togglePw(id,btn){var i=document.getElementById(id);if(!i)return;i.type=(i.type==='password')?'text':'password';if(btn)btn.style.transform='translateY(-50%) scale(1.15)';setTimeout(function(){if(btn)btn.style.transform=''},150)}
@@ -1494,7 +1524,7 @@ var _tEl=document.getElementById('upTerms');if(_tEl)_tEl.addEventListener('chang
 ['inEmail','inPass'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();doSignIn()}})});
 _suPaint(false);
 function continueGuest(){try{localStorage.setItem('rooted_guest','1');}catch(e){}toast('Continuing as guest'); try{ if(typeof window.startApp==='function'){ startApp(state.userName||'Guest',state.userEmail||''); } else { showVerse(); } }catch(e){ try{ showVerse(); }catch(e2){ try{ _enterApp(); }catch(e3){} } }}
-function googleAuth(m){if(m==='up'){var un=document.getElementById('upName'),ue=document.getElementById('upEmail');var name=(un&&un.value||'').trim()||state.userName||'Bruh';var email=(ue&&ue.value||'').trim()||state.userEmail||'guest@rooted.local';var saved=null;try{saved=JSON.parse(localStorage.getItem('rooted_user')||'null')}catch(e){saved=null}if(saved&&saved.email&&email&&saved.email.toLowerCase()===email.toLowerCase()){toast('Account exists — log in');switchAuthTab('in');return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){localStorage.setItem('rooted_user',JSON.stringify({name:name,email:email,created:new Date().toISOString()}));startApp(name,email)},400);return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){startApp(state.userName||'Bruh',state.userEmail||'')},400)}
+function googleAuth(m){if(m==='up'){var un=document.getElementById('upName'),ue=document.getElementById('upEmail');var name=(un&&un.value||'').trim()||state.userName||'Nezy';var email=(ue&&ue.value||'').trim()||state.userEmail||'guest@rooted.local';var saved=null;try{saved=JSON.parse(localStorage.getItem('rooted_user')||'null')}catch(e){saved=null}if(saved&&saved.email&&email&&saved.email.toLowerCase()===email.toLowerCase()){toast('Account exists — log in');switchAuthTab('in');return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){localStorage.setItem('rooted_user',JSON.stringify({name:name,email:email,created:new Date().toISOString()}));startApp(name,email)},400);return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){startApp(state.userName||'Nezy',state.userEmail||'')},400)}
 function forgotPw(){var e=document.getElementById('inEmail');if(!e||!validEmail(e.value)){toast('Enter your email first');if(e)e.focus();return}if(firebaseReady){firebase.auth().sendPasswordResetEmail(e.value.trim()).then(function(){toast('Reset link sent to '+e.value.trim())}).catch(function(err){toast(_fbErr(err.code))});return}toast('Reset link sent to '+e.value)}
 
 
@@ -1519,7 +1549,9 @@ function backToMood(){ showWelcome(); }
 window.backToMood = backToMood;
 function switchAuthTab(m){ if(m==="up"){ showSignup(); } else { showLogin(); } }
 window.switchAuthTab = switchAuthTab;
-function selectHomeMood(m, btn){ _homeMood=m; document.querySelectorAll(".homeMoodBtn").forEach(function(b){ b.classList.toggle("sel", b.dataset.hmood===m); }); try{ setMood(m); }catch(e){} }
+function selectHomeMood(m, btn){ _homeMood=m; document.querySelectorAll(".homeMoodBtn").forEach(function(b){ b.classList.toggle("sel", b.dataset.hmood===m); });
+ var s=MOOD_MAP[m]; if(s){ var box=document.getElementById('homeMoodResult'); if(box){ box.style.display='block'; box.innerHTML='<b>'+m+' — '+s.ref+'</b><div style="font-family:Nunito,system-ui,sans-serif;margin:6px 0">&quot;'+s.verse+'&quot;</div><div style="font-size:13px">🙏 '+s.pray+'</div>'; } var lb=document.getElementById('homeMoodLog'); if(lb) lb.textContent='Log — '+(s.ref||''); }
+ try{ setMood(m); }catch(e){} }
 window.selectHomeMood = selectHomeMood;
 function logHomeMood(){ if(!_homeMood){ toast("Tap a mood first"); return; } state.mood=_homeMood; state.moods=state.moods||[]; state.moods.push({mood:_homeMood,date:new Date().toISOString(),at:Date.now()}); save(); try{ setMood(_homeMood); }catch(e){} toast(_homeMood+" logged"); }
 window.logHomeMood = logHomeMood;
@@ -1574,7 +1606,7 @@ renderVerse();openDev(0);updateProgress();
   var firedMilestones = {};
   function burst(x,y){
     try{
-      var colors=['#7C5CFF','#1D1D1F','#AAAAAA','#eef0f2','#fafaff'];
+      var colors=['#1F3D2B','#1D1D1F','#AAAAAA','#F3E9D8','#FFFBF2'];
       for(var i=0;i<10;i++){
         var d=document.createElement('div');
         d.className='confettiDot';
@@ -1674,13 +1706,19 @@ renderVerse();openDev(0);updateProgress();
 var selectedVerse=null;
 function tapVerse(el,idx){document.querySelectorAll('.chapterText p').forEach(function(p){p.classList.remove('selVerse')});el.classList.add('selVerse');selectedVerse=currentVerses[idx];var va=document.getElementById('verseActions');if(va)va.classList.add('show')}
 function verseAction(kind){if(!selectedVerse){toast('Tap a verse first');return}var ref=chRef(curBook,curCh)+' '+selectedVerse.n;var txt=ref+' ('+curTrans.short+'): '+selectedVerse.t;if(kind==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);toast('Verse copied')}else if(kind==='share'){shareText(txt+' - Rooted v1.5')}else if(kind==='save'){var i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed '+ref)}else{state.favorites.push(ref);toast('Saved '+ref)}save();renderFavorites();updateStats()}}
-var MOOD_MAP={Anxious:{ref:'Philippians 4:6-7',verse:'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.',pray:'Prayer: Give me your peace today, Lord.'},Grateful:{ref:'1 Thessalonians 5:18',verse:'Give thanks in all circumstances; for this is God\'s will for you in Christ Jesus.',pray:'Prayer: Thank you for today, Lord.'},Sad:{ref:'Psalm 34:18',verse:'The LORD is close to the brokenhearted and saves those who are crushed in spirit.',pray:'Prayer: Be close to me today, Lord.'},Hopeful:{ref:'Jeremiah 29:11',verse:'For I know the plans I have for you, declares the LORD, plans to give you hope and a future.',pray:'Prayer: Keep my hope in you, Lord.'},Lost:{ref:'Psalm 119:105',verse:'Your word is a lamp for my feet, a light on my path.',pray:'Prayer: Show me the next step, Lord.'},Strong:{ref:'Isaiah 40:31',verse:'But those who hope in the LORD will renew their strength.',pray:'Prayer: Renew my strength today, Lord.'}};
+var MOOD_MAP={Happy:{ref:'Philippians 4:4',verse:'Rejoice in the Lord always. I will say again, rejoice!',pray:'Prayer: Keep my joy in you today, Lord.'},Calm:{ref:'John 14:27',verse:'Peace I leave with you; my peace I give you.',pray:'Prayer: Keep me calm and trusting today, Lord.'},Neutral:{ref:'Lamentations 3:22-23',verse:'Because of the LORD\'s great love we are not consumed, for his compassions never fail.',pray:'Prayer: Stay with me in the ordinary today, Lord.'},Worried:{ref:'Philippians 4:6-7',verse:'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.',pray:'Prayer: Give me your peace today, Lord.'},Angry:{ref:'Ephesians 4:26-27',verse:'In your anger do not sin. Do not let the sun go down while you are still angry.',pray:'Prayer: Help me pause and respond with grace today, Lord.'},Anxious:{ref:'Philippians 4:6-7',verse:'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.',pray:'Prayer: Give me your peace today, Lord.'},Grateful:{ref:'1 Thessalonians 5:18',verse:'Give thanks in all circumstances; for this is God\'s will for you in Christ Jesus.',pray:'Prayer: Thank you for today, Lord.'},Sad:{ref:'Psalm 34:18',verse:'The LORD is close to the brokenhearted and saves those who are crushed in spirit.',pray:'Prayer: Be close to me today, Lord.'},Hopeful:{ref:'Jeremiah 29:11',verse:'For I know the plans I have for you, declares the LORD, plans to give you hope and a future.',pray:'Prayer: Keep my hope in you, Lord.'},Lost:{ref:'Psalm 119:105',verse:'Your word is a lamp for my feet, a light on my path.',pray:'Prayer: Show me the next step, Lord.'},Strong:{ref:'Isaiah 40:31',verse:'But those who hope in the LORD will renew their strength.',pray:'Prayer: Renew my strength today, Lord.'}};
 function setMood(m){state.mood=m;state.moodDate=new Date().toISOString().slice(0,10);save();document.querySelectorAll('.moodBtn[data-mood]').forEach(function(b){b.classList.toggle('sel',b.dataset.mood===m)});var s=MOOD_MAP[m];if(!s)return;var el=document.getElementById('moodSugg');el.innerHTML='<b>'+m+' — '+s.ref+'</b><div style="font-family:Nunito,system-ui,sans-serif;margin:6px 0">&quot;'+s.verse+'&quot;</div><div style="font-size:13px">'+s.pray+'</div><div class="row" style="margin-top:10px"><button class="btn btnNavy" data-v="devotional" onclick="go(this.dataset.v)">Open devotional</button><button class="btn btnGhost" data-mood="'+m+'" onclick="moodShare(this.dataset.mood)">Share</button></div>';el.classList.add('show')}
 function moodShare(m){var s=MOOD_MAP[m];if(s)shareText(s.ref+' - '+s.verse+' - Rooted')}
 function showOnboard(force){var o=document.getElementById('onboard');if(!o)return;if(force||!state.onboarded)o.classList.add('show')}
-function setFocus(f){state.focus=f;save();var l=document.getElementById('focusLbl');if(l)l.textContent=f;toast('Focus: '+f)}
-function setStyle(s){state.readingStyle=s;save();var l=document.getElementById('styleLbl');if(l)l.textContent=s;toast('Style: '+s)}
-function finishOnboard(){state.onboarded=true;save();var o=document.getElementById('onboard');if(o)o.classList.remove('show')}
+function setFocus(f,btn){state.focus=f;save();var l=document.getElementById('focusLbl');if(l)l.textContent=f;if(btn){document.querySelectorAll('#onboardFocusRow .moodBtn').forEach(function(b){b.classList.toggle('sel',b===btn)});} toast('Focus: '+f)}
+function setStyle(s,btn){state.readingStyle=s;save();var l=document.getElementById('styleLbl');if(l)l.textContent=s;if(btn){document.querySelectorAll('#onboardStyleRow .moodBtn').forEach(function(b){b.classList.toggle('sel',b===btn)});} toast('Style: '+s)}
+function onboardNameInput(){var v=document.getElementById('onboardName');if(v&&v.value.trim()){state.userName=v.value.trim();save();refreshGreeting();}}
+function onboardTrans(short,btn){var rows=[['ENGWEBP','WEB','World English Bible'],['eng_kjv','KJAV','King James (Authorized) Version'],['BSB','BSB','Berean Standard Bible']];var t=rows.find(function(r){return r[1]===short});if(t){curTrans={id:t[0],short:t[1],name:t[2]};state.translation={id:t[0],short:t[1],name:t[2]};save();try{initTransUI()}catch(e){}} if(btn){btn.parentElement.querySelectorAll('.moodBtn').forEach(function(b){b.classList.toggle('sel',b===btn)});} toast('Translation: '+short)}
+function onboardGoal(days,btn){state.dailyGoal=days;save(); if(btn){btn.parentElement.querySelectorAll('.moodBtn').forEach(function(b){b.classList.toggle('sel',b===btn)});} toast(days+'-day goal set')}
+function onboardRemToggle(el){el.classList.toggle('on');state.reminder=state.reminder||{on:true,time:'08:00'};state.reminder.on=el.classList.contains('on');save();}
+function finishOnboard(){var nm=document.getElementById('onboardName');if(nm&&nm.value.trim()){state.userName=nm.value.trim();save();} // goal gradient: tick day 1 for fresh users
+ if(!state.plan||!state.plan.some(Boolean)){state.plan=[true,false,false,false,false,false,false];save();}
+ state.onboarded=true;save();var o=document.getElementById('onboard');if(o)o.classList.remove('show');updateProgress();refreshGreeting();}
 function toggleDevDone(){var today=new Date().toISOString().slice(0,10);state.devDone[today]=!state.devDone[today];save();var b=document.getElementById('devDoneBtn');if(b)b.textContent=state.devDone[today]?'Devotional done ✓':'Mark devotional done';toast(state.devDone[today]?'Devotional complete!':'Marked not done');updateStats()}
 function addJournal(){var t=document.getElementById('journalTitle').value.trim();var x=document.getElementById('journalText').value.trim();if(!x&&!t){toast('Write something first');return}state.journal.unshift({title:t||'Reflection',text:x,date:new Date().toISOString().slice(0,10)});save();document.getElementById('journalTitle').value='';document.getElementById('journalText').value='';renderJournal();toast('Saved to journal')}
 function delJournal(i){if(!confirm('Delete this entry?'))return;state.journal.splice(i,1);save();renderJournal()}
@@ -1700,12 +1738,12 @@ document.addEventListener('DOMContentLoaded',function(){
   if(btn){btn.addEventListener('click',function(){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var r=btn.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-    var colors=['#7C5CFF','#7C5CFF','#7C5CFF','#7C5CFF','#7C5CFF'];
+    var colors=['#1F3D2B','#1F3D2B','#1F3D2B','#1F3D2B','#1F3D2B'];
     for(var i=0;i<14;i++){var d=document.createElement('span');d.className='celebrationDot';d.style.background=colors[i%colors.length];d.style.left=cx+'px';d.style.top=cy+'px';d.style.setProperty('--dx',((Math.random()*120)-60)+'px');d.style.setProperty('--dy',((-Math.random()*90)-10)+'px');document.body.appendChild(d);(function(el){setTimeout(function(){el.remove()},950)})(d)}
   })}
   // verse tap highlight (Motion highlight+expand pattern)
   var ct=document.getElementById('chapterText');
-  if(ct){ct.addEventListener('click',function(e){var p=e.target.closest('p,div');if(!p) return;ct.querySelectorAll('.verse-selected').forEach(function(x){x.classList.remove('verse-selected')});p.classList.add('verse-selected');p.style.background='rgba(124,92,255,.14)';setTimeout(function(){p.classList.remove('verse-selected');p.style.background=''},1800)})}
+  if(ct){ct.addEventListener('click',function(e){var p=e.target.closest('p,div');if(!p) return;ct.querySelectorAll('.verse-selected').forEach(function(x){x.classList.remove('verse-selected')});p.classList.add('verse-selected');p.style.background='rgba(31,61,43,.14)';setTimeout(function(){p.classList.remove('verse-selected');p.style.background=''},1800)})}
   // progress smooth: ensure bars animate on view switch
   document.querySelectorAll('.navBtn[data-view]').forEach(function(b){b.addEventListener('click',function(){requestAnimationFrame(function(){document.querySelectorAll('.pbar,.bar,.progress').forEach(function(el){el.style.transition='width .7s cubic-bezier(.25,.8,.25,1)'})})})})
 });
@@ -1806,7 +1844,7 @@ function renderHomeExtras(){
   try{
     var h=new Date().getHours();
     var greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-    var g=document.getElementById('homeGreeting'); if(g) g.textContent=greet+', '+(state.userName||'Bruh');
+    var g=document.getElementById('homeGreeting'); if(g) g.textContent=greet+', '+(state.userName||'Nezy');
     var d=document.getElementById('homeDevDate'); if(d) d.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
     var dl=document.getElementById('devDateLbl'); if(dl) dl.textContent=d.textContent;
     if(typeof devotions!=='undefined' && devotions.length){
