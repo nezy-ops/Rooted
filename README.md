@@ -39,3 +39,13 @@ daily verse, 5-minute devotional and small habits to stay rooted.
 ```
 
 CI: `.github/workflows/build-apk.yml` builds `assembleDebug` and publishes a Release asset on every push to `main`.
+
+## Firebase backend (free — do this once)
+
+Rooted can use Firebase Auth (Spark plan, no credit card, free) to keep logins in the cloud:
+
+1. Go to https://console.firebase.google.com and create a project named "Rooted".
+2. Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save.
+3. On project home, click the Web icon </> to register a web app, copy the `firebaseConfig`.
+4. Open `app/src/main/assets/index.html`, find `PASTE YOUR FIREBASE CONFIG HERE`, paste your keys.
+5. Rebuild — signup/login now sync to Firebase. Without keys the app falls back to local demo mode.

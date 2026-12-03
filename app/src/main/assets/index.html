@@ -561,6 +561,48 @@ body:not(.auth-locked) #startup{display:none!important}
 </style>
 </head>
 <body>
+<!-- ============================================================
+FIREBASE SETUP — DO THIS ONCE (free, no credit card):
+1. Go to https://console.firebase.google.com  (sign in with your Google account)
+2. Click "Add project" → name it "Rooted" (any name) → uncheck Google Analytics → Create project
+3. In left menu: Build → Authentication → Get started → Sign-in method → Email/Password → Enable → Save
+4. Back on project home: click the Web icon </> → Register app "Rooted Web" → copy the firebaseConfig
+5. Paste that config below where it says PASTE YOUR FIREBASE CONFIG HERE (replace the empty values)
+That's it — signup/login will then save to Firebase for free (Spark plan).
+============================================================ -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+// PASTE YOUR FIREBASE CONFIG HERE
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+// TODO: paste your Firebase keys above. Until then app falls back to local demo mode.
+let firebaseReady = false;
+try {
+  if (firebaseConfig.apiKey && window.firebase) {
+    firebase.initializeApp(firebaseConfig);
+    firebaseReady = true;
+  }
+} catch (e) { console.warn('Firebase init failed', e); }
+function _fbErr(code){
+  code = code || '';
+  if (code.indexOf('email-already-in-use') > -1) return 'Email already in use — log in instead';
+  if (code.indexOf('invalid-email') > -1) return 'Enter a valid email';
+  if (code.indexOf('weak-password') > -1) return 'Password too weak — use 8+ chars';
+  if (code.indexOf('user-not-found') > -1 || code.indexOf('invalid-credential') > -1) return 'Wrong email or password';
+  if (code.indexOf('wrong-password') > -1) return 'Wrong password — try again';
+  if (code.indexOf('too-many-requests') > -1) return 'Too many tries — wait a minute';
+  if (code.indexOf('user-disabled') > -1) return 'This account is disabled';
+  return 'Something went wrong — try again';
+}
+</script>
+
 <div id="startup">
 <div id="stepSplash" class="active" role="status" aria-label="Rooted loading">
   <div class="splashWrap">
@@ -581,7 +623,7 @@ body:not(.auth-locked) #startup{display:none!important}
     <button class="btn primaryGrad" style="width:100%;min-height:56px;font-size:16px" onclick="showSignup()">Create Account</button>
     <button class="btn btnGhost" style="width:100%;min-height:56px;margin-top:12px" onclick="showLogin()">I already have an account</button>
     <button class="linkBtn" style="margin-top:16px;min-height:48px" onclick="continueGuest()">Continue as guest</button>
-    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:auto;padding-top:18px">Local demo — no server account is created here.</p>
+    <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:auto;padding-top:18px">Free Firebase backend — accounts save in the cloud when configured.</p>
   </div>
 </div>
 <div id="stepSignup"><div class="authShell"><div class="authHead"><button class="backCircle" onclick="showWelcome()" aria-label="Back">←</button><div style="flex:1"><div class="script logo" style="font-size:26px;color:var(--blue2)">Rooted</div></div><button class="themeBtn" id="themeToggleSignup" aria-label="Toggle dark mode" onclick="if(window._rootedToggleTheme)window._rootedToggleTheme()"><span class="sun">☀️</span><span class="moon">🌙</span></button></div><div class="authForm" id="formUp">
@@ -1405,7 +1447,16 @@ function switchAuthTab(m){var up=(m==='up');document.getElementById('authPill').
 function togglePw(id,btn){var i=document.getElementById(id);if(!i)return;i.type=(i.type==='password')?'text':'password';if(btn)btn.style.transform='translateY(-50%) scale(1.15)';setTimeout(function(){if(btn)btn.style.transform=''},150)}
 function fieldErr(el){if(!el)return;el.classList.add('err','shake');el.closest('.fieldWrap').classList.add('shake');setTimeout(function(){el.classList.remove('err','shake');el.closest('.fieldWrap').classList.remove('shake')},500);el.focus()}
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v||'').trim())}
-function doSignIn(){var e=document.getElementById('inEmail'),p=document.getElementById('inPass');if(!validEmail(e.value)){fieldErr(e);toast('Enter a valid email');return}if(!p.value||p.value.length<6){fieldErr(p);toast('Password needs 6+ characters');return}var name=(e.value||'').split('@')[0];try{localStorage.setItem('rooted_user',JSON.stringify({name:name,email:e.value.trim(),created:new Date().toISOString()}))}catch(err){}startApp(name,e.value);toast('Signed in — welcome back')}
+function doSignIn(){var e=document.getElementById('inEmail'),p=document.getElementById('inPass');if(!validEmail(e.value)){fieldErr(e);toast('Enter a valid email');return}if(!p.value||p.value.length<6){fieldErr(p);toast('Password needs 6+ characters');return}
+  if(firebaseReady){
+    firebase.auth().signInWithEmailAndPassword(e.value.trim(),p.value).then(function(cred){
+      var u=cred.user; var name=(u.displayName||e.value.split('@')[0]);
+      try{localStorage.setItem('rooted_user',JSON.stringify({name:name,email:u.email,uid:u.uid,created:new Date().toISOString()}));localStorage.removeItem('rooted_guest');}catch(err){}
+      startApp(name,u.email); toast('Signed in — welcome back');
+    }).catch(function(err){ toast(_fbErr(err.code)); });
+    return;
+  }
+  var name=(e.value||'').split('@')[0];try{localStorage.setItem('rooted_user',JSON.stringify({name:name,email:e.value.trim(),created:new Date().toISOString()}))}catch(err){}startApp(name,e.value);toast('Signed in — welcome back')}
 function _suVal(){var n=document.getElementById('upName'),e=document.getElementById('upEmail'),p=document.getElementById('upPass'),p2=document.getElementById('upPass2'),t=document.getElementById('upTerms');var errs={};var name=(n&&n.value||'').trim();var email=(e&&e.value||'').trim();var pass=p&&p.value||'';var pass2=p2&&p2.value||'';
 if(name.length<2)errs.name='Name must be at least 2 characters';
 if(!validEmail(email))errs.email='Enter a valid email';
@@ -1419,8 +1470,18 @@ if(showErrs){_suShow('errUpName',r.errs.name);_suShow('errUpEmail',r.errs.email)
 var h=document.getElementById('upPwHint');if(h){var ok=!r.errs.pass&&r.pass.length>=8;h.classList.toggle('ok',ok);h.textContent=ok?'Strong password — nice!':'8+ chars, add a number or symbol'}return r}
 function doSignUp(){var r=_suPaint(true);if(Object.keys(r.errs).length){var fields={name:'upName',email:'upEmail',pass:'upPass',pass2:'upPass2',terms:'upTerms'};for(var k in r.errs){var el=document.getElementById(fields[k]);if(el){fieldErr(el);break}}toast('Check the highlighted fields');return}
 var saved=null;try{saved=JSON.parse(localStorage.getItem('rooted_user')||'null')}catch(e){saved=null}
-if(saved&&saved.email&&saved.email.toLowerCase()===r.email.toLowerCase()){toast('Account exists — log in');showLogin();return}
-var btn=document.getElementById('signUpBtn');if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>Creating account…'}
+var btn=document.getElementById('signUpBtn');
+if(saved&&saved.email&&saved.email.toLowerCase()===r.email.toLowerCase()&&!firebaseReady){toast('Account exists — log in');showLogin();return}
+if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>Creating account…'}
+if(firebaseReady){
+  firebase.auth().createUserWithEmailAndPassword(r.email,r.pass).then(function(cred){
+    return cred.user.updateProfile({displayName:r.name}).then(function(){return cred.user;});
+  }).then(function(u){
+    try{localStorage.setItem('rooted_user',JSON.stringify({name:r.name,email:u.email,uid:u.uid,created:new Date().toISOString()}));localStorage.removeItem('rooted_guest');}catch(err){}
+    startApp(r.name,u.email); if(btn){btn.innerHTML='Create account';btn.disabled=false} toast('Account created — welcome');
+  }).catch(function(err){ if(btn){btn.innerHTML='Create account';btn.disabled=false} toast(_fbErr(err.code)); });
+  return;
+}
 setTimeout(function(){localStorage.setItem('rooted_user',JSON.stringify({name:r.name,email:r.email,created:new Date().toISOString()}));startApp(r.name,r.email);if(btn){btn.innerHTML='Create account';btn.disabled=false}toast('Account created — welcome')},650)}
 function openTerms(kind){var t=document.getElementById('termsModal'),tt=document.getElementById('termsTitle'),tb=document.getElementById('termsBody');if(!t)return;
 if(kind==='privacy'){tt.textContent='Privacy Policy';tb.innerHTML='<p>Rooted stores your name, email, mood, verses, devotionals and plans on this device to personalise your devotional experience.</p><p>We do not sell your data or share it with advertisers. Bible text is fetched from a public API and cached on your device.</p><p>To remove your account data, clear Rooted data in Android Settings → Apps → Rooted → Storage.</p>'}
@@ -1433,7 +1494,7 @@ var _tEl=document.getElementById('upTerms');if(_tEl)_tEl.addEventListener('chang
 _suPaint(false);
 function continueGuest(){try{localStorage.setItem('rooted_guest','1');}catch(e){}startApp(state.userName||'Guest',state.userEmail||'');toast('Continuing as guest')}
 function googleAuth(m){if(m==='up'){var un=document.getElementById('upName'),ue=document.getElementById('upEmail');var name=(un&&un.value||'').trim()||state.userName||'Bruh';var email=(ue&&ue.value||'').trim()||state.userEmail||'guest@rooted.local';var saved=null;try{saved=JSON.parse(localStorage.getItem('rooted_user')||'null')}catch(e){saved=null}if(saved&&saved.email&&email&&saved.email.toLowerCase()===email.toLowerCase()){toast('Account exists — log in');switchAuthTab('in');return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){localStorage.setItem('rooted_user',JSON.stringify({name:name,email:email,created:new Date().toISOString()}));startApp(name,email)},400);return}toast('Google sign-in needs backend — using local demo');setTimeout(function(){startApp(state.userName||'Bruh',state.userEmail||'')},400)}
-function forgotPw(){var e=document.getElementById('inEmail');if(e&&validEmail(e.value)){toast('Reset link sent to '+e.value)}else{toast('Password reset needs backend — ask admin');if(e)e.focus()}}
+function forgotPw(){var e=document.getElementById('inEmail');if(!e||!validEmail(e.value)){toast('Enter your email first');if(e)e.focus();return}if(firebaseReady){firebase.auth().sendPasswordResetEmail(e.value.trim()).then(function(){toast('Reset link sent to '+e.value.trim())}).catch(function(err){toast(_fbErr(err.code))});return}toast('Reset link sent to '+e.value)}
 
 
 /* ===== REAL STARTUP FLOW ENGINE ===== */
@@ -1479,6 +1540,17 @@ try{
   }
 }catch(e){}
 
+if(firebaseReady){
+  firebase.auth().onAuthStateChanged(function(u){
+    if(!u) return;
+    try{
+      var existing=null; try{existing=JSON.parse(localStorage.getItem('rooted_user')||'null');}catch(e){}
+      if(existing && existing.uid===u.uid) return;
+      localStorage.setItem('rooted_user',JSON.stringify({name:(u.displayName||u.email.split('@')[0]),email:u.email,uid:u.uid,created:new Date().toISOString()}));
+    }catch(e){}
+    try{ document.getElementById('startup').classList.add('show'); showVerse(); }catch(e){}
+  });
+}
 refreshGreeting(); _syncGuest();
 /*LEGACY_INIT_DISABLED*/
 if(false && !localStorage.getItem('rooted_started')){document.getElementById('startup').classList.add('show');var _sa=document.getElementById('stepAuth');_sa.classList.remove('showAuth');document.getElementById('stepMood').style.display='flex';document.getElementById('stepMood').classList.add('show')} else {var _sm=document.getElementById('stepMood'); if(_sm)_sm.style.display='none'} var _mv=document.getElementById('mvDate'); if(_mv){_mv.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})}
