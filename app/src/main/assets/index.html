@@ -15,16 +15,17 @@
 --violet:#fafaff;--violet2:#eef0f2;--plum:#007AFF;--magenta:#007AFF;--gold:#007AFF;--gold2:#007AFF;
 --peach:#fafaff;--cream:#F5F5F7;--pink:#eef0f2;--forest:#fafaff;--forest2:#eef0f2;--accent:#007AFF;--accent2:#007AFF;--sage:#daddd8;--nav-bg:#fafaff;--nav-active:#007AFF;
 }
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh;overflow-x:hidden}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;overflow-x:hidden;font-size:16px;line-height:1.5;font-weight:400}
+.statBox b,.hpill,.metaRow,#dayPct,#planPct,.fHead small{font-variant-numeric:tabular-nums}
 .script{font-family:Georgia,serif;font-weight:700}
 .app{max-width:560px;margin:0 auto;padding:18px 20px 140px;position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 14px}
 .brand .logo{font-size:26px;color:var(--blue2);letter-spacing:-.02em}
 .pill{border-radius:999px;background:var(--surface2);border:1px solid var(--surface3);color:var(--ink);padding:8px 12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:7px}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--sunset)}
-h1{font-size:32px;line-height:1.05;letter-spacing:-.02em;margin:6px 0 8px;font-weight:900;color:var(--ink)}
-h2{font-size:20px;margin:8px 0;font-weight:800;color:var(--ink)}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:6px 0 8px;font-weight:800;color:var(--ink)}
+h2{font-size:20px;margin:8px 0;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .sub{color:var(--muted);margin:4px 0 12px}
 .eyebrow{color:#AAAAAA;letter-spacing:.12em;font-size:11px;font-weight:800;text-transform:uppercase}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 6px 18px rgba(29,29,31,.08)}
@@ -204,7 +205,7 @@ body[data-theme="light"] .navBtn.center .lbl{color:#007AFF}
 .faceBtn.dim{opacity:.45;transform:scale(.92)}
 @keyframes facePop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
 #stepMood.show .faceBtn{animation:facePop .45s var(--spring) both}
-.moodTitle{font-size:32px;line-height:1.15;font-weight:900;letter-spacing:-.02em;text-align:center;margin:16px 0 8px;color:var(--ink)}
+.moodTitle{font-size:32px;line-height:1.12;font-weight:800;letter-spacing:-.02em;text-align:center;margin:16px 0 8px;color:var(--ink)}
 .moodSub{font-size:16px;line-height:1.5;color:var(--muted);text-align:center;margin:0 auto 24px;max-width:300px}
 #logMoodBtn{width:100%;max-width:520px;height:56px;border-radius:999px;border:0;background:var(--blue);color:#fafaff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:auto}
 #logMoodBtn:disabled{background:var(--surface3);color:var(--muted);cursor:default}
@@ -239,7 +240,7 @@ body[data-theme="light"] .navBtn.center .lbl{color:#007AFF}
 .mvCloudR{position:absolute;right:34px;top:200px;width:96px;height:42px;background:#fff;border-radius:999px;animation:cloudDrift 11s ease-in-out infinite alternate-reverse}
 @keyframes cloudDrift{from{transform:translateX(-6px)}to{transform:translateX(10px)}}
 #mvDate{margin-top:38px;font-size:16px;font-weight:600;color:var(--muted)}
-.heroTitle{font-family:Georgia,serif;font-size:26px;letter-spacing:.04em;color:var(--ink);margin:10px 0 6px;font-weight:800}
+.heroTitle{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;font-size:26px;letter-spacing:.02em;color:var(--ink);margin:10px 0 6px;font-weight:800}
 #startRef{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--blue2)}
 .mvBtnWrap{margin:30px auto 0;padding:5px;border:1.5px solid var(--blue);border-radius:999px;max-width:320px;width:88%}
 #mvStart{width:100%;height:56px;border:0;border-radius:999px;background:var(--blue);color:#fafaff;font-size:18px;font-weight:900}
@@ -318,7 +319,7 @@ body[data-theme="light"] .iconWell.orange,body[data-theme="light"] .iconWell.bri
 /* Verse hero brand gradient */
 .orangeQuote{background:linear-gradient(150deg,#1D1D1F 0%,#007AFF 48%,#007AFF 100%)}
 /* Splash wordmark like Vetro Asgrike */
-.brand .logo,.logo{font-family:var(--vetro-display,Georgia,serif);letter-spacing:-.04em}
+.brand .logo,.logo{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.02em}
 /* Frosted nav stronger */
 .nav{backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5)}
 
@@ -361,7 +362,7 @@ body[data-theme="light"] .btnGhost{border-color:#daddd8}
   <div class="startCard">
     <div style="text-align:center">
       <div class="script logo" style="font-size:36px;color:var(--blue2)">Rooted</div>
-      <p class="sub" style="margin:2px auto 0;text-align:center">Grow closer to God</p><p style="text-align:left;margin:8px 0 0"><button class="backLink" onclick="backToMood()">← Back to mood</button></p>
+      <p style="text-align:left;margin:8px 0 0"><button class="backLink" onclick="backToMood()">← Back to mood</button></p>
     </div>
     <div class="authTabs">
       <div class="authPill" id="authPill"></div>
@@ -370,7 +371,6 @@ body[data-theme="light"] .btnGhost{border-color:#daddd8}
     </div>
     <div class="authForm show" id="formIn">
       <h1 style="font-size:24px;margin:0 0 4px">Welcome Back</h1>
-      <p class="sub" style="margin:0 0 6px">Sign in to continue your streak.</p>
       <div class="fieldWrap"><input type="email" id="inEmail" placeholder="Email" autocomplete="email"/></div>
       <div class="fieldWrap"><input type="password" id="inPass" placeholder="Password" autocomplete="current-password"/><button class="eyeBtn" onclick="togglePw('inPass',this)" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
       <div style="text-align:right"><button class="linkBtn" onclick="forgotPw()">Forgot password?</button></div>
@@ -381,7 +381,6 @@ body[data-theme="light"] .btnGhost{border-color:#daddd8}
     </div>
     <div class="authForm" id="formUp">
       <h1 style="font-size:24px;margin:0 0 4px">Join Rooted</h1>
-      <p class="sub" style="margin:0 0 6px">Create your account in 10 seconds.</p>
       <div class="fieldWrap"><input type="text" id="upName" placeholder="Full name" autocomplete="name"/></div>
       <div class="fieldWrap"><input type="email" id="upEmail" placeholder="Email" autocomplete="email"/></div>
       <div class="fieldWrap"><input type="password" id="upPass" placeholder="Password (min 6 chars)" autocomplete="new-password"/><button class="eyeBtn" onclick="togglePw('upPass',this)" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -392,8 +391,7 @@ body[data-theme="light"] .btnGhost{border-color:#daddd8}
       <p style="text-align:center;font-size:13px;margin:14px 0 0">Already have an account? <button class="linkBtn" onclick="switchAuthTab('in')">Sign in</button></p>
     </div>
     <button class="btn btnGhost" id="alreadyBtn" style="width:100%;margin-top:14px" onclick="continueGuest()">Continue as Guest</button>
-    <p style="text-align:center;font-size:12px;color:var(--muted);margin:12px 0 0">Local demo — account stays on this device. No ads, no paywall.</p>
-  </div>
+      </div>
 <div id="stepMood" class="show">
   <div class="faceCluster" id="faceCluster">
     <button class="faceBtn" data-mood="Happy" style="left:-8px;top:34px;background:#FFD93D;color:#FFD93D;animation-delay:.02s" aria-label="Happy"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#FFD93D"/><circle cx="34" cy="38" r="7" fill="#fff"/><circle cx="62" cy="38" r="7" fill="#fff"/><circle cx="36" cy="40" r="4" fill="#111"/><circle cx="60" cy="40" r="4" fill="#111"/><path d="M28 56 Q48 74 68 56 L66 62 Q48 74 30 62Z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M34 58 Q48 68 62 58 L60 62 Q48 70 36 62Z" fill="#E86A5A"/><path d="M30 58 Q48 72 66 58 Q48 66 30 58" fill="#fff"/></svg></button>
@@ -404,8 +402,6 @@ body[data-theme="light"] .btnGhost{border-color:#daddd8}
   </div>
   <h1 class="moodTitle">How are you
 feeling today?</h1>
-  <p class="moodSub">Start by logging how you
-feel right now.</p>
   <button id="logMoodBtn" disabled onclick="logMood()"><span style="font-size:20px;font-weight:800">+</span> Log Today Mood</button>
 </div>
 
@@ -428,7 +424,7 @@ feel right now.</p>
 </div>
 </div>
 
-<div id="onboard"><div class="onboardCard"><div class="eyebrow">Welcome to Rooted</div><h2>How do you want to grow?</h2><p class="sub">Pick what fits — you can change this later in Profile.</p><div class="eyebrow" style="margin-top:10px">Focus</div><div class="moodRow"><button class="moodBtn" onclick="setFocus('Peace')">Peace</button><button class="moodBtn" onclick="setFocus('Faith')">Faith</button><button class="moodBtn" onclick="setFocus('Strength')">Strength</button><button class="moodBtn" onclick="setFocus('Hope')">Hope</button></div><div class="eyebrow" style="margin-top:10px">Reading style</div><div class="moodRow"><button class="moodBtn" onclick="setStyle('Short daily')">Short daily</button><button class="moodBtn" onclick="setStyle('Deep study')">Deep study</button><button class="moodBtn" onclick="setStyle('Verse a day')">Verse a day</button></div><button class="btn btnNavy" style="width:100%;margin-top:16px" onclick="finishOnboard()">Start reading</button><button class="skipLink" style="width:100%" onclick="finishOnboard()">Skip for now</button></div></div>
+<div id="onboard"><div class="onboardCard"><h2>How do you want to grow?</h2><div class="eyebrow" style="margin-top:10px">Focus</div><div class="moodRow"><button class="moodBtn" onclick="setFocus('Peace')">Peace</button><button class="moodBtn" onclick="setFocus('Faith')">Faith</button><button class="moodBtn" onclick="setFocus('Strength')">Strength</button><button class="moodBtn" onclick="setFocus('Hope')">Hope</button></div><div class="eyebrow" style="margin-top:10px">Reading style</div><div class="moodRow"><button class="moodBtn" onclick="setStyle('Short daily')">Short daily</button><button class="moodBtn" onclick="setStyle('Deep study')">Deep study</button><button class="moodBtn" onclick="setStyle('Verse a day')">Verse a day</button></div><button class="btn btnNavy" style="width:100%;margin-top:16px" onclick="finishOnboard()">Start reading</button><button class="skipLink" style="width:100%" onclick="finishOnboard()">Skip for now</button></div></div>
 <div class="app">
   <div class="top">
     <div class="brand"><div class="script logo">Rooted</div></div>
@@ -441,31 +437,18 @@ feel right now.</p>
   <div class="view active" id="view-home">
     <div class="home-hero">
       <div style="display:flex;align-items:center;gap:12px"><div class="avatarCircle" id="avatarCircle">B</div><div style="flex:1"><div class="eyebrow" style="color:#AAAAAA">Today</div><h1 id="homeGreeting" style="margin:0">Hi, Bruh</h1></div><span style="font-size:28px">🔥</span></div>
-      <p class="sub">A good time to root in God's word — one verse, one chapter at a time.</p>
-      <div class="heroPills">
-        <span class="hpill" id="heroReadCount">0 chapters read</span>
-        <span class="hpill" id="heroFavCount">0 saved</span>
-        <span class="hpill" id="heroStreak">Day 1 streak</span>
-      </div>
-    </div>
-
-    <div class="qaRow">
-      <button class="qaBtn" id="qaFav"><span class="qaIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg></span>Favorites</button>
-      <button class="qaBtn" id="qaPlan"><span class="qaIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>My plan</button>
-      <button class="qaBtn" id="qaSearch"><span class="qaIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>Search</button>
-      <button class="qaBtn" id="qaTrans"><span class="qaIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M9 3v20M15 3v20"/></svg></span>Translation</button>
-    </div>
+            </div>
 
     <div class="card gradStreak" id="dailyProgressCard">
       <div class="cloudRow">
-        <svg class="cloudChar" id="cloudChar" viewBox="0 0 72 56" aria-hidden="true"><path d="M12 40 Q10 24 30 22 Q38 8 56 14 Q66 20 64 32 Q68 42 58 44 L22 46 Q12 46 12 40Z" fill="#FFFFFF" stroke="#eef0f2" stroke-width="2"/><circle cx="34" cy="32" r="3" fill="#AAAAAA"/><circle cx="46" cy="32" r="3" fill="#AAAAAA"/><path d="M36 39 Q40 42 44 39" stroke="#AAAAAA" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        
         <div style="flex:1">
-          <div class="eyebrow">DAILY SPIRITUAL PROGRESS</div>
+          
           <div style="font-weight:800;font-size:18px" id="streakHeadline">Keep going</div>
         </div>
       </div>
       <div class="calStrip" id="calStrip"></div>
-      <p class="sub" style="margin:0 0 6px;font-size:12px">Tap today to check in.</p>
+      
       <div class="metaRow"><span><b id="doneCount">0</b> of 7 done</span><span id="dayPct">0%</span></div>
       <div class="barWrap"><div class="bar" id="dayBar"></div></div>
       <button class="btn btnNavy" id="checkinBtn" style="width:100%;margin-top:8px" onclick="toggleCheckin()">Check in today</button>
@@ -475,8 +458,7 @@ feel right now.</p>
     <div class="card orangeQuote">
       <div class="eyebrow">TODAY'S VERSE ✦</div>
       <div class="verse" id="verseText">—</div>
-      <div class="ref" id="verseRef">—</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;position:relative;z-index:1"><span style="font-size:12px;opacity:.9">Day <b id="verseDayPct">1</b> of 7</span><span style="border:1px solid rgba(255,255,255,.6);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:12px;font-weight:800" id="versePctCircle">14%</span></div><div style="height:4px;border-radius:999px;background:rgba(255,255,255,.35);margin-top:6px"><div id="verseProgBar" style="height:100%;width:14%;background:#fff;border-radius:999px;transition:width .8s"></div></div>
-      <div class="chipRow" id="themeRow">
+      <div class="ref" id="verseRef">—</div><div class="chipRow" id="themeRow">
         <button class="chip themeChip sel" data-theme="All"><i style="background:#007AFF"></i>All</button>
         <button class="chip themeChip" data-theme="Peace"><i style="background:#007AFF"></i>Peace</button>
         <button class="chip themeChip" data-theme="Strength"><i style="background:#007AFF"></i>Strength</button>
@@ -542,40 +524,22 @@ feel right now.</p>
 <div class="card continueCard" id="continueCard">
       <div class="eyebrow">CONTINUE READING</div>
       <div style="font-weight:800;font-size:18px;margin:6px 0" id="continueTitle">Psalms 23</div>
-      <p class="sub" style="margin:0 0 10px;font-size:13px">Pick up where you left off.</p>
+      
       <button class="btn btnNavy" id="continueBtn" style="width:100%">Continue reading</button>
     </div>
 
     
-    <div class="card" style="background:var(--surface)!important">
-      <div class="eyebrow">Verse collections</div>
-      <div class="tileGrid">
-        <button class="tile pink" onclick="setTheme('Peace')"><b>☀️ Peace</b><span>Calm for today</span></button>
-        <button class="tile yellow" onclick="setTheme('Hope')"><b>🌈 Hope</b><span>Plans &amp; future</span></button>
-        <button class="tile blue" onclick="setTheme('Faith')"><b>🕊️ Faith</b><span>Trust &amp; light</span></button>
-        <button class="tile green" onclick="setTheme('Strength')"><b>💪 Strength</b><span>Be strong</span></button>
-      </div>
-    </div>
     <div class="card" id="congratsCard" style="display:none">
       <div style="text-align:center"><div class="cloudPair"><span style="width:62px;height:62px;background:#111;color:#FFD93D;border-radius:50%;display:grid;place-items:center;font-size:28px">☁️</span><span style="width:62px;height:62px;background:#FFD93D;border-radius:50%;display:grid;place-items:center;font-size:28px">😊</span></div>
       <h2 style="margin:6px 0">Congratulations!</h2>
       <p class="sub" style="margin:0 auto 12px">You reached a streak milestone! Keep going to the next level!</p>
       <button class="btn btnNavy" style="width:100%;background:#007AFF!important;border-color:#007AFF!important;color:#fafaff!important" onclick="shareText('I hit a Rooted streak! Join me — Rooted v1.5')">Share with friends</button></div>
     </div>
-    <div class="card shareVibe">
-      <div class="cloudPair"><span style="font-size:40px">☁️</span><span style="font-size:40px">🌤️</span></div>
-      <h2>Share the vibe</h2>
-      <p class="sub" style="margin:0 auto">It's much more fun with friends. Invite them to try Rooted today ✨</p>
-      <div class="vibeAvatars"><i style="background:#eef0f2">B</i><i style="background:#eef0f2">A</i><i style="background:#eef0f2">J</i><i style="background:#ecebe4">M</i><i style="background:#eef0f2">+</i></div>
-      <button class="btn btnNavy" style="width:100%;height:52px" onclick="shareText('Try Rooted — grow closer to God! Rooted v1.5')">+ Invite friends</button>
-    </div>
-
     <div class="sectionHead"><div class="eyebrow">DAILY DEVOTIONAL</div><button class="seeAll" onclick="go('devotional')">See All</button></div>
     <div class="card devCardMini" id="homeDevCard" onclick="go('devotional')">
       <div class="eyebrow" id="homeDevDate">Today</div>
       <div style="font-weight:800;font-size:18px;margin:6px 0" id="homeDevTitle">Rooted in Him</div>
-      <p class="sub" style="margin:0" id="homeDevDesc">A short reading to help you apply God’s word today.</p>
-      <div class="row" style="align-items:center"><span style="font-size:12px;color:var(--muted)" id="homeDevTime">~3 min</span><span style="flex:1"></span><button class="btn btnNavy" style="padding:8px 14px;min-height:40px" onclick="event.stopPropagation();go('devotional')">Read Devotional</button></div>
+            <div class="row" style="align-items:center"><span style="font-size:12px;color:var(--muted)" id="homeDevTime">~3 min</span><span style="flex:1"></span><button class="btn btnNavy" style="padding:8px 14px;min-height:40px" onclick="event.stopPropagation();go('devotional')">Read Devotional</button></div>
     </div>
 
     <div class="sectionHead"><div class="eyebrow">YOUR READING PLAN</div><button class="seeAll" onclick="go('plan')">See All</button></div>
@@ -596,13 +560,11 @@ feel right now.</p>
     <div class="sectionHead"><div class="eyebrow">YOUR COMMUNITY</div><button class="seeAll" onclick="go('community')">See All</button></div>
     <div class="card" id="homeCommunityCard">
       <b>Small groups are not connected yet</b>
-      <p class="sub" style="margin:6px 0 0">No fake members or activity here. When groups are added by a real backend, they will show up here automatically.</p>
       <button class="btn btnGhost" style="width:100%;margin-top:10px" onclick="go('community')">View Community</button>
     </div>
 
     <div class="card">
       <div class="eyebrow">HOW ARE YOU FEELING TODAY?</div>
-      <p class="sub" style="margin:4px 0 0;font-size:13px">Tap one — we'll suggest a verse for today. Private, not medical.</p>
       <div class="moodRow" id="moodRow">
         <button class="moodBtn" data-mood="Anxious" onclick="setMood('Anxious')">Anxious</button>
         <button class="moodBtn" data-mood="Grateful" onclick="setMood('Grateful')">Grateful</button>
@@ -614,47 +576,22 @@ feel right now.</p>
       <div class="moodSugg" id="moodSugg"></div>
     </div>
 
-    <div class="card">
-      <div class="eyebrow">Daily goal</div><div class="ringWrap"><div class="ring" id="goalRing"><span id="goalRingTxt">0%</span></div><div style="flex:1">
-      <div class="metaRow"><span>Read today</span><span id="goalText">0 chapters</span></div>
-      <div class="barWrap"><div class="bar" id="goalBar"></div></div>
-      <p class="sub" style="margin:0;font-size:12px">Goal: 1 chapter a day. Your streak grows when you read.</p></div></div>
     </div>
-
-    <div class="card">
-      <div class="eyebrow">Today</div>
-      <div class="row">
-        <button class="btn btnNavy" style="flex:1" onclick="go('read')">Read Bible</button>
-        <button class="btn btnGhost" style="flex:1" onclick="go('devotional')">Devotional</button>
-      </div>
-      <div class="row">
-        <button class="btn btnGhost" style="flex:1" onclick="go('plan')">My plan</button>
-      </div>
-    </div>
-  </div>
 
   <div class="view" id="view-read">
     <h1>Bible</h1>
-    <p class="sub">Read the full Bible — books, chapters and real translations.</p>
-
     <div class="card">
-      <div class="eyebrow">Search</div>
       <input id="bibleSearch" type="search" placeholder="Search Bible... e.g. peace, light"/>
       <div id="searchResults"></div>
     </div>
 
     <div class="card" id="transCard">
-      <div class="eyebrow">Translation</div>
       <div class="title" id="transCurrent" style="font-size:18px;font-weight:800;margin:6px 0 2px">World English Bible (WEB)</div>
-      <p class="sub" style="margin:0 0 6px;font-size:13px">Free Use Bible API — no key, no ads.</p>
       <input id="transSearch" type="search" placeholder="Search translations... e.g. KJV, BSB"/>
       <div id="transList" class="transList"></div>
     </div>
 
     <div class="card">
-      <div class="eyebrow" id="booksTitle">Books</div>
-      <div class="sub bookMeta" id="bookMeta" style="margin:4px 0 0">66 books - 1189 chapters</div>
-      <button class="continuePill" id="continuePill" onclick="continueReading()"></button>
       <input id="bookFilter" type="search" placeholder="Filter books... e.g. Psalms" style="margin-top:12px" oninput="renderBookGrid()"/>
       <div id="bookGrid"></div>
       <div class="bookEmpty" id="bookEmpty">No books match. Clear the filter to see all 66.</div>
@@ -678,25 +615,12 @@ feel right now.</p>
       </div>
     </div>
 
-    <div class="card">
-      <div class="eyebrow">Favorites</div>
-      <div id="favList"></div>
-    </div>
+    
   </div>
 
   <div class="view" id="view-devotional">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h1 class="notifTitle">Notifications<span class="redBadge">2</span></h1><span style="font-size:28px">🔔</span></div>
-    <div class="secLabel">Today</div>
-    <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Your morning verse is ready — tap Start to see today&rsquo;s word</p><span class="redDot"></span></div>
-    <div class="noticeRow"><div class="blackTile greenGrid">▦</div><p>Pick a book — 66 books, 1189 chapters waiting for you</p><span class="redDot"></span></div>
-    <div class="noticeRow"><div class="blackTile blueStar">🎯</div><p>Daily goal: 1 chapter today — you&rsquo;re almost there!</p><span class="redDot"></span></div>
-    <div class="secLabel">This week</div>
-    <div class="noticeRow"><div class="blackTile greenGrid">▦</div><p>Read according to your mood and your interests</p><span class="redDot"></span></div>
-    <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Find your next favourite verse — take a look at the latest saved ones!</p><span class="redDot"></span></div>
-    <div class="noticeRow"><div class="blackTile greenPin">📍</div><p>Explore Psalms and easily find the chapter you cross paths with</p><span class="redDot"></span></div>
-    <div class="noticeRow"><div class="blackTile pinkHeart">♥</div><p>Your streak is growing — keep it up, you&rsquo;re doing great!</p><span class="redDot"></span></div>
     <h1 style="margin-top:26px">Devotionals</h1>
-    <p class="sub">Today’s reading and prayer — <span id="devDateLbl"></span></p>
+    <p class="sub" style="margin:0"><span id="devDateLbl"></span></p>
     <div id="devList" style="margin:12px 0"></div>
     <div class="card devHero" id="devCard">
       <div class="eyebrow">Today's devotional</div>
@@ -716,8 +640,6 @@ feel right now.</p>
       <div class="row"><button class="btn btnGhost" style="flex:1" onclick="devNav(-1)">Prev</button><button class="btn btnGhost" style="flex:1" onclick="devNav(1)">Next</button></div><button class="btn btnGhost" id="devDoneBtn" style="width:100%;margin-top:8px" onclick="toggleDevDone()">Mark devotional done</button>
     </div>
     <div class="card glass">
-      <div class="eyebrow">Prayer &amp; reflection journal</div>
-      <p class="sub" style="font-size:12px">Only on this device. No sharing, no sync.</p>
       <input id="journalTitle" placeholder="Title e.g. Prayer for exams"/>
       <textarea id="journalText" placeholder="Write a prayer or reflection..."></textarea>
       <button class="btn btnNavy" style="width:100%" onclick="addJournal()">Save entry</button>
@@ -727,7 +649,6 @@ feel right now.</p>
 
   <div class="view" id="view-plan">
     <h1>My plan</h1>
-    <p class="sub">7-day reading — tick as you go.</p>
     <div class="card">
       <div class="metaRow"><span>Progress</span><span id="planPct">0%</span></div>
       <div class="barWrap"><div class="bar" id="planBar"></div></div>
@@ -741,8 +662,7 @@ feel right now.</p>
       <div class="avatarCircle" id="profileAvatar" style="margin:0 auto 10px;width:74px;height:74px;font-size:26px">B</div>
       <div id="profileName" style="font-weight:900;font-size:22px">Bruh</div>
       <div id="profileEmail" style="font-size:13px;color:#AAAAAA">Guest</div>
-      <p class="sub" style="margin:6px 0 0">Your roots, your growth.</p>
-    </div>
+      </div>
     <div class="card">
       <div class="eyebrow">Your stats</div>
       <div class="statGrid">
@@ -759,16 +679,6 @@ feel right now.</p>
       <div class="eyebrow">Your saved verses</div>
       <div id="favListMe"></div>
     </div>
-    <div class="card premiumCard">
-      <div class="eyebrow">Rooted Free Forever</div>
-      <h2 style="margin:6px 0">No ads, no paywall</h2>
-      <p class="sub" style="margin:0 0 6px">Everything below is already yours — on this device, offline.</p>
-      <div class="rowToggle"><span>☀️ Daily verse</span><b>✓</b></div>
-      <div class="rowToggle"><span>💭 Mood verse pick</span><b>✓</b></div>
-      <div class="rowToggle"><span>📖 Offline Bible (66 books)</span><b>✓</b></div>
-      <div class="rowToggle"><span>⭐ Saved verses &amp; streak</span><b>✓</b></div>
-      <button class="btn btnNavy" style="width:100%;margin-top:12px" onclick="shareText('Rooted v1.5 — free Bible app, no ads!')">Share Rooted</button>
-    </div>
     <div class="card">
       <div class="eyebrow">Account</div><p class="sub" style="font-size:13px">Signed in locally — <span id="acctLbl">Guest</span></p>
       <div class="eyebrow" style="margin-top:14px">Reading</div>
@@ -783,7 +693,7 @@ feel right now.</p>
         <div class="swatch" data-c="peach" style="background:#007AFF;color:#fafaff">P</div>
       </div>
       <div class="eyebrow" style="margin-top:14px">Personalization</div>
-      <div class="eyebrow" style="margin-top:14px">Privacy &amp; About</div><p class="sub" style="font-size:13px">Focus: <span id="focusLbl">—</span> · Style: <span id="styleLbl">—</span></p><button class="btn btnGhost" onclick="showOnboard(true)">Change preferences</button><p class="sub" style="font-size:12px;margin-top:10px">Reminder time is saved on this device. Real system notifications need native Android packaging and are not claimed here.</p><p class="sub" style="font-size:12px">Privacy: all notes, moods and journal entries stay on this phone. No account, no sync, no tracking.</p><p class="sub" style="margin-top:14px">Rooted v1.5 — Made for teens to grow closer to God — Offline, no ads</p>
+      <div class="eyebrow" style="margin-top:14px">Privacy &amp; About</div><p class="sub" style="font-size:13px">Focus: <span id="focusLbl">—</span> · Style: <span id="styleLbl">—</span></p><button class="btn btnGhost" onclick="showOnboard(true)">Change preferences</button><p class="sub" style="font-size:12px;margin-top:10px">On this device only.</p><p class="sub" style="margin-top:14px">Rooted v1.5 · Offline · No ads</p>
     </div>
   </div>
 
@@ -803,17 +713,13 @@ feel right now.</p>
 
 <div class="view" id="view-community">
   <h1>Community</h1>
-  <p class="sub">Meaningful connection, at your pace. Groups need a real backend — nothing is faked here.</p>
   <div class="card">
     <div class="eyebrow">GROUPS</div>
-    <p class="sub">No groups connected yet. When your church or friends invite you to a real group, it will appear here with its current study and shared verses.</p>
-    <div class="card" style="margin-top:10px"><b>Study together, when it is ready</b><p class="sub" style="margin:6px 0 0">Join a group, read the same passage, and discuss it together. This screen is ready for that — it is waiting for a real connection.</p><button class="btn btnGhost" style="width:100%;margin-top:12px" onclick="toast('Groups need a backend — not connected yet')">How groups will work</button></div>
-    <div class="card"><b>Activity</b><p class="sub" style="margin:6px 0 0">No messages or member activity are shown, because no group is connected. We will not invent any.</p></div>
+    <p class="sub" style="margin:8px 0 0">No groups yet.</p>
+    </div>
   </div>
-  <div class="card"><div class="eyebrow">SHARE BIBLE STUDY</div><p class="sub">You can already share any verse or chapter from the Bible reader with friends.</p><button class="btn btnNavy" style="width:100%" onclick="go('read')">Open Bible to share</button></div>
-</div>
 
-  <footer>Rooted · small roots, strong faith<br/>Offline · Lightweight · No ads</footer>
+  <footer>Rooted · Offline · No ads</footer>
 </div>
 
 <div class="nav">
@@ -924,7 +830,7 @@ function renderBookGrid(){
     for(var j=0;j<matches.length;j++){
       var i=matches[j],b=books[i],gi=i+offset;
       var isOpen=(bibleBookOpen===gi);
-      rows+='<button class="bookRow'+(gi===curBook?' sel':'')+(isOpen?' open':'')+'" onclick="toggleBook('+gi+')"><b>'+esc(b.name)+'</b><span style="display:flex;align-items:center;gap:8px"><span class="cnt">'+b.chapters+' ch</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span></button>';
+      rows+='<button class="bookRow'+(gi===curBook?' sel':'')+(isOpen?' open':'')+'" onclick="toggleBook('+gi+')"><b>'+esc(b.name)+'</b><span style="display:flex;align-items:center;gap:8px"><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span></button>';
       if(isOpen){
         rows+='<div class="bookCh"><div class="chGrid">';
         for(var ci=0;ci<b.chapters;ci++){
@@ -935,8 +841,8 @@ function renderBookGrid(){
       }
     }
     var label=which==='OT'?'Old Testament':'New Testament';
-    var cnt=which==='OT'?'39 books':'27 books';
-    return '<div class="bibleFolder'+(show?' open':'')+'"><button class="fHead" onclick="toggleFolder(\''+which+'\')"><span><b>'+label+'</b> <small>'+cnt+' - '+chTotal+' chapters</small></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="fBody'+(show?'':' closed')+'">'+rows+'</div></div>';
+    var cnt=which==='OT'?'39':'27';
+    return '<div class="bibleFolder'+(show?' open':'')+'"><button class="fHead" onclick="toggleFolder(\''+which+'\')"><span><b>'+label+'</b> <small>'+cnt+'</small></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="fBody'+(show?'':' closed')+'">'+rows+'</div></div>';
   }
   var otHtml=folderHtml('OT',bibleBooks.slice(0,ot),0);
   var ntHtml=folderHtml('NT',bibleBooks.slice(ot),ot);
