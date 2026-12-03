@@ -3,4 +3,9 @@
     <color name="rooted_black">#000000</color>
     <color name="rooted_white">#F9F9F9</color>
     <color name="rooted_green">#34C759</color>
+    <!-- legacy names kept for ic_launcher / themes -->
+    <color name="rooted_gold">#E85002</color>
+    <color name="rooted_deep">#000000</color>
+    <color name="rooted_cream">#000000</color>
+    <color name="rooted_ink">#F9F9F9</color>
 </resources>
