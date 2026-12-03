@@ -192,7 +192,7 @@ body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
 .spinner{width:28px;height:28px;border-radius:50%;border:3px solid var(--surface3);border-top-color:var(--blue);animation:spin 0.8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* Startup */
-#startup{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none}
+#startup{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow-y:auto;display:none}
 #startup.show{display:block}
 #stepMood{display:none;min-height:100vh;flex-direction:column;align-items:center;padding:28px 24px 90px}
 #stepMood.show{display:flex}
@@ -604,7 +604,7 @@ function _fbErr(code){
 }
 </script>
 
-<div id="startup">
+<div id="startup" class="show">
 <div id="stepSplash" class="active" role="status" aria-label="Rooted loading">
   <div class="splashWrap">
     <div class="splashLogo" aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 52V30" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 30C32 22 26 16 18 16c0 8 6 14 14 14Z" fill="#fff"/><path d="M32 24c0-8 6-14 14-14 0 8-6 14-14 14Z" fill="#FFE3EE"/><path d="M18 52h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
@@ -1450,7 +1450,7 @@ function fieldErr(el){if(!el)return;el.classList.add('err','shake');el.closest('
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v||'').trim())}
 function doSignIn(){var e=document.getElementById('inEmail'),p=document.getElementById('inPass');if(!validEmail(e.value)){fieldErr(e);toast('Enter a valid email');return}if(!p.value||p.value.length<6){fieldErr(p);toast('Password needs 6+ characters');return}
   if(firebaseReady){
-    firebase.auth().signInWithEmailAndPassword(e.value.trim(),p.value).then(function(cred){
+    Promise.race([firebase.auth().signInWithEmailAndPassword(e.value.trim(),p.value), new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},8000)})]).then(function(cred){
       var u=cred.user; var name=(u.displayName||e.value.split('@')[0]);
       try{localStorage.setItem('rooted_user',JSON.stringify({name:name,email:u.email,uid:u.uid,created:new Date().toISOString()}));localStorage.removeItem('rooted_guest');}catch(err){}
       startApp(name,u.email); toast('Signed in — welcome back');
@@ -1475,7 +1475,7 @@ var btn=document.getElementById('signUpBtn');
 if(saved&&saved.email&&saved.email.toLowerCase()===r.email.toLowerCase()&&!firebaseReady){toast('Account exists — log in');showLogin();return}
 if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span>Creating account…'}
 if(firebaseReady){
-  firebase.auth().createUserWithEmailAndPassword(r.email,r.pass).then(function(cred){
+  Promise.race([firebase.auth().createUserWithEmailAndPassword(r.email,r.pass), new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},8000)})]).then(function(cred){
     return cred.user.updateProfile({displayName:r.name}).then(function(){return cred.user;});
   }).then(function(u){
     try{localStorage.setItem('rooted_user',JSON.stringify({name:r.name,email:u.email,uid:u.uid,created:new Date().toISOString()}));localStorage.removeItem('rooted_guest');}catch(err){}
@@ -1503,7 +1503,7 @@ var _homeMood = null; /* selected mood in home card, no navigation */
 function _allStartupSteps(){ return ["stepSplash","stepWelcome","stepSignup","stepLogin","stepVerse"]; }
 var _stepOrder={stepSplash:0,stepWelcome:1,stepSignup:2,stepLogin:2,stepVerse:3}; var _lastStep=null;
 function _hideStartupSteps(){ _allStartupSteps().forEach(function(id){ var el=document.getElementById(id); if(!el) return; el.classList.remove("active","show","screen-in-fwd","screen-in-back","screen-fade"); el.style.display="none"; }); var sa=document.getElementById("stepAuth"); if(sa) sa.style.display="none"; var sm=document.getElementById("stepMood"); if(sm) sm.style.display="none"; }
-function _showStep(id,dir){ var from=_lastStep; _hideStartupSteps(); var el=document.getElementById(id); if(!el) return; document.body.classList.add("auth-locked"); var d=dir; if(!d){ if(!from||from===id) d="fwd"; else d=((_stepOrder[id]||0)>=(_stepOrder[from]||0))?"fwd":"back"; } el.classList.add("active"); el.classList.add(d==="back"?"screen-in-back":"screen-in-fwd"); el.style.display="flex"; _lastStep=id; try{ window.scrollTo(0,0); }catch(e){} }
+function _showStep(id,dir){ var from=_lastStep; _hideStartupSteps(); var el=document.getElementById(id); if(!el) return; document.body.classList.add("auth-locked"); var su=document.getElementById("startup"); if(su) su.classList.add("show"); var d=dir||"fwd"; el.classList.add("active"); el.classList.add(d==="back"?"screen-in-back":"screen-in-fwd"); el.style.display="flex"; el.style.opacity="1"; el.style.visibility="visible"; _lastStep=id; try{ window.scrollTo(0,0); }catch(e){} setTimeout(function(){ el.classList.remove("screen-in-fwd","screen-in-back","screen-fade"); el.style.opacity="1"; el.style.transform=""; },450); }
 function _unlockApp(){ document.body.classList.remove("auth-locked"); }
 window.showSplash = function(){ _showStep("stepSplash"); };
 window.showWelcome = function(){ _showStep("stepWelcome", _lastStep==="stepSplash"?"fwd":"back"); };
@@ -1537,7 +1537,8 @@ try{
   } else {
     document.getElementById("startup").classList.add("show"); document.body.classList.add("auth-locked");
     _showStep("stepSplash");
-    setTimeout(function(){ if(document.getElementById("stepSplash").classList.contains("active") || document.getElementById("stepSplash").style.display!=="none"){ showWelcome(); } }, 1200);
+    setTimeout(function(){ try{ showWelcome(); }catch(e){} }, 1400);
+    setTimeout(function(){ try{ if(!_lastStep || _lastStep==="stepSplash"){ showWelcome(); } }catch(e){} }, 3000);
   }
 }catch(e){}
 
@@ -1552,6 +1553,8 @@ if(firebaseReady){
     try{ document.getElementById('startup').classList.add('show'); showVerse(); }catch(e){}
   });
 }
+
+setTimeout(function(){ try{ var anyActive=document.querySelector('.step.active, #stepSplash.active, #stepWelcome.active, #stepSignup.active, #stepLogin.active'); if(!anyActive && document.body.classList.contains('auth-locked')){ _showStep('stepWelcome'); } }catch(e){} }, 4000);
 refreshGreeting(); _syncGuest();
 /*LEGACY_INIT_DISABLED*/
 if(false && !localStorage.getItem('rooted_started')){document.getElementById('startup').classList.add('show');var _sa=document.getElementById('stepAuth');_sa.classList.remove('showAuth');document.getElementById('stepMood').style.display='flex';document.getElementById('stepMood').classList.add('show')} else {var _sm=document.getElementById('stepMood'); if(_sm)_sm.style.display='none'} var _mv=document.getElementById('mvDate'); if(_mv){_mv.textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'})}
