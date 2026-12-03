@@ -84,11 +84,36 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .vibeAvatars i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;background:var(--surface3);color:var(--ink);border:2px solid var(--bg)}
 /* Bible */
 .bookList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-#bookGrid .tile{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--surface3);border-radius:16px;padding:13px 14px;text-align:left;color:var(--ink)}
-#bookGrid .tile.sel{background:var(--interactive);border-color:var(--blue)}
-.chGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
-.chBtn{background:var(--surface2);border:1px solid var(--surface3);color:var(--ink);border-radius:14px;padding:12px 4px;font-weight:800;min-height:48px}
-.chBtn.cur{background:var(--blue);color:#0B1424}
+.bibleFolder{background:var(--surface2);border:1px solid var(--surface3);border-radius:20px;overflow:hidden;margin-top:12px}
+.fHead{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;color:var(--ink);padding:15px 16px;min-height:56px;cursor:pointer;text-align:left}
+.fHead b{font-size:16px;font-weight:900}
+.fHead small{color:var(--muted);font-size:12px;font-weight:700}
+.fHead .chev,.bookRow .chev{flex:0 0 auto;transition:transform .28s var(--ease);color:#F16001;display:grid;place-items:center}
+.fHead .chev svg,.bookRow .chev svg{width:18px;height:18px;display:block}
+.open>.fHead .chev,.bookRow.open .chev{transform:rotate(180deg)}
+.fBody{border-top:1px solid var(--line);animation:folderIn .3s var(--ease) both}
+.fBody.closed{display:none}
+.bookRow{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);padding:13px 16px;min-height:52px;cursor:pointer;text-align:left}
+.bookRow:first-child{border-top:0}
+.bookRow b{font-size:15px;font-weight:800}
+.bookRow .cnt{font-size:11px;font-weight:800;color:var(--muted);background:var(--surface3);border-radius:999px;padding:3px 9px;flex:0 0 auto}
+.bookRow.sel{background:var(--interactive)}
+.bookRow:active{transform:scale(.99)}
+.bookCh{background:rgba(0,0,0,.30);border-top:1px solid var(--line);padding:12px 14px 14px;animation:folderIn .3s var(--ease) both}
+[data-theme="light"] .bookCh{background:rgba(232,80,2,.06)}
+.chGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.chBtn{position:relative;background:var(--surface);border:1px solid var(--surface3);color:var(--ink);border-radius:12px;padding:10px 2px;font-weight:800;min-height:46px;cursor:pointer;animation:chIn .3s var(--ease) both}
+.chBtn:active{transform:scale(.94)}
+.chBtn.cur{background:linear-gradient(150deg,#F16001,#E85002);border-color:#F16001;color:#fff;box-shadow:0 4px 12px rgba(232,80,2,.35)}
+.chBtn.lastRead::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#34C759}
+.chBtn.cur.lastRead::after{background:#fff}
+@keyframes folderIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes chIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.continuePill{display:none;width:100%;margin-top:12px;background:linear-gradient(150deg,#F16001,#E85002);border:0;color:#fff;border-radius:16px;padding:13px 16px;font-weight:900;font-size:14px;min-height:50px;cursor:pointer;text-align:left}
+.continuePill.show{display:block}
+.bookEmpty{display:none;text-align:center;color:var(--muted);padding:18px 8px;font-size:13px}
+.bookEmpty.show{display:block}
+@media (prefers-reduced-motion:reduce){.fBody,.bookCh,.chBtn{animation:none}.fHead .chev,.bookRow .chev{transition:none}}
 .chapterText{font-size:17px;line-height:1.8;color:var(--ink)}
 .chapterText p{margin:0 0 12px}
 .chapterText .vn{font-size:12px;font-weight:800;color:var(--blue);margin-right:8px}
@@ -630,12 +655,10 @@ feel right now.</p>
     <div class="card">
       <div class="eyebrow" id="booksTitle">Books</div>
       <div class="sub bookMeta" id="bookMeta" style="margin:4px 0 0">66 books - 1189 chapters</div>
-      <div class="bookList" id="bookGrid"></div>
-    </div>
-
-    <div class="card">
-      <div class="eyebrow" id="chPickTitle">Chapters</div>
-      <div class="chGrid" id="chGrid"></div>
+      <button class="continuePill" id="continuePill" onclick="continueReading()"></button>
+      <input id="bookFilter" type="search" placeholder="Filter books... e.g. Psalms" style="margin-top:12px" oninput="renderBookGrid()"/>
+      <div id="bookGrid"></div>
+      <div class="bookEmpty" id="bookEmpty">No books match. Clear the filter to see all 66.</div>
     </div>
 
     <div class="card" id="readerCard">
@@ -876,24 +899,52 @@ function chText(bi,ci){
   var e=embeddedText(bi,ci);
   return e||"";
 }
+var bibleFolderOpen=null,bibleBookOpen=null;
+function toggleFolder(w){bibleFolderOpen=(bibleFolderOpen===w)?null:w;renderBookGrid()}
+function toggleBook(i){bibleBookOpen=(bibleBookOpen===i)?null:i;if(bibleBookOpen!==null)bibleFolderOpen=(i<39)?'OT':'NT';renderBookGrid()}
+function continueReading(){openChapter(curBook,curCh);var r=document.getElementById('readerCard');if(r)r.scrollIntoView({behavior:'smooth',block:'start'})}
 function renderBookGrid(){
   var el=document.getElementById('bookGrid');if(!el)return;
   var ot=39;
-  function tile(b,i){return '<button class="tile'+(i===curBook?' sel':'')+'" onclick="openBook('+i+')"><b>'+esc(b.name)+'</b><span>'+b.chapters+' chapters</span></button>'}
-  var otHtml=bibleBooks.slice(0,ot).map(function(b,i){return tile(b,i)}).join('');
-  var ntHtml=bibleBooks.slice(ot).map(function(b,i){return tile(b,i+ot)}).join('');
-  el.innerHTML='<div style="margin:0 0 8px"><div class="eyebrow">Old Testament</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+otHtml+'</div></div><div style="margin:14px 0 4px"><div class="eyebrow">New Testament</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+ntHtml+'</div></div>';
-  var t=document.getElementById('chPickTitle');if(t)t.textContent='Chapters - '+bookName(curBook);
+  var filtEl=document.getElementById('bookFilter');
+  var q=filtEl?filtEl.value.trim().toLowerCase():'';
+  if(bibleFolderOpen===null&&bibleBookOpen===null){bibleFolderOpen=(curBook<ot)?'OT':'NT';bibleBookOpen=curBook}
+  var tot=0;for(var ti=0;ti<bibleBooks.length;ti++)tot+=bibleBooks[ti].chapters||0;
   var bt=document.getElementById('booksTitle');if(bt)bt.textContent='Books - '+curTrans.name+' ('+curTrans.short+')';
-  var bm=document.getElementById('bookMeta');if(bm){var tot=0;for(var i=0;i<bibleBooks.length;i++)tot+=bibleBooks[i].chapters||0;bm.textContent=bibleBooks.length+' books - '+tot+' chapters - '+curTrans.short}
-  renderChapterGrid();
+  var bm=document.getElementById('bookMeta');if(bm)bm.textContent=bibleBooks.length+' books - '+tot+' chapters - '+curTrans.short;
+  var cp=document.getElementById('continuePill');
+  if(cp){if(state.lastRead&&bibleBooks.length){cp.textContent='Continue: '+chRef(curBook,curCh);cp.classList.add('show')}else{cp.classList.remove('show')}}
+  var empty=document.getElementById('bookEmpty');
+  function folderHtml(which,books,offset){
+    var matches=[];
+    for(var k=0;k<books.length;k++){if(!q||books[k].name.toLowerCase().indexOf(q)>=0)matches.push(k)}
+    if(q&&matches.length===0)return '';
+    var show=q?true:(bibleFolderOpen===which);
+    var chTotal=0;for(var c=0;c<books.length;c++)chTotal+=books[c].chapters||0;
+    var rows='';
+    for(var j=0;j<matches.length;j++){
+      var i=matches[j],b=books[i],gi=i+offset;
+      var isOpen=(bibleBookOpen===gi);
+      rows+='<button class="bookRow'+(gi===curBook?' sel':'')+(isOpen?' open':'')+'" onclick="toggleBook('+gi+')"><b>'+esc(b.name)+'</b><span style="display:flex;align-items:center;gap:8px"><span class="cnt">'+b.chapters+' ch</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></span></button>';
+      if(isOpen){
+        rows+='<div class="bookCh"><div class="chGrid">';
+        for(var ci=0;ci<b.chapters;ci++){
+          var cls='chBtn'+(ci===curCh?' cur':'')+(state.lastCh===ci&&state.lastBook===gi?' lastRead':'');
+          rows+='<button class="'+cls+'" style="animation-delay:'+Math.min(ci*12,240)+'ms" onclick="openChapter('+gi+','+ci+')">'+(ci+1)+'</button>';
+        }
+        rows+='</div></div>';
+      }
+    }
+    var label=which==='OT'?'Old Testament':'New Testament';
+    var cnt=which==='OT'?'39 books':'27 books';
+    return '<div class="bibleFolder'+(show?' open':'')+'"><button class="fHead" onclick="toggleFolder(\''+which+'\')"><span><b>'+label+'</b> <small>'+cnt+' - '+chTotal+' chapters</small></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="fBody'+(show?'':' closed')+'">'+rows+'</div></div>';
+  }
+  var otHtml=folderHtml('OT',bibleBooks.slice(0,ot),0);
+  var ntHtml=folderHtml('NT',bibleBooks.slice(ot),ot);
+  el.innerHTML=otHtml+ntHtml;
+  if(empty)empty.classList.toggle('show',!otHtml&&!ntHtml);
 }
-function renderChapterGrid(){
-  var el=document.getElementById('chGrid');if(!el)return;
-  var n=bookChapters(curBook);var out='';
-  for(var i=0;i<n;i++){out+='<button class="chBtn'+(i===curCh?' cur':'')+'" onclick="openChapter('+curBook+','+i+')">'+(i+1)+'</button>'}
-  el.innerHTML=out;
-}
+function renderChapterGrid(){/* chapters live inside book folders now */}
 function setStatus(msg){var el=document.getElementById('readStatus');if(el)el.textContent=msg}
 function showVerses(verses,srcLabel){
   currentVerses=verses;
@@ -957,7 +1008,7 @@ function renderChapter(){
     }
   });
 }
-function openBook(bi){curBook=bi;curCh=0;state.lastBook=bi;state.lastCh=0;state.lastRead={bookId:bookId(bi),chapter:1};save();renderBookGrid();openChapter(bi,0,false)}
+function openBook(bi){curBook=bi;state.lastBook=bi;save();bibleBookOpen=bi;bibleFolderOpen=(bi<39)?'OT':'NT';renderBookGrid()}
 function openChapter(bi,ci,count){curBook=bi;curCh=ci;state.lastBook=bi;state.lastCh=ci;state.lastRead={bookId:bookId(bi),chapter:ci+1};if(count!==false){state.streak=(state.streak||1)+1;state.readCount=(state.readCount||0)+1}save();renderChapter();updateProgress();updateStats()}
 function readBook(bi,ci){if(ci===undefined){openBook(bi);go('read');return}openChapter(bi,ci)}
 function prevChapter(){if(curCh>0){openChapter(curBook,curCh-1)}else if(curBook>0){var nb=curBook-1;openChapter(nb,bookChapters(nb)-1)}else toast('Already at the first chapter')}
