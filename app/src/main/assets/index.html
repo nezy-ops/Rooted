@@ -18,7 +18,7 @@
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden;font-size:16px;line-height:1.5;font-weight:400}
 .statBox b,.hpill,.metaRow,#dayPct,#planPct,.fHead small{font-variant-numeric:tabular-nums}
-.script{font-family:Georgia,serif;font-weight:700}
+.script{font-family:Nunito,system-ui,sans-serif;font-weight:700}
 .app{max-width:560px;margin:0 auto;padding:18px 20px 140px;position:relative;z-index:1}
 .top{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 14px}
 .brand .logo{font-size:26px;color:var(--blue2);letter-spacing:-.02em}
@@ -63,9 +63,9 @@ input:focus,textarea:focus,select:focus{border-color:var(--blue);box-shadow:0 0 
 .calDay.today{background:var(--blue);color:var(--surface);border-color:var(--blue)}
 .calDay.checked{background:rgba(124,92,255,.18);border-color:var(--lime);color:var(--lime)}
 .metaRow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin:6px 0}
-.orangeQuote{background:linear-gradient(150deg,var(--ink) 0%,#7C5CFF 45%,#7C5CFF 100%);border:1px solid rgba(124,92,255,.45);color:var(--surface);border-radius:26px}
+.orangeQuote{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;border:1px solid rgba(124,92,255,.45);color:#FFF!important;border-radius:26px}
 .orangeQuote .eyebrow{color:var(--surface);opacity:.9}
-.orangeQuote .verse{color:#FFF;font-size:18px;line-height:1.6;font-family:Georgia,serif}
+.orangeQuote .verse{color:#FFF;font-size:18px;line-height:1.6;font-family:Nunito,system-ui,sans-serif}
 .orangeQuote .ref{color:var(--surface);font-weight:800;margin-top:6px}
 .orangeQuote .row .btnNavy{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:none}
 .orangeQuote .row .btnGhost{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)}
@@ -241,7 +241,7 @@ body[data-theme="light"] .navBtn.center .lbl{color:#7C5CFF}
 @keyframes cloudDrift{from{transform:translateX(-6px)}to{transform:translateX(10px)}}
 #mvDate{margin-top:38px;font-size:16px;font-weight:600;color:var(--muted)}
 .heroTitle{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;font-size:26px;letter-spacing:.02em;color:var(--ink);margin:10px 0 6px;font-weight:800}
-#startRef{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--blue2)}
+#startRef{font-family:Nunito,system-ui,sans-serif;font-style:italic;font-size:15px;color:var(--blue2)}
 .mvBtnWrap{margin:30px auto 0;padding:5px;border:1.5px solid var(--blue);border-radius:999px;max-width:320px;width:88%}
 #mvStart{width:100%;height:56px;border:0;border-radius:999px;background:var(--blue);color:var(--surface);font-size:18px;font-weight:900}
 #stepVerse .dots{display:flex;gap:8px;justify-content:center;margin:26px 0 0}
@@ -314,7 +314,7 @@ body[data-theme="light"] .iconWell.orange,body[data-theme="light"] .iconWell.bri
 .btn:active,button:active{transform:scale(.96)}
 .navBtn .ic{transition:transform .28s var(--vetro-press),background .25s var(--vetro-standard),box-shadow .25s var(--vetro-standard)}
 /* Verse hero brand gradient */
-.orangeQuote{background:linear-gradient(150deg,var(--ink) 0%,#7C5CFF 48%,#7C5CFF 100%)}
+.orangeQuote{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important}
 /* Splash wordmark like Vetro Asgrike */
 .brand .logo,.logo{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:-.02em}
 /* Frosted nav stronger */
@@ -426,6 +426,53 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent)!important;box
 @keyframes wiggle{0%,92%,100%{transform:rotate(0)}94%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}98%{transform:rotate(-2deg)}}
 footer{color:var(--grey)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<style id="rooted-fix-5">
+/* ===== 5-fix pass: contrast, nav, fonts, polish ===== */
+/* 1. Verse contrast: rich gradient, white text legible in light + dark */
+.orangeQuote,#view-home .orangeQuote{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;color:#FFF!important}
+.orangeQuote .verse,.orangeQuote .ref,.orangeQuote .eyebrow{color:#FFF!important}
+.orangeQuote .verse{font-family:var(--font-body)!important}
+[data-theme="dark"] .orangeQuote,[data-theme="dark"] .orangeQuote .verse,[data-theme="dark"] .orangeQuote .ref{background:linear-gradient(135deg,#7C5CFF,#FF6B8B)!important;color:#FFF!important}
+/* 2. Dark nav contrast */
+[data-theme="dark"] .nav,[data-theme="dark"] .bNav{background:var(--glass)!important;border-color:var(--line)}
+[data-theme="dark"] .navBtn,[data-theme="dark"] .navBtn .lbl,[data-theme="dark"] .bNav .lbl{color:rgba(246,241,255,0.7)!important}
+[data-theme="dark"] .navBtn.active,[data-theme="dark"] .navBtn.active .lbl{color:var(--nav-active)!important}
+[data-theme="dark"] .navBtn.active .ic{background:var(--nav-active)!important;color:#15121F!important}
+.navBtn .lbl,.bNav .lbl{transition:color .25s var(--ease)}
+.navBtn.active .lbl,.bNav .lbl{color:var(--accent)!important}
+/* 3. Font consistency */
+.verse,.chapterText,#devBody,#devPrompt,.journalItem,.prayerItem,.planItem,.chk,.calDay,#planList li,#view-plan .lab{font-family:var(--font-body)!important}
+.chapterText{line-height:1.7!important}
+.verse{line-height:1.7}
+#devBody{line-height:1.7}
+.devHero .title,#devTitle,.fHead b,.bookRow b{font-family:var(--font-head)!important}
+/* 4a. Bible polish */
+#viewBible .bibleFolder,#view-read .bibleFolder,.bibleFolder{border-radius:20px!important;box-shadow:var(--shadow)!important;transition:transform .25s var(--spring),box-shadow .25s}
+#viewBible .fHead,#view-read .fHead,.fHead{border-radius:20px}
+.fHead:active,.bookRow:active{transform:scale(.98)}
+.chBtn{border-radius:14px!important;padding:12px 2px!important;min-height:48px}
+.chBtn:active{transform:scale(.94)}
+.chapterText{padding:2px 2px 8px}
+[data-theme="dark"] .chapterText{color:var(--ink)}
+/* 4b. Devotional polish - single Save Note, theme-aware fields */
+#devCard #notes,#journalText{border-radius:18px!important;background:var(--surface2)!important;border:2px solid var(--line)!important;color:var(--ink)!important;font-family:var(--font-body)!important;min-height:110px;line-height:1.6}
+#journalTitle{border-radius:18px!important}
+#devPrompt{border-radius:18px!important;background:var(--surface2)!important;border:2px solid var(--line)!important;font-family:var(--font-body)!important;line-height:1.6}
+#devCard .journalItem{border-radius:18px!important}
+/* 4c. Plans / Grow polish */
+#view-plan .checklist li,.checklist li{border-radius:20px!important;transition:transform .25s var(--spring),background .2s}
+#view-plan .checklist li:active{transform:scale(.98)}
+.chk{border-radius:14px!important;transition:transform .3s var(--spring),background .2s,color .2s}
+.done .chk,.chk.done{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important;transform:scale(1.05)}
+.streakPill,.hpill,.calDay{border-radius:999px!important;font-family:var(--font-head)!important}
+.calDay.today{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+#planBar,.bar{border-radius:999px}
+#view-plan .card,#homePlanCard{border-radius:24px!important}
+/* 5. Instant touch feedback on all interactive buttons */
+#newBtn:active,#copyBtn:active,#shareVerseBtn:active,#favBtn:active,#checkinBtn:active,.verseActions button:active,.actionBar button:active,.chip:active,#copyDev:active,#saveNotes:active{transform:scale(0.96)!important}
+.actionBar button,.verseActions button{transition:transform .15s var(--spring),background .2s}
 </style>
 </head>
 <body>
@@ -698,14 +745,14 @@ feeling today?</h1>
       <div class="eyebrow">Today's devotional</div>
       <div class="title" id="devTitle" style="font-size:20px;font-weight:800;margin:6px 0">Rooted in Him</div>
       <p class="body" id="devBody" style="font-size:15px;line-height:1.65">Loading...</p>
-      <div style="background:rgba(255,255,255,.85);border:1px solid var(--gold);border-radius:16px;padding:13px;margin:12px 0" id="devPrompt"></div>
+      <div style="background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:13px;margin:12px 0" id="devPrompt"></div>
       <textarea id="notes" placeholder="Write your reflection here..."></textarea>
       <div class="row">
         <button class="btn btnNavy" id="saveNotes">Save note</button>
         <button class="btn btnGhost" id="copyDev">Copy</button>
       </div>
       <div class="actionBar">
-        <button onclick="toast('Saved')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg> Save</button>
+        
         <button id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg> Share</button>
         <button onclick="sayAmen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Amen</button>
       </div>
@@ -1122,12 +1169,12 @@ function isFav(){return state.favorites.includes(verses[verseIdx][1])}
 function toggleFav(){let ref=verses[verseIdx][1];let i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed from favorites')}else{state.favorites.push(ref);toast('Saved to favorites!')}save();renderVerse();renderFavorites();updateStats()}
 function renderFavorites(){
  let el=document.getElementById('favList');
- try{let m=document.getElementById('favListMe');if(m){if(!state.favorites.length){m.innerHTML='<p class="sub">No saved verses yet.</p>'}else{m.innerHTML=state.favorites.map(function(ref){var v=verses.find(function(x){return x[1]===ref});if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Georgia,serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#7C5CFF">★</span></div>';return '<div class="favItem"><b>'+ref+'</b></div>'}).join('')}}}catch(e){}
+ try{let m=document.getElementById('favListMe');if(m){if(!state.favorites.length){m.innerHTML='<p class="sub">No saved verses yet.</p>'}else{m.innerHTML=state.favorites.map(function(ref){var v=verses.find(function(x){return x[1]===ref});if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Nunito,system-ui,sans-serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#7C5CFF">★</span></div>';return '<div class="favItem"><b>'+ref+'</b></div>'}).join('')}}}catch(e){}
  if(!el)return;
  if(!state.favorites.length){el.innerHTML='<p class="sub">No favorites yet — tap Save on a verse to keep it here.</p>';return}
  el.innerHTML=state.favorites.map(ref=>{
    let v=verses.find(x=>x[1]===ref);
-   if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Georgia,serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#7C5CFF">★</span></div>';
+   if(v)return '<div class="favItem" onclick="loadFavVerse(\''+ref.replace(/'/g,"\\'")+'\')"><div><b>'+v[0]+'</b><div style="font-size:12px;color:var(--muted)">'+v[1]+' · '+v[3]+'</div><div style="font-family:Nunito,system-ui,sans-serif;font-size:14px;margin-top:4px">&quot;'+v[2]+'&quot;</div></div><span style="color:#7C5CFF">★</span></div>';
    return '<div class="favItem"><div><b>'+ref+'</b></div></div>';
  }).join('');
 }
@@ -1334,7 +1381,7 @@ var selectedVerse=null;
 function tapVerse(el,idx){document.querySelectorAll('.chapterText p').forEach(function(p){p.classList.remove('selVerse')});el.classList.add('selVerse');selectedVerse=currentVerses[idx];var va=document.getElementById('verseActions');if(va)va.classList.add('show')}
 function verseAction(kind){if(!selectedVerse){toast('Tap a verse first');return}var ref=chRef(curBook,curCh)+' '+selectedVerse.n;var txt=ref+' ('+curTrans.short+'): '+selectedVerse.t;if(kind==='copy'){navigator.clipboard&&navigator.clipboard.writeText(txt);toast('Verse copied')}else if(kind==='share'){shareText(txt+' - Rooted v1.5')}else if(kind==='save'){var i=state.favorites.indexOf(ref);if(i>=0){state.favorites.splice(i,1);toast('Removed '+ref)}else{state.favorites.push(ref);toast('Saved '+ref)}save();renderFavorites();updateStats()}}
 var MOOD_MAP={Anxious:{ref:'Philippians 4:6-7',verse:'Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.',pray:'Prayer: Give me your peace today, Lord.'},Grateful:{ref:'1 Thessalonians 5:18',verse:'Give thanks in all circumstances; for this is God\'s will for you in Christ Jesus.',pray:'Prayer: Thank you for today, Lord.'},Sad:{ref:'Psalm 34:18',verse:'The LORD is close to the brokenhearted and saves those who are crushed in spirit.',pray:'Prayer: Be close to me today, Lord.'},Hopeful:{ref:'Jeremiah 29:11',verse:'For I know the plans I have for you, declares the LORD, plans to give you hope and a future.',pray:'Prayer: Keep my hope in you, Lord.'},Lost:{ref:'Psalm 119:105',verse:'Your word is a lamp for my feet, a light on my path.',pray:'Prayer: Show me the next step, Lord.'},Strong:{ref:'Isaiah 40:31',verse:'But those who hope in the LORD will renew their strength.',pray:'Prayer: Renew my strength today, Lord.'}};
-function setMood(m){state.mood=m;state.moodDate=new Date().toISOString().slice(0,10);save();document.querySelectorAll('.moodBtn[data-mood]').forEach(function(b){b.classList.toggle('sel',b.dataset.mood===m)});var s=MOOD_MAP[m];if(!s)return;var el=document.getElementById('moodSugg');el.innerHTML='<b>'+m+' — '+s.ref+'</b><div style="font-family:Georgia,serif;margin:6px 0">&quot;'+s.verse+'&quot;</div><div style="font-size:13px">'+s.pray+'</div><div class="row" style="margin-top:10px"><button class="btn btnNavy" data-v="devotional" onclick="go(this.dataset.v)">Open devotional</button><button class="btn btnGhost" data-mood="'+m+'" onclick="moodShare(this.dataset.mood)">Share</button></div>';el.classList.add('show')}
+function setMood(m){state.mood=m;state.moodDate=new Date().toISOString().slice(0,10);save();document.querySelectorAll('.moodBtn[data-mood]').forEach(function(b){b.classList.toggle('sel',b.dataset.mood===m)});var s=MOOD_MAP[m];if(!s)return;var el=document.getElementById('moodSugg');el.innerHTML='<b>'+m+' — '+s.ref+'</b><div style="font-family:Nunito,system-ui,sans-serif;margin:6px 0">&quot;'+s.verse+'&quot;</div><div style="font-size:13px">'+s.pray+'</div><div class="row" style="margin-top:10px"><button class="btn btnNavy" data-v="devotional" onclick="go(this.dataset.v)">Open devotional</button><button class="btn btnGhost" data-mood="'+m+'" onclick="moodShare(this.dataset.mood)">Share</button></div>';el.classList.add('show')}
 function moodShare(m){var s=MOOD_MAP[m];if(s)shareText(s.ref+' - '+s.verse+' - Rooted')}
 function showOnboard(force){var o=document.getElementById('onboard');if(!o)return;if(force||!state.onboarded)o.classList.add('show')}
 function setFocus(f){state.focus=f;save();var l=document.getElementById('focusLbl');if(l)l.textContent=f;toast('Focus: '+f)}
